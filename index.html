@@ -76,7 +76,7 @@ nav.tabs .bd.dotonly{min-width:11px;width:11px;height:11px;padding:0;top:2px}
 nav.tabs .bd[hidden]{display:none}
 main{padding-block:14px calc(96px + env(safe-area-inset-bottom,0px))}
 body.focus nav.tabs{display:none}
-body.focus main{padding-top:max(10px,env(safe-area-inset-top,0px))}
+body.focus main{padding-top:max(10px,env(safe-area-inset-top,0px));padding-bottom:0}
 
 section.view{display:flex;flex-direction:column;gap:16px}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px}
@@ -115,6 +115,9 @@ section.view{display:flex;flex-direction:column;gap:16px}
 @keyframes ffspin{0%{transform:perspective(300px) rotateY(0)}100%{transform:perspective(300px) rotateY(360deg)}}
 @keyframes ffsquash{0%,100%{transform:scale(1,1)}30%{transform:scale(1.15,.82)}55%{transform:scale(.9,1.12) translateY(-8px)}80%{transform:scale(1.04,.96)}}
 .bubble{position:absolute;bottom:100%;right:0;width:max-content;max-width:210px;background:var(--surface);color:var(--ink);border:1px solid var(--line);box-shadow:0 6px 18px rgba(0,0,0,.18);border-radius:12px;padding:8px 10px;font-size:13px;line-height:1.3;z-index:5;text-align:left;animation:bub .25s ease-out;pointer-events:none}
+.bubble.fl{position:fixed;right:auto;bottom:auto;z-index:60;transform:none;animation:bub .2s ease-out}
+.bubble.fl::after{right:auto;left:var(--ax);margin-left:-7px}
+.bubble.fl.below::after{top:auto;bottom:100%;border-top-color:transparent;border-bottom-color:var(--surface)}
 .bubble::after{content:"";position:absolute;top:100%;right:26px;border:7px solid transparent;border-top-color:var(--surface)}
 .ffc .bubble{right:auto;left:50%;transform:translateX(-50%)}.ffc .bubble::after{right:auto;left:50%;margin-left:-7px}
 @keyframes bub{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
@@ -269,6 +272,29 @@ section.view{display:flex;flex-direction:column;gap:16px}
 .qextra{display:none;flex-direction:column;gap:12px}
 .qextra.open{display:flex}
 section.view.answered{padding-bottom:150px}
+.frsum{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;text-align:left;border:1px solid var(--line);background:var(--surface-2);border-radius:14px;padding:11px 14px;font-size:14.5px}
+.frsum>span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.frset{display:flex;flex-direction:column;gap:8px}
+.frset[hidden]{display:none}
+.tgrid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.pgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.tg{display:flex;justify-content:space-between;align-items:center;gap:6px;border:1.5px solid var(--line);background:var(--surface);border-radius:12px;padding:9px 11px;font-weight:600;font-size:13.5px;text-align:left;min-width:0}
+.tg span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tg small{color:var(--muted);font-weight:500;font-size:12px}
+.tg[aria-pressed="true"]{border-color:var(--ink);background:color-mix(in srgb,var(--ink) 9%,var(--surface))}
+.tg.pk{flex-direction:column;justify-content:center;padding:8px 2px;font-family:var(--display);font-weight:700;font-size:13.5px;letter-spacing:.02em;text-transform:uppercase;text-align:center}
+.tg.pk i{width:9px;height:9px;border-radius:50%;background:var(--pc)}
+.tg.pk[aria-pressed="true"]{border-color:var(--pc);background:color-mix(in srgb,var(--pc) 18%,var(--surface))}
+.tg.wide{width:100%}
+.frgo{display:flex;gap:10px;align-items:stretch}
+.frgo .seg{flex:none}
+.frgo .btn{flex:1;font-size:20px;min-height:48px}
+.sumbar{position:fixed;left:0;right:0;bottom:0;z-index:45;max-width:720px;margin:0 auto;display:flex;gap:10px;padding:12px max(16px,env(safe-area-inset-left,0px)) calc(14px + env(safe-area-inset-bottom,0px));background:color-mix(in srgb,var(--bg) 86%,transparent);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-top:1px solid var(--line)}
+.sumbar .btn{flex:1;height:54px;border-radius:16px;font-size:20px}
+.sumbar .btn.ghost{flex:0 0 34%}
+section.view:has(.sumbar){padding-bottom:96px}
+body.focus section.view.quizv{min-height:calc(100svh - 24px - env(safe-area-inset-top,0px));padding-bottom:156px}
+body.focus .qspacer{flex:1 1 auto;min-height:4px;max-height:120px}
 @keyframes shake{0%,100%{transform:none}20%{transform:translateX(-6px)}40%{transform:translateX(5px)}60%{transform:translateX(-3px)}80%{transform:translateX(2px)}}
 .answered .plaque.shake{animation:shake .35s ease-out}
 .qsheet{position:fixed;left:0;right:0;bottom:0;z-index:45;max-width:720px;margin:0 auto;border-radius:24px 24px 0 0;padding:16px max(16px,env(safe-area-inset-left,0px)) calc(16px + env(safe-area-inset-bottom,0px));
@@ -312,8 +338,11 @@ section.view.answered{padding-bottom:150px}
 .hero .bubble{right:0}
 .stats3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .st3{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:10px 12px;min-width:0}
-.st3 span{display:block;color:var(--muted);font-size:11.5px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.st3>span{display:block;color:var(--muted);font-size:11.5px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .st3 b{display:block;font-family:var(--display);font-size:25px;font-weight:700;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dlrow{display:flex;align-items:center;gap:5px;margin-top:2px;font-size:11.5px;color:var(--muted);font-weight:600;white-space:nowrap;overflow:hidden}
+.dl{font-style:normal;font-family:var(--body);font-weight:800;font-size:12.5px;padding:2px 6px;margin-left:6px;vertical-align:5px;border-radius:8px}
+.dl.up{color:var(--good);background:color-mix(in srgb,var(--good) 16%,transparent)} .dl.down{color:var(--bad);background:color-mix(in srgb,var(--bad) 16%,transparent)} .dl.eq{color:var(--muted);background:var(--surface-2)}
 .st3 b small{font-size:14px;color:var(--muted);font-weight:600;margin-left:2px}
 .hrow{display:flex;align-items:center;gap:10px;padding:9px 0}
 .hrow+.hrow{border-top:1px solid var(--line)}
@@ -427,7 +456,7 @@ const firebaseConfig = {
 const PARKS = ["NORTE","SUR","OESTE","CAMPANAR","SALER"];
 const PSHORT = ["Norte","Sur","Oeste","Campanar","Saler"];
 const DATA_V = "20";
-const APP_V = "44";
+const APP_V = "45";
 // Si hay una versión nueva subida, las pestañas abiertas se recargan solas (cuando no estás a mitad de preguntas),
 // para que una pestaña vieja no guarde datos con código antiguo.
 // Solo recarga si version.txt es MÁS NUEVO que esta página, y lo hace con ?v= para saltarse la caché del navegador y de GitHub.
@@ -746,8 +775,14 @@ function bindFF(){
   document.querySelectorAll("[data-ff]").forEach(el=>{
     const go=()=>{ const a="a"+(1+Math.floor(Math.random()*4)); el.classList.remove("a1","a2","a3","a4"); void el.offsetWidth; el.classList.add(a);
       document.querySelectorAll(".bubble").forEach(b=>b.remove());
-      const b=document.createElement("div"); b.className="bubble"; b.innerHTML=ffGag(el.dataset.ff); el.appendChild(b);
-      clearTimeout(el._t); el._t=setTimeout(()=>{ b.remove(); el.classList.remove(a); }, 4200);
+      const b=document.createElement("div"); b.className="bubble fl"; b.innerHTML=ffGag(el.dataset.ff); document.body.appendChild(b);
+      const r=el.getBoundingClientRect(), bw=b.offsetWidth, bh=b.offsetHeight, m=10;
+      const cx=r.left+r.width/2; let left=Math.max(m, Math.min(innerWidth-bw-m, cx-bw/2));
+      let top=r.top-bh-10, below=false; if(top<m){ top=r.bottom+10; below=true; }
+      b.style.left=left+"px"; b.style.top=top+"px"; b.style.setProperty("--ax",(Math.max(14,Math.min(bw-14,cx-left)))+"px"); if(below) b.classList.add("below");
+      const y0=scrollY, onS=()=>{ if(Math.abs(scrollY-y0)>40) kill(); }, kill=()=>{ b.remove(); removeEventListener("scroll",onS,true); };
+      setTimeout(()=>addEventListener("scroll",onS,true),250);
+      clearTimeout(el._t); el._t=setTimeout(()=>{ kill(); el.classList.remove(a); }, 4200);
       if(navigator.vibrate){ try{navigator.vibrate(15);}catch{} } };
     el.addEventListener("click",go); el.addEventListener("keydown",e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); go(); } });
   });
@@ -837,7 +872,7 @@ function render(){
   if(S.pid && S.players[S.pid]){ chip.hidden=false; chip.innerHTML = avatar(S.pid)+`<span>${esc(aliasOf(S.pid))}</span>`; }
   else chip.hidden = true;
   const main = $("#main");
-  document.body.classList.toggle("focus", !!((S.quiz && quizHome(S.quiz.mode)===S.view && S.quiz.i<S.quiz.ids.length) || (S.view==="rutas" && S.route && S.route.i<S.route.list.length)));
+  document.body.classList.toggle("focus", !!((S.quiz && quizHome(S.quiz.mode)===S.view) || (S.view==="rutas" && S.route && S.route.i<S.route.list.length)));
   if(!ITEMS.length) return;
   S.champ = lastChampion()?.id || null; if(!OPEN_DAY) OPEN_DAY=today();
   ensureSrs();
@@ -852,7 +887,8 @@ function render(){
   else if(S.view==="rank") html += rankHTML();
   else html += fallosHTML();
   const ans = S.quiz && quizHome(S.quiz.mode)===S.view && S.quiz.answered && S.quiz.mode!=="aviso" && S.quiz.i<S.quiz.ids.length;
-  main.innerHTML = `<section class="view${ans?" answered":""}">${html}</section>`;
+  const quizv = S.quiz && quizHome(S.quiz.mode)===S.view && S.quiz.mode!=="aviso";
+  main.innerHTML = `<section class="view${ans?" answered":""}${quizv?" quizv":""}">${html}</section>`;
   bindView();
   if(S.view==="rutas" && !S.quiz) bindRoutes();
   if(S.view==="fallos" && SRS.loaded && !S.quiz && srsSpread()) render();
@@ -867,6 +903,11 @@ function offlineNote(){
 
 // ----- piezas del inicio y del ranking -----
 function meBtnHTML(){ return S.pid && S.players[S.pid] ? `<button class="mebtn" data-me aria-label="Cambiar de jugador">${avatar(S.pid)}</button>` : (S.db?`<button class="mebtn login" data-me>Entrar</button>`:""); }
+function accRange(pid, from, to){ const d=S.days[pid]||{}; let n=0, ok=0;
+  for(const ds in d){ if(ds<from||ds>to) continue; const doc=d[ds]; if(doc.dy?.done){ n += doc.dy.n || (doc.dy.ans||[]).length || 10; ok += doc.dy.pts||0; } if(doc.fr){ n += (doc.fr.n||0)-(doc.fr.rn||0); ok += (doc.fr.pts||0)-(doc.fr.rp||0); } }
+  return {n, acc:n?100*ok/n:0}; }
+function weekStats(pid){ const t=today(), ws=weekStart(t), pws=addDays(ws,-7), pwe=addDays(ws,-1);
+  const cur=accRange(pid, ws, t), prev=accRange(pid, pws, pwe); return {cur, prev, delta: cur.n>=20 && prev.n>=20 ? cur.acc-prev.acc : null}; }
 function weekPos(pid){ const [from,to]=rangeDays("semana"); const rows=playerList().map(p=>{ let pts=0; const d=S.days[p.id]||{}; for(const ds in d) if(ds>=from&&ds<=to) pts+=dayPts(d[ds]); return {id:p.id,pts}; }).sort((a,b)=>b.pts-a.pts); const i=rows.findIndex(r=>r.id===pid); return i<0||!rows[i].pts?null:i+1; }
 const ARROW='<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 function hoyHTML(){
@@ -882,7 +923,8 @@ function hoyHTML(){
   else h += `<h2>${n} preguntas</h2><p>${mix}. Las mismas para todos.</p><button class="cta" id="startDaily">${started?`Seguir · ${mine.ans.length}/${n}`:"Empezar"} ${ARROW}</button>`;
   h += `<div class="ff-wrap">${ffSlot(S.pid,92)}</div></div>`;
   if(S.pid && S.players[S.pid]){ const wp=weekPos(S.pid), ra=rankAcc(S.pid), rk=rankOf(S.pid);
-    h += `<div class="stats3"><div class="st3"><span>Semana</span><b class="num">${wp?wp+"º":"–"}</b></div><div class="st3"><span>Acierto 15 d</span><b class="num">${ra.n?Math.round(ra.acc):"–"}<small>${ra.n?"%":""}</small></b></div><div class="st3"><span>Rango</span><b>${rk?esc(rk.name):"–"}</b></div></div>`; }
+    const w=weekStats(S.pid), dl=w.delta, dTxt = dl==null ? "" : `<em class="dl ${dl>=0.5?"up":dl<=-0.5?"down":"eq"}">${dl>=0.5?"▲":dl<=-0.5?"▼":"="} ${Math.abs(Math.round(dl))}</em>`;
+    h += `<div class="stats3"><div class="st3"><span>Acierto</span><b class="num">${w.cur.n?Math.round(w.cur.acc):"–"}<small>${w.cur.n?"%":""}</small>${dTxt}</b>${dl!=null?`<div class="dlrow"><span>vs la pasada</span></div>`:`<div class="dlrow"><span>${w.prev.n?`Pasada: ${Math.round(w.prev.acc)} %`:"esta semana"}</span></div>`}</div><div class="st3"><span>Liga</span><b class="num">${wp?wp+"º":"–"}</b><div class="dlrow"><span>esta semana</span></div></div><div class="st3"><span>Rango</span><b>${rk?esc(rk.name):"–"}</b><div class="dlrow"><span>${ra.n?Math.round(ra.acc)+" % · 15 días":"&nbsp;"}</span></div></div></div>`; }
   if(done && S.db && S.canWrite) h += `<form class="card" id="msgForm" style="display:flex;flex-direction:column;gap:8px"><label class="eyebrow" for="msgIn">Tu pulla del día</label><div class="row" style="flex-wrap:nowrap"><input class="input" id="msgIn" maxlength="80" placeholder="Ej.: Mañana os vuelvo a barrer" value="${esc(mine.msg||"")}"><button class="btn small" type="submit">${mine.msg?"Cambiar":"Publicar"}</button></div></form>`;
   // cómo van los demás
   const ps = playerList();
@@ -952,12 +994,19 @@ function libreHTML(){
   const f = S.free; const ds = today(); const fr = myDays()[ds]?.fr;
   const pool = freePool();
   let h = offlineNote() + bossHTML();
-  h += `<div class="card" style="display:flex;flex-direction:column;gap:16px"><div><h2 style="font-size:30px">Entreno libre</h2><p class="muted" style="margin:4px 0 0">Haz todas las tandas que quieras. Cada punto suma a la liga de la semana y del mes.</p></div>`;
-  h += `<div><div class="eyebrow" style="margin-bottom:8px">Qué entra</div><div class="chips">${Object.keys(BLOCKS).map(b=>`<button class="chip" data-block="${b}" aria-pressed="${f.blocks.has(b)}">${BLOCKS[b]}<span class="c">${(BYBLOCK[b]||[]).length}</span></button>`).join("")}</div></div>`;
-  h += `<div><div class="eyebrow" style="margin-bottom:8px">Parques que entran</div><div class="chips">${PARKS.map((_,i)=>`<button class="chip" data-park="${i}" aria-pressed="${f.parks.has(i)}"><span class="ans" style="--pc:var(--p${i})"><i></i></span> ${PSHORT[i]}</button>`).join("")}</div><p class="muted" style="font-size:13px;margin:6px 0 0">Filtra por parque principal para estudiar la zona de un parque cada vez.</p></div>`;
-  h += `<div><div class="eyebrow" style="margin-bottom:8px">Pistas</div><div class="chips"><button class="chip" id="addrT" aria-pressed="${f.addr}">Mostrar dirección o traducción</button></div><p class="muted" style="font-size:13px;margin:6px 0 0">Quítalas para el modo difícil: solo el nombre del sitio. Se ven al responder.</p></div>`;
-  h += `<div><div class="eyebrow" style="margin-bottom:8px">Preguntas por tanda</div><div class="seg" role="group">${[10,20,50].map(n=>`<button data-n="${n}" aria-pressed="${f.n===n}">${n}</button>`).join("")}</div></div>`;
-  h += `<div class="spread"><span class="muted">${pool.length.toLocaleString("es-ES")} lugares en juego</span><button class="btn" id="startFree" ${pool.length?"":"disabled"}>Empezar tanda</button></div></div>`;
+  { const bl=[...f.blocks].filter(b=>BLOCKS[b]), pk=[...f.parks];
+    const what = bl.length===1 ? BLOCKS[bl[0]] : bl.length ? `${bl.length} bloques` : "Nada";
+    const parks = pk.length>=PARKS.length ? "Todos los parques" : pk.length ? pk.sort().map(i=>PSHORT[i]).join(" · ") : "Ningún parque";
+    h += `<div class="card fr" style="display:flex;flex-direction:column;gap:12px">
+      <div class="spread"><h2 style="font-size:28px">Entreno libre</h2><span class="muted num" style="font-size:14px">${pool.length.toLocaleString("es-ES")} lugares</span></div>
+      <button class="frsum" id="frOpen" aria-expanded="${!!S.frOpen}"><span><b>${esc(what)}</b> · ${esc(parks)}${f.addr?"":" · sin pistas"}</span><span class="muted">${S.frOpen?"Cerrar":"Cambiar"}</span></button>
+      <div class="frset"${S.frOpen?"":" hidden"}>
+        <div class="eyebrow">Qué entra</div><div class="tgrid">${Object.keys(BLOCKS).map(b=>`<button class="tg" data-block="${b}" aria-pressed="${f.blocks.has(b)}"><span>${BLOCKS[b]}</span><small>${(BYBLOCK[b]||[]).length}</small></button>`).join("")}</div>
+        <div class="eyebrow">Parques</div><div class="pgrid">${PARKS.map((_,i)=>`<button class="tg pk" data-park="${i}" aria-pressed="${f.parks.has(i)}" style="--pc:var(--p${i})"><i></i>${PSHORT[i]}</button>`).join("")}</div>
+        <button class="tg wide" id="addrT" aria-pressed="${f.addr}"><span>Pistas: dirección o traducción</span><small>${f.addr?"Sí":"No"}</small></button>
+      </div>
+      <div class="frgo"><div class="seg" role="group" aria-label="Preguntas por tanda">${[10,20,50].map(n=>`<button data-n="${n}" aria-pressed="${f.n===n}">${n}</button>`).join("")}</div><button class="btn" id="startFree" ${pool.length?"":"disabled"}>Empezar</button></div>
+    </div>`; }
   const myBest = survBest(S.pid), top = survTop();
   h += `<div class="card spread"><div style="min-width:0;flex:1 1 260px"><h3 style="font-size:24px">Supervivencia</h3><p class="muted" style="margin:4px 0 0">Calles sin parar hasta el primer fallo. Medio acierto también elimina. Cada respuesta suma al entreno.</p><p style="margin:6px 0 0;font-size:14px">Tu récord: <b>${myBest}</b>${top?` · Récord de la liga: <b>${top.best}</b> (${esc(aliasOf(top.id))})`:""}</p></div><button class="btn" id="startSurv">Jugar</button></div>`;
   h += clockMapHTML();
@@ -1981,6 +2030,7 @@ function quizHTML(){
     : `<div class="qtop">${xBtn}${segs}</div><div class="qmeta"><span>${title} · ${Math.min(q.i+1,q.ids.length)} de ${q.ids.length}</span><span class="qpts num">${fmt(got+(q.bonus||0))} pts${COMBO_MODES.has(q.mode)&&q.combo>=3?`<span class="combo${q.combo>=10?" hot":""}">🔥 ${q.combo}${comboMult(q.combo)>1?` · ×${String(comboMult(q.combo)).replace(".",",")}`:""}</span>`:""}</span></div>`;
   h += `
     ${q.mode==="aviso"?`<div class="plaque${pFav}" ${pAttr}>${pMark}<span class="kind aviso-kind">Aviso 112 · ${esc(avisoText(id))}</span><span class="name">${esc(it[1])}</span>${q.answered?`<span class="info">${esc(it[0]==="C"?"Calle":kindOf(it))}</span>`:""}</div>`:`<div class="plaque${pFav}" ${pAttr}>${pMark}<span class="kind">${esc(kindOf(it))}</span><span class="name">${esc(it[1])}</span>${it[2]&&it[2]!=="null"&&!"PKS".includes(it[0])&&(q.mode==="daily"||(S.free.addr&&!(q.mode==="free"&&S.free.blocks.has("R")&&!S.free.blocks.has("E")&&(BYBLOCK.R||[]).includes(id)))||q.answered)?`<span class="info">${esc(it[2])}</span>`:""}</div>`}`;
+  if(q.mode!=="aviso") h += `<div class="qspacer"></div>`;
   const isS = it[0]==="S";
   const btns = (row) => (isS?SZONES:PARKS).map((_,i)=>{
     let cls = "", pressed = row==="multi"?q.sel.multi.has(i):q.sel[row]===i;
@@ -2060,14 +2110,14 @@ function summaryHTML(){
   if(q.mode==="surv"){ const run=q.results.filter(r=>r.sc===1).length; const top=survTop(); const last=q.results[q.results.length-1];
     return `<div class="card"><div class="eyebrow">Supervivencia terminada</div><div class="hero-score" style="margin-top:6px"><span class="num">${run}</span><span class="muted">calles seguidas</span></div>
     <p style="margin:8px 0 0">${run>(q.prev||0)?"<b>Nuevo récord personal.</b> ":""}${top?`Récord de la liga: <b>${top.best}</b> (${esc(aliasOf(top.id))}).`:""}</p>
-    <div class="row" style="margin-top:14px"><button class="btn" id="again">Otra vez</button><button class="btn ghost" id="closeQ">Cerrar</button></div></div>
+    <div class="sumbar"><button class="btn ghost" id="closeQ">Cerrar</button><button class="btn" id="again">Otra vez</button></div></div>
     ${last&&last.sc<1?`<div class="card"><div class="eyebrow" style="margin-bottom:6px">Te ha eliminado</div><div class="fails"><div class="f"><span>${markHTML(last.sc)} <b>${esc(ITEMS[last.id][1])}</b></span>${ansHTML(ITEMS[last.id])}</div></div></div>`:""}`; }
   const miss = q.results.filter(r=>r.sc<1);
   let h = `<div class="card"><div class="eyebrow">${q.mode==="boss"?"Jefe final terminado":q.mode==="aviso"?"Guardia terminada":q.mode==="daily"?"Reto del día terminado":q.mode==="srs"?"Repaso terminado":q.mode==="duel"?"Duelo terminado":"Tanda terminada"}</div>
     <div class="hero-score" style="margin-top:6px"><span class="num">${fmt(tot)}</span><span class="muted">/ ${q.ids.length}${q.mode==="daily"?" · "+fmtT(myDays()[today()]?.dy?.ms||0):q.mode==="boss"?" · "+fmtT(myDays()[today()]?.jf?.ms||0):q.mode==="aviso"?" · "+fmtT(q.tms||0):""}</span></div>${q.mode==="aviso"&&q.locs?.length?(()=>{ const ds=q.locs; const cl=ds.filter(d=>d<=150).length; const med=ds.slice().sort((a,b)=>a-b)[Math.floor(ds.length/2)]; return `<p style="margin:8px 0 0">En el mapa: <b>${cl}</b> clavado${cl===1?"":"s"} de ${ds.length} · error típico <b>${fmtDist(med)}</b>${q.ids.length>ds.length?` · ${q.ids.length-ds.length} sin situar`:""}</p>`; })():""}
     ${q.bonus?`<p style="margin:8px 0 0">🔥 Mejor combo: <b>${q.best}</b> seguidas · <b>+${fmt(q.bonus)}</b> puntos extra para la liga.</p>`:""}
     ${q.mode==="srs"?`<p class="muted" style="margin:8px 0 0">Mañana te tocan ${srsForecast(1)} tarjetas.</p>`:""}${q.mode==="duel"?duelSummary(q):""}
-    <div class="row" style="margin-top:14px">${q.mode==="daily"?`<button class="btn" id="seeRank">Ver la clasificación</button>`:q.mode==="srs"?(srsDueCount()?`<button class="btn" id="again">Seguir repasando</button>`:""):q.mode==="duel"||q.mode==="boss"?"":`<button class="btn" id="again">${q.mode==="aviso"?"Otra guardia":"Otra tanda"}</button>`}<button class="btn ghost" id="closeQ">Cerrar</button></div></div>`;
+    <div class="sumbar"><button class="btn ghost" id="closeQ">Cerrar</button>${q.mode==="daily"?`<button class="btn" id="seeRank">Ver la clasificación</button>`:q.mode==="srs"?(srsDueCount()?`<button class="btn" id="again">Seguir repasando</button>`:""):q.mode==="duel"||q.mode==="boss"?"":`<button class="btn" id="again">${q.mode==="aviso"?"Otra guardia":"Otra tanda"}</button>`}</div></div>`;
   { const last=new Map(); for(const r of q.results) last.set(r.id, r.sc); const all=[...last].map(([id,sc])=>({id,sc}));
     const row=r=>{ const it=ITEMS[r.id]; return `<div class="f"><span>${starHTML(r.id)}${markHTML(r.sc)} <b>${esc(it[1])}</b></span>${ansHTML(it)}</div>`; };
     const bad=all.filter(r=>r.sc<1), good=all.filter(r=>r.sc>=1);
@@ -2236,6 +2286,7 @@ function bindView(){
   on("#startFails", ()=>{ const s=[...pendingFails()]; startQuiz("fails", sample(s, Math.min(20,s.length), Math.random)); });
   document.querySelectorAll("[data-me]").forEach(b=>b.addEventListener("click",()=>{ if(S.db) askWho(); }));
   on("[data-info]", ()=>{ const x=$("#ptsInfo"); if(x) x.hidden=!x.hidden; });
+  on("#frOpen", ()=>{ S.frOpen=!S.frOpen; render(); });
   on("#nextQ", next);
   on("#qMap", ()=>{ S.qOpen=!S.qOpen; const x=$("#qextra"), b=$("#qMap"); if(x) x.classList.toggle("open",S.qOpen); if(b) b.setAttribute("aria-pressed",String(S.qOpen)); if(S.qOpen && x){ drawMap(); x.scrollIntoView({behavior:"smooth",block:"start"}); } }); on("#goRutas", ()=>setView("rutas")); bindFavCard();
   on("#zonasT", ()=>{ S.zonas=!zonasOn(); try{ localStorage.setItem("cbl.zonas",S.zonas?"1":"0"); }catch{} render(); });
