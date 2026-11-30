@@ -379,6 +379,88 @@ body.focus .qspacer{flex:1 1 auto;min-height:4px;max-height:120px}
 details.info>summary{list-style:none;cursor:pointer;color:var(--muted);font-size:13.5px;font-weight:600;display:inline-flex;align-items:center;gap:6px}
 details.info>summary::-webkit-details-marker{display:none}
 details.info p{margin:6px 0 0;font-size:14px;color:var(--muted)}
+
+/* ===== Radar de barrios ===== */
+body.radar-on{overflow:hidden}
+body.radar-on nav.tabs{display:none}
+#radar{position:fixed;inset:0;z-index:80;background:#07090D;color:#E8EEF5;font-family:var(--body);animation:radIn .25s ease-out}
+@keyframes radIn{from{opacity:0;transform:scale(1.02)}to{opacity:1;transform:none}}
+#radMap{position:absolute;inset:0;background:#07090D;z-index:0}
+#radar .leaflet-container{background:#07090D;font-family:var(--body)}
+#radar .leaflet-control-attribution{background:rgba(7,9,13,.6);color:#6B7A8C;font-size:9px}
+#radar .leaflet-control-attribution a{color:#8FA3B8}
+.rad-vign{position:absolute;inset:0;pointer-events:none;z-index:500;background:radial-gradient(120% 80% at 50% 45%,transparent 55%,rgba(5,7,10,.75) 100%)}
+.rad-top{position:absolute;z-index:700;top:calc(10px + env(safe-area-inset-top,0px));left:12px;right:12px;display:flex;align-items:center;gap:10px}
+.rad-x{width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.12);background:rgba(15,19,26,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:#E8EEF5;font-size:17px;flex:none}
+.rad-ttl{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.05}
+.rad-ttl b{font-family:var(--display);font-size:22px;letter-spacing:.22em;background:linear-gradient(90deg,#22E39A,#38B6FF);-webkit-background-clip:text;background-clip:text;color:transparent}
+.rad-ttl span{font-size:12px;color:#8FA3B8;letter-spacing:.04em}
+.rad-seg{display:flex;padding:3px;border-radius:12px;background:rgba(15,19,26,.72);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.rad-seg button{border:0;background:none;color:#8FA3B8;font-family:var(--display);font-weight:700;font-size:14px;letter-spacing:.06em;text-transform:uppercase;padding:6px 12px;border-radius:9px}
+.rad-seg button[aria-pressed="true"]{background:rgba(56,182,255,.18);color:#E8EEF5;box-shadow:inset 0 0 0 1px rgba(56,182,255,.45)}
+.rad-kpi{position:absolute;z-index:700;top:calc(60px + env(safe-area-inset-top,0px));left:12px;right:12px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+.rad-kpi::-webkit-scrollbar{display:none}
+.rad-kpi>*{flex:none;border:1px solid rgba(255,255,255,.1);background:rgba(15,19,26,.7);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:14px;padding:7px 12px;color:#E8EEF5;text-align:left;display:flex;flex-direction:column}
+.rad-kpi small{font-size:10.5px;color:#8FA3B8;letter-spacing:.08em;text-transform:uppercase;font-weight:600}
+.rad-kpi b{font-family:var(--display);font-size:24px;line-height:1}
+.rad-kpi b em{font-style:normal;font-size:14px;color:#8FA3B8;margin-left:2px}
+.rad-kpi span{font-weight:700;font-size:13.5px;white-space:nowrap}
+.rad-leg{position:absolute;z-index:700;right:12px;top:calc(118px + env(safe-area-inset-top,0px));display:flex;align-items:center;gap:6px;font-size:10.5px;color:#8FA3B8;font-weight:600;background:rgba(15,19,26,.6);border-radius:10px;padding:5px 8px;backdrop-filter:blur(10px)}
+.rad-leg i{width:70px;height:6px;border-radius:3px;background:linear-gradient(90deg,#FF3B5C,#FFB020,#22E39A)}
+#radar.has-sel .rad-kpi,#radar.has-sel .rad-leg{opacity:0;pointer-events:none}
+.rad-kpi,.rad-leg{transition:opacity .2s}
+.rad-load{position:absolute;z-index:700;left:50%;top:50%;transform:translate(-50%,-50%);font-size:14px;color:#8FA3B8;background:rgba(15,19,26,.8);padding:10px 16px;border-radius:12px}
+.rad-load[hidden]{display:none}
+#radar path.rad-poly{transition:fill-opacity .25s,stroke .25s;cursor:pointer}
+#radar path.rad-poly.sel{animation:radPulse 1.8s ease-in-out infinite}
+@keyframes radPulse{0%,100%{stroke-opacity:1}50%{stroke-opacity:.45}}
+#radar .rad-tip{background:rgba(15,19,26,.92);color:#E8EEF5;border:1px solid rgba(255,255,255,.12);border-radius:8px;font-weight:600;box-shadow:none}
+#radar .rad-tip::before{display:none}
+.rad-sheet{position:absolute;z-index:720;left:0;right:0;bottom:0;max-width:720px;margin:0 auto;max-height:46vh;display:flex;flex-direction:column;
+  padding:6px 16px calc(12px + env(safe-area-inset-bottom,0px));border-radius:24px 24px 0 0;background:rgba(13,17,23,.86);backdrop-filter:blur(22px) saturate(1.3);-webkit-backdrop-filter:blur(22px) saturate(1.3);
+  border:1px solid rgba(255,255,255,.1);border-bottom:0;box-shadow:0 -20px 50px rgba(0,0,0,.5);animation:sheetUp .25s cubic-bezier(.2,.8,.2,1);transition:max-height .3s ease}
+.rad-sheet.big{max-height:82vh}
+.rad-sheet[hidden]{display:none}
+.rad-grip{align-self:center;width:44px;height:16px;border:0;background:none;position:relative;flex:none}
+.rad-grip::after{content:"";position:absolute;left:4px;right:4px;top:6px;height:5px;border-radius:3px;background:rgba(255,255,255,.25)}
+.rad-head{display:flex;align-items:center;gap:14px}
+.rad-ring{--p:0;--c:#22E39A;width:66px;height:66px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;position:relative;
+  background:conic-gradient(var(--c) calc(var(--p)*1%),rgba(255,255,255,.08) 0);box-shadow:0 0 22px color-mix(in srgb,var(--c) 45%,transparent)}
+.rad-ring::before{content:"";position:absolute;inset:6px;border-radius:50%;background:#0D1117}
+.rad-ring b,.rad-ring small{position:relative;font-family:var(--display);font-weight:700}
+.rad-ring b{font-size:24px}.rad-ring small{font-size:12px;color:#8FA3B8;margin-top:6px}
+.rad-hd{min-width:0;flex:1}
+.rad-hd small{font-size:11px;color:#8FA3B8;letter-spacing:.1em;text-transform:uppercase;font-weight:600}
+.rad-hd h3{font-family:var(--display);font-size:26px;line-height:1.05;margin:1px 0 4px;color:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rad-chips{display:flex;gap:6px;flex-wrap:wrap}
+.rad-chips span{font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:10px;background:rgba(255,255,255,.07);color:#B8C6D6}
+.rad-per{display:flex;gap:12px;margin-top:10px}
+.rad-per span{display:flex;align-items:center;gap:6px}.rad-per .av{width:24px;height:24px;font-size:12px}.rad-per b{font-family:var(--display);font-size:17px}
+.rad-tabs{display:flex;gap:6px;margin:12px 0 6px;overflow-x:auto;scrollbar-width:none;flex:none}
+.rad-tabs::-webkit-scrollbar{display:none}
+.rad-tabs button{flex:none;display:flex;align-items:center;gap:6px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.04);color:#B8C6D6;border-radius:20px;padding:6px 11px;font-weight:700;font-size:13px}
+.rad-tabs button i{width:8px;height:8px;border-radius:50%;background:var(--tc);box-shadow:0 0 8px var(--tc)}
+.rad-tabs button em{font-style:normal;color:#6B7A8C;font-weight:600}
+.rad-tabs button[aria-pressed="true"]{border-color:var(--tc);background:color-mix(in srgb,var(--tc) 14%,transparent);color:#fff}
+.rad-list{overflow-y:auto;flex:1 1 auto;min-height:60px;margin:0 -6px;padding:0 6px;-webkit-overflow-scrolling:touch}
+.rad-row{width:100%;display:flex;align-items:center;gap:10px;border:0;background:none;color:#E8EEF5;padding:9px 6px;border-bottom:1px solid rgba(255,255,255,.06);text-align:left;border-radius:10px;font-size:14px}
+.rad-row>i{width:8px;height:8px;border-radius:50%;flex:none}
+.rad-row .n{flex:1;min-width:0;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rad-row.on{background:rgba(56,182,255,.12)}
+.rad-row .ans{font-size:13px}
+.rad-acts{display:flex;gap:8px;margin-top:10px;flex:none}
+.rad-acts .btn{flex:1;min-height:46px;border-radius:14px}
+.rad-acts .btn.ghost{background:rgba(255,255,255,.06);color:#E8EEF5;border-color:rgba(255,255,255,.12)}
+.rad-acts .btn:not(.ghost){background:linear-gradient(90deg,#22E39A,#38B6FF);color:#04110C;border:0}
+/* tarjeta de entrada */
+.radcard{position:relative;overflow:hidden;display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:1px solid rgba(56,182,255,.35);border-radius:20px;padding:16px;color:#E8EEF5;
+  background:radial-gradient(90% 120% at 100% 0%,rgba(34,227,154,.28),transparent 60%),radial-gradient(80% 120% at 0% 100%,rgba(56,182,255,.25),transparent 60%),#0B1016}
+.radcard .rc-glow{position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.03) 0 1px,transparent 1px 22px),repeating-linear-gradient(90deg,rgba(255,255,255,.03) 0 1px,transparent 1px 22px);pointer-events:none}
+.radcard .rc-txt{position:relative;flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.radcard small{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#22E39A;font-weight:700}
+.radcard b{font-family:var(--display);font-size:24px;letter-spacing:.02em}
+.radcard .rc-txt>span{font-size:13.5px;color:#9FB2C6}
+.radcard .rc-go{position:relative;flex:none;font-family:var(--display);font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:linear-gradient(90deg,#22E39A,#38B6FF);color:#04110C;border-radius:12px;padding:10px 14px}
 .fails{display:flex;flex-direction:column}
 /* "Siguiente" siempre a mano en el móvil: se queda pegado abajo mientras haya contenido debajo */
 #nextQ,#rnext{position:sticky;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:30;box-shadow:0 8px 24px rgba(0,0,0,.35)}
@@ -456,7 +538,7 @@ const firebaseConfig = {
 const PARKS = ["NORTE","SUR","OESTE","CAMPANAR","SALER"];
 const PSHORT = ["Norte","Sur","Oeste","Campanar","Saler"];
 const DATA_V = "20";
-const APP_V = "45";
+const APP_V = "46";
 // Si hay una versión nueva subida, las pestañas abiertas se recargan solas (cuando no estás a mitad de preguntas),
 // para que una pestaña vieja no guarde datos con código antiguo.
 // Solo recarga si version.txt es MÁS NUEVO que esta página, y lo hace con ?v= para saltarse la caché del navegador y de GitHub.
@@ -925,7 +1007,6 @@ function hoyHTML(){
   if(S.pid && S.players[S.pid]){ const wp=weekPos(S.pid), ra=rankAcc(S.pid), rk=rankOf(S.pid);
     const w=weekStats(S.pid), dl=w.delta, dTxt = dl==null ? "" : `<em class="dl ${dl>=0.5?"up":dl<=-0.5?"down":"eq"}">${dl>=0.5?"▲":dl<=-0.5?"▼":"="} ${Math.abs(Math.round(dl))}</em>`;
     h += `<div class="stats3"><div class="st3"><span>Acierto</span><b class="num">${w.cur.n?Math.round(w.cur.acc):"–"}<small>${w.cur.n?"%":""}</small>${dTxt}</b>${dl!=null?`<div class="dlrow"><span>vs la pasada</span></div>`:`<div class="dlrow"><span>${w.prev.n?`Pasada: ${Math.round(w.prev.acc)} %`:"esta semana"}</span></div>`}</div><div class="st3"><span>Liga</span><b class="num">${wp?wp+"º":"–"}</b><div class="dlrow"><span>esta semana</span></div></div><div class="st3"><span>Rango</span><b>${rk?esc(rk.name):"–"}</b><div class="dlrow"><span>${ra.n?Math.round(ra.acc)+" % · 15 días":"&nbsp;"}</span></div></div></div>`; }
-  if(done && S.db && S.canWrite) h += `<form class="card" id="msgForm" style="display:flex;flex-direction:column;gap:8px"><label class="eyebrow" for="msgIn">Tu pulla del día</label><div class="row" style="flex-wrap:nowrap"><input class="input" id="msgIn" maxlength="80" placeholder="Ej.: Mañana os vuelvo a barrer" value="${esc(mine.msg||"")}"><button class="btn small" type="submit">${mine.msg?"Cambiar":"Publicar"}</button></div></form>`;
   // cómo van los demás
   const ps = playerList();
   if(ps.length){
@@ -944,6 +1025,7 @@ function hoyHTML(){
       h += `<div class="hrow"><span class="ps${fin&&pos===1&&done?" p1":""}">${fin&&(done||p.id===S.pid)?pos:""}</span>${avatar(p.id)}<div class="nm">${p.id===S.pid?"Tú":esc(aliasOf(p.id))}${S.champ===p.id?" 🏆":""}${msg}</div>${right}</div>`;
     }
     h += `</div>${done?"":`<p class="muted" style="font-size:13px;margin:8px 0 0">Las notas se ven cuando termines tu reto.</p>`}</div>`;
+  if(done && S.db && S.canWrite) h += `<form class="card" id="msgForm" style="display:flex;flex-direction:column;gap:8px"><label class="eyebrow" for="msgIn">Tu pulla del día</label><div class="row" style="flex-wrap:nowrap"><input class="input" id="msgIn" maxlength="80" placeholder="Ej.: Mañana os vuelvo a barrer" value="${esc(mine.msg||"")}"><button class="btn small" type="submit">${mine.msg?"Cambiar":"Publicar"}</button></div></form>`;
     if(done) h += duelHTML(ds, ids);
     const y = addDays(ds,-1);
     const yw = ps.map(p=>({p,dy:S.days[p.id]?.[y]?.dy})).filter(r=>r.dy?.done).sort((a,b)=>(b.dy.pts-a.dy.pts)||(a.dy.ms-b.dy.ms));
@@ -1226,6 +1308,7 @@ function fallosHTML(){
       <div><div class="eyebrow" style="margin-bottom:8px">Las nuevas salen de</div><div class="chips">${["C","E","M","H","G","K"].map(b=>`<button class="chip" data-srsb="${b}" aria-pressed="${(SRS.cfg.b||[]).includes(b)}">${BLOCKS[b]}</button>`).join("")}</div></div></div>`;
     const beasts = cards.map(k=>({id:+k,c:srsGet(k)})).filter(x=>x.c.l>=2).sort((a,b)=>b.c.l-a.c.l).slice(0,15);
     h += favHTML();
+    h += radarCardHTML();
     h += routesBtnHTML();
     if(beasts.length) h += `<div class="card"><div class="spread"><span class="eyebrow">Tus bestias negras</span><span class="row" style="gap:6px"><button class="btn ghost small" id="bprev" aria-label="Anterior">‹</button><span class="muted num" id="bpos" style="font-size:15px">1 de ${beasts.length}</span><button class="btn ghost small" id="bnext" aria-label="Siguiente">›</button></span></div><div class="bcar" id="bcar">${beasts.map(x=>{const it=ITEMS[x.id]; return `<div class="bcard" data-bi="${x.id}"><span class="kind">${esc(kindOf(it))}</span><b class="bn">${esc(it[1])}</b>${it[2]&&it[2]!=="null"&&!"PKS".includes(it[0])?`<span class="muted bi">${esc(it[2])}</span>`:""}<div class="bp">${ansHTML(it)}</div><span class="pill lost">${x.c.l} fallos</span></div>`;}).join("")}</div>${window.L?`<div id="beastmap" class="beastmap" role="img" aria-label="Mapa de la bestia negra"></div>`:""}</div>`;
   }
@@ -1672,7 +1755,7 @@ function loadBarrios(){
     for(const id of BYBLOCK.C||[]){ const ll=itemLL(ITEMS[id]); if(!ll) continue; const x=ll[1], y=ll[0];
       for(const b of list){ if(x<b.bb[0]||x>b.bb[2]||y<b.bb[1]||y>b.bb[3]) continue; if(b.polys.some(p=>polyContains(p,x,y))){ b.items.push(id); of[id]=b.id; break; } } }
     BAR.list=list.filter(b=>b.items.length).sort((a,b)=>a.d-b.d||a.name.localeCompare(b.name,"es")); BAR.of=of; BAR.byId=Object.fromEntries(BAR.list.map(b=>[b.id,b]));
-    BAR.fr=frontierGroups(); BAR.state="ready"; loadAllLo(true); render();
+    BAR.fr=frontierGroups(); BAR.state="ready"; loadAllLo(true); render(); if(RAD.open) radarPaint();
   }).catch(()=>{ BAR.state="missing"; render(); });
 }
 function frontierGroups(){
@@ -1695,6 +1778,7 @@ async function loadAllLo(force){
   if(S.pid && SRS.loaded){ BAR.lo[S.pid]=SRS.lo; BAR.h[S.pid]=SRS.h; }
   if(!S.db || (!force && Date.now()-BAR.loAt<120000)) return; BAR.loAt=Date.now();
   await Promise.all(playerList().filter(p=>p.id!==S.pid).map(async p=>{ try{ const d=await S.db.doc(`players/${p.id}/srs/main`).get(); const v=d.exists?(d.data()||{}):{}; BAR.lo[p.id]=v.lo||{}; BAR.h[p.id]=hFill(v.h||{},v.lo||{}); }catch{ BAR.loAt=0; } }));
+  if(RAD.open && RAD.who==="grp") radarPaint();
   if(!S.quiz && (S.view==="rank"||S.view==="hoy") && !document.querySelector("input:focus")) render();
 }
 function levelOf(items, lo){
@@ -1964,12 +2048,124 @@ function drawHeat(){
   }
   if(all.length) m.fitBounds(L.latLngBounds(all),{padding:[10,10],animate:false});
 }
+
+// ======================= RADAR DE BARRIOS (mapa a pantalla completa) =======================
+const RAD = { map:null, el:null, sel:null, who:"me", tab:"bad", layers:null, streetL:null, polys:{}, focusId:null, open:false };
+const radHeat = acc => { const t=Math.max(0,Math.min(1,(acc-0.5)/0.45)); // 50 % rojo neón → 72 % ámbar → 95 % verde neón
+  const stops=[[0,[255,59,92]],[0.5,[255,176,32]],[1,[34,227,154]]]; let i=0; while(i<stops.length-2 && t>stops[i+1][0]) i++;
+  const [a,ca]=stops[i], [b,cb]=stops[i+1], u=(t-a)/(b-a); return `rgb(${ca.map((v,k)=>Math.round(v+(cb[k]-v)*u)).join(",")})`; };
+const radLo = () => RAD.who==="me" ? (SRS.loaded ? SRS.lo : BAR.lo[S.pid]) || {} : null;
+function radStat(b){
+  if(RAD.who==="me") return levelOf(b.items, radLo());
+  let a=0, sum=0, n=b.items.length; for(const p of playerList()){ const L=levelOf(b.items, BAR.lo[p.id]); a+=L.a; sum+=L.acc*L.a; }
+  return {n, a, acc:a?sum/a:0, cov:0, lvl:0, grp:true};
+}
+function radarOpen(){
+  if(!window.L) return;
+  if(BAR.state==="idle") loadBarrios();
+  if(S.pid && SRS.loaded) BAR.lo[S.pid]=SRS.lo; loadAllLo(false);
+  RAD.open=true; RAD.sel=null; RAD.focusId=null;
+  document.body.classList.add("radar-on");
+  const el=RAD.el=document.createElement("div"); el.id="radar"; el.setAttribute("role","dialog"); el.setAttribute("aria-label","Radar de barrios");
+  el.innerHTML=`<div id="radMap"></div><div class="rad-vign"></div>
+    <div class="rad-top"><button class="rad-x" id="radX" aria-label="Cerrar">✕</button><div class="rad-ttl"><b>RADAR</b><span>Acierto por barrio</span></div>
+      <div class="rad-seg" role="group"><button data-radw="me" aria-pressed="true">Tú</button><button data-radw="grp" aria-pressed="false">Grupo</button></div></div>
+    <div class="rad-kpi" id="radKpi"></div>
+    <div class="rad-leg"><span>50 %</span><i></i><span>95 %</span></div>
+    <div class="rad-sheet" id="radSheet" hidden></div>
+    <div class="rad-load" id="radLoad">Cargando barrios…</div>`;
+  document.body.appendChild(el);
+  el.querySelector("#radX").addEventListener("click", radarClose);
+  el.querySelectorAll("[data-radw]").forEach(b=>b.addEventListener("click",()=>{ RAD.who=b.dataset.radw; el.querySelectorAll("[data-radw]").forEach(x=>x.setAttribute("aria-pressed",String(x===b))); radarPaint(); if(RAD.sel) radarSheet(); }));
+  const m=RAD.map=L.map("radMap",{zoomControl:false, attributionControl:true, preferCanvas:false, zoomSnap:0.25}).setView([39.4699,-0.3763],12.5);
+  L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_nolabels/{z}/{x}/{y}{r}.png",{subdomains:"abcd",maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions" target="_blank" rel="noopener">CARTO</a>'}).addTo(m);
+  m.createPane("radLabels"); m.getPane("radLabels").style.zIndex=650; m.getPane("radLabels").style.pointerEvents="none";
+  L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_only_labels/{z}/{x}/{y}{r}.png",{subdomains:"abcd",maxZoom:19,pane:"radLabels",opacity:.55}).addTo(m);
+  m.createPane("radStreets"); m.getPane("radStreets").style.zIndex=450;
+  m.on("click",e=>{ if(!e.originalEvent._radHit){ RAD.sel=null; RAD.focusId=null; radarPaint(); radarSheet(); } });
+  try{ history.pushState({radar:1},""); }catch{}
+  radarPaint();
+}
+function radarClose(fromPop){
+  if(!RAD.open) return; RAD.open=false;
+  try{ RAD.map && RAD.map.remove(); }catch{} RAD.map=null; RAD.el && RAD.el.remove(); RAD.el=null;
+  document.body.classList.remove("radar-on");
+  if(fromPop!==true){ try{ if(history.state && history.state.radar) history.back(); }catch{} }
+}
+addEventListener("popstate",()=>{ if(RAD.open) radarClose(true); });
+addEventListener("keydown",e=>{ if(e.key==="Escape" && RAD.open) radarClose(); });
+function radarPaint(){
+  const m=RAD.map; if(!m) return;
+  const ld=$("#radLoad");
+  if(BAR.state!=="ready"){ if(ld) ld.hidden=false; return; } if(ld) ld.hidden=true;
+  if(RAD.layers) RAD.layers.remove(); RAD.layers=L.layerGroup().addTo(m); RAD.polys={};
+  let A=0, S1=0, best=null, worst=null; const all=[];
+  for(const b of BAR.list){
+    const st=radStat(b), has=st.a>=5, col=has?radHeat(st.acc):"#5C6B7D", isSel=RAD.sel===b.id;
+    const ll=b.polys.map(p=>p.map(r=>r.map(([x,y])=>[y,x])));
+    const pg=L.polygon(ll,{className:"rad-poly"+(isSel?" sel":"")+(has?"":" empty"),color:isSel?"#FFFFFF":col,weight:isSel?2.4:1,opacity:has?.9:.35,fillColor:col,fillOpacity:has?(RAD.sel&&!isSel?.12:.34):.04,dashArray:has?null:"3 4"}).addTo(RAD.layers);
+    if(isSel) pg.getElement && setTimeout(()=>{ const e=pg.getElement(); if(e) e.style.filter=`drop-shadow(0 0 8px ${col})`; },0);
+    pg.on("click",e=>{ e.originalEvent._radHit=1; radarSelect(b.id); });
+    RAD.polys[b.id]=pg; all.push(...ll[0][0]);
+    if(has){ A+=st.a; S1+=st.acc*st.a; if(st.a>=8){ if(!best||st.acc>best[1]) best=[b,st.acc]; if(!worst||st.acc<worst[1]) worst=[b,st.acc]; } }
+  }
+  const k=$("#radKpi");
+  if(k) k.innerHTML=`<div><small>${RAD.who==="me"?"Tu acierto":"Acierto del grupo"}</small><b>${A?Math.round(100*S1/A):"–"}<em>%</em></b></div>${worst?`<button data-radgo="${esc(worst[0].id)}"><small>Peor barrio</small><span style="color:${radHeat(worst[1])}">${esc(worst[0].name)} · ${Math.round(worst[1]*100)} %</span></button>`:""}${best?`<button data-radgo="${esc(best[0].id)}"><small>Mejor barrio</small><span style="color:${radHeat(best[1])}">${esc(best[0].name)} · ${Math.round(best[1]*100)} %</span></button>`:""}`;
+  k && k.querySelectorAll("[data-radgo]").forEach(b=>b.addEventListener("click",()=>radarSelect(b.dataset.radgo)));
+  if(!RAD.fitted && all.length){ m.fitBounds(L.latLngBounds(all),{padding:[20,20]}); RAD.fitted=true; }
+  radarStreets();
+}
+function radarSelect(id){
+  const b=BAR.byId[id]; if(!b) return; RAD.sel=id; RAD.focusId=null; RAD.tab=null;
+  radarPaint(); radarSheet();
+  const pg=RAD.polys[id]; if(pg){ const sh=$("#radSheet"); const pb=sh?Math.min(innerHeight*.5, sh.offsetHeight)+20:20; RAD.map.flyToBounds(pg.getBounds(),{paddingTopLeft:[30,90],paddingBottomRight:[30,pb],duration:.6,maxZoom:16}); }
+  if(navigator.vibrate){ try{navigator.vibrate(8);}catch{} }
+}
+function radState(id){ const lo=RAD.who==="me"?radLo():null; if(lo){ const v=lo[id]; return v==null?"new":v>=1?"ok":v>0?"half":"bad"; }
+  let a=0,s=0; for(const p of playerList()){ const v=BAR.lo[p.id]?.[id]; if(v!=null){ a++; s+=v; } } if(!a) return "new"; const m=s/a; return m>=.99?"ok":m>=.5?"half":"bad"; }
+const RADC={ok:"#22E39A",half:"#FFB020",bad:"#FF3B5C",new:"#6B7A8C"};
+function radarStreets(){
+  const m=RAD.map; if(!m) return; if(RAD.streetL){ RAD.streetL.remove(); RAD.streetL=null; }
+  const b=RAD.sel&&BAR.byId[RAD.sel]; if(!b) return;
+  loadGeo().then(()=>{ if(!RAD.map||RAD.sel!==b.id) return; if(RAD.streetL) RAD.streetL.remove(); const g=RAD.streetL=L.layerGroup().addTo(m);
+    for(const id of b.items){ const it=ITEMS[id], st=radState(id), lines=streetLines(it[9]); if(!lines) continue; const f=RAD.focusId===id;
+      lines.forEach(l=>{ if(f) L.polyline(l,{pane:"radStreets",color:"#fff",weight:12,opacity:.25}).addTo(g);
+        L.polyline(l,{pane:"radStreets",color:f?"#FFFFFF":RADC[st],weight:f?5:st==="new"?2:3.2,opacity:st==="new"&&!f?.55:.95,className:"rad-st"}).on("click",e=>{ e.originalEvent._radHit=1; radarFocus(id); }).bindTooltip(it[1],{direction:"top",className:"rad-tip"}).addTo(g); }); }
+  });
+}
+function radarFocus(id){ RAD.focusId=id; radarStreets(); const row=document.querySelector(`[data-radst="${id}"]`); document.querySelectorAll("[data-radst]").forEach(r=>r.classList.toggle("on",+r.dataset.radst===id)); if(row) row.scrollIntoView({block:"nearest",behavior:"smooth"});
+  const it=ITEMS[id], lines=streetLines(it[9]); if(lines&&RAD.map){ const pts=lines.flat(); RAD.map.flyToBounds(L.latLngBounds(pts),{paddingTopLeft:[40,100],paddingBottomRight:[40,($("#radSheet")?.offsetHeight||200)+20],maxZoom:17,duration:.5}); } }
+function radarSheet(){
+  const sh=$("#radSheet"); if(!sh) return; const b=RAD.sel&&BAR.byId[RAD.sel];
+  if(RAD.el) RAD.el.classList.toggle("has-sel", !!b);
+  if(!b){ sh.hidden=true; return; } sh.hidden=false;
+  const st=radStat(b), groups={bad:[],half:[],ok:[],new:[]};
+  for(const id of b.items) groups[radState(id)].push(id);
+  if(!RAD.tab) RAD.tab = groups.bad.length?"bad":groups.half.length?"half":groups.ok.length?"ok":"new";
+  const acc=st.a?st.acc:0, col=st.a>=5?radHeat(acc):"#6B7A8C", K=kingOf(b.items);
+  const per = RAD.who==="grp" ? playerList().map(p=>({p,L:levelOf(b.items,BAR.lo[p.id])})).filter(x=>x.L.a).sort((a,b)=>b.L.acc-a.L.acc) : [];
+  const T=[["bad","Fallos"],["half","Medias"],["ok","Aciertos"],["new","Sin ver"]];
+  sh.innerHTML=`<button class="rad-grip" id="radGrip" aria-label="Ampliar"></button>
+    <div class="rad-head"><div class="rad-ring" style="--p:${Math.round(acc*100)};--c:${col}"><b>${st.a?Math.round(acc*100):"–"}</b><small>${st.a?"%":""}</small></div>
+      <div class="rad-hd"><small>${esc(DISTRITOS[b.d]||"")}</small><h3>${esc(b.name)}</h3>
+      <div class="rad-chips"><span>${st.a}/${st.n} vistas</span>${RAD.who==="me"&&st.lvl?`<span style="color:${LVLC[st.lvl]}">● ${LVL[st.lvl]}</span>`:""}${K?`<span>♛ ${esc(aliasOf(K.pid))}</span>`:""}</div></div></div>
+    ${per.length?`<div class="rad-per">${per.map(x=>`<span>${avatar(x.p.id)}<b style="color:${radHeat(x.L.acc)}">${Math.round(x.L.acc*100)}%</b></span>`).join("")}</div>`:""}
+    <div class="rad-tabs">${T.map(([k,l])=>`<button data-radt="${k}" aria-pressed="${RAD.tab===k}" style="--tc:${RADC[k]}"><i></i>${l}<em>${groups[k].length}</em></button>`).join("")}</div>
+    <div class="rad-list">${groups[RAD.tab].length?groups[RAD.tab].map(id=>{ const it=ITEMS[id]; return `<button class="rad-row${RAD.focusId===id?" on":""}" data-radst="${id}"><i style="background:${RADC[radState(id)]}"></i><span class="n">${esc(it[1])}</span>${ansHTML(it)}</button>`; }).join(""):`<p class="muted" style="margin:10px 0;text-align:center">Nada por aquí.</p>`}</div>
+    <div class="rad-acts"><button class="btn ghost" id="radFails" ${groups.bad.length+groups.half.length?"":"disabled"}>Repasar ${groups.bad.length+groups.half.length}</button><button class="btn" id="radPrac">Practicar barrio</button></div>`;
+  sh.querySelector("#radGrip").addEventListener("click",()=>sh.classList.toggle("big"));
+  sh.querySelectorAll("[data-radt]").forEach(x=>x.addEventListener("click",()=>{ RAD.tab=x.dataset.radt; radarSheet(); }));
+  sh.querySelectorAll("[data-radst]").forEach(x=>x.addEventListener("click",()=>radarFocus(+x.dataset.radst)));
+  sh.querySelector("#radPrac").addEventListener("click",()=>{ const ids=sample(activePool(b.items), Math.min(20,b.items.length), Math.random); radarClose(); S.view="libre"; startQuiz("barrio", ids); });
+  sh.querySelector("#radFails").addEventListener("click",()=>{ const ids=[...groups.bad,...groups.half]; if(!ids.length) return; radarClose(); S.view="fallos"; startQuiz("fails", sample(ids, Math.min(20,ids.length), Math.random)); });
+}
+function radarCardHTML(){ return window.L ? `<button class="radcard" id="radOpen"><span class="rc-glow"></span><span class="rc-txt"><small>Nuevo</small><b>Radar de barrios</b><span>Mapa de calor a pantalla completa. Toca un barrio y mira qué calles fallas.</span></span><span class="rc-go">Abrir</span></button>` : ""; }
 function zonasHTML(){
   if(BAR.state==="idle") loadBarrios();
   if(S.pid && SRS.loaded) BAR.lo[S.pid]=SRS.lo;
   if(!BAR.fr.length && ITEMS.length) BAR.fr=frontierGroups();
   loadAllLo(false);
-  let h=offlineNote()+heatHTML();
+  let h=offlineNote()+radarCardHTML()+heatHTML();
   if(BAR.state==="ready" && S.barSel && BAR.byId[S.barSel]) h+=barDetailHTML(BAR.byId[S.barSel]);
   h+=vitrinaHTML();
   if(BAR.state==="ready") h+=barriosHTML();
@@ -2287,6 +2483,7 @@ function bindView(){
   document.querySelectorAll("[data-me]").forEach(b=>b.addEventListener("click",()=>{ if(S.db) askWho(); }));
   on("[data-info]", ()=>{ const x=$("#ptsInfo"); if(x) x.hidden=!x.hidden; });
   on("#frOpen", ()=>{ S.frOpen=!S.frOpen; render(); });
+  on("#radOpen", radarOpen);
   on("#nextQ", next);
   on("#qMap", ()=>{ S.qOpen=!S.qOpen; const x=$("#qextra"), b=$("#qMap"); if(x) x.classList.toggle("open",S.qOpen); if(b) b.setAttribute("aria-pressed",String(S.qOpen)); if(S.qOpen && x){ drawMap(); x.scrollIntoView({behavior:"smooth",block:"start"}); } }); on("#goRutas", ()=>setView("rutas")); bindFavCard();
   on("#zonasT", ()=>{ S.zonas=!zonasOn(); try{ localStorage.setItem("cbl.zonas",S.zonas?"1":"0"); }catch{} render(); });
