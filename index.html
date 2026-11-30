@@ -336,7 +336,18 @@ body.focus .qspacer{flex:1 1 auto;min-height:4px;max-height:120px}
 .hero .cta svg{width:18px;height:18px;stroke:#1A1A1A;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 .hero .ff-wrap{position:absolute;right:6px;bottom:-6px}
 .hero .bubble{right:0}
+.wstrip{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.wd{display:flex;flex-direction:column;align-items:center;gap:6px}
+.wd span{font-size:12px;font-weight:700;color:var(--muted)}
+.wd i{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:15px;background:var(--surface-2);color:var(--muted)}
+.wd.ok i{background:var(--good);color:#0B1A12}
+.wd.today i{box-shadow:inset 0 0 0 2.5px var(--brand);background:transparent}
+.wd.today span{color:var(--ink)}
+.wd.miss i{opacity:.55}
+.wd.fut i{background:transparent;box-shadow:inset 0 0 0 1.5px var(--line)}
+.card.week{padding:14px 14px 12px}
 .stats3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.st3.fill{background:linear-gradient(90deg,color-mix(in srgb,var(--good) 16%,var(--surface)) var(--f),var(--surface) var(--f))}
 .st3{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:10px 12px;min-width:0}
 .st3>span{display:block;color:var(--muted);font-size:11.5px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .st3 b{display:block;font-family:var(--display);font-size:25px;font-weight:700;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -366,8 +377,8 @@ body.focus .qspacer{flex:1 1 auto;min-height:4px;max-height:120px}
 .pod.p1 .pn{color:#E8B23A}
 .pod .pp{font-family:var(--display);font-size:21px;font-weight:700}
 .lcards{display:flex;flex-direction:column;gap:8px}
-.lc{display:flex;align-items:center;gap:12px;padding:11px 14px;background:var(--surface);border:1px solid var(--line);border-radius:16px}
-.lc.me{border-color:color-mix(in srgb,var(--brand) 55%,transparent);background:linear-gradient(90deg,color-mix(in srgb,var(--brand) 13%,var(--surface)),var(--surface) 65%)}
+.lc{display:flex;align-items:center;gap:12px;padding:11px 14px;background:linear-gradient(90deg,color-mix(in srgb,var(--ink) 7%,var(--surface)) var(--f,0%),var(--surface) var(--f,0%));border:1px solid var(--line);border-radius:16px}
+.lc.me{border-color:color-mix(in srgb,var(--brand) 55%,transparent);background:linear-gradient(90deg,color-mix(in srgb,var(--brand) 16%,var(--surface)) var(--f,0%),var(--surface) var(--f,0%))}
 .lc .ps{font-family:var(--display);font-size:20px;font-weight:700;color:var(--muted);width:16px;text-align:center}
 .lc .av{width:36px;height:36px;font-size:17px}
 .lc .nm{flex:1;min-width:0;font-weight:700}
@@ -383,21 +394,22 @@ details.info p{margin:6px 0 0;font-size:14px;color:var(--muted)}
 /* ===== Radar de barrios ===== */
 body.radar-on{overflow:hidden}
 body.radar-on nav.tabs{display:none}
-#radar{position:fixed;inset:0;z-index:80;background:#07090D;color:#E8EEF5;font-family:var(--body);animation:radIn .25s ease-out}
+#radar{position:fixed;inset:0;z-index:80;background:#0B1015;color:#E8EEF5;font-family:var(--body);animation:radIn .25s ease-out}
 @keyframes radIn{from{opacity:0;transform:scale(1.02)}to{opacity:1;transform:none}}
 #radMap{position:absolute;inset:0;background:#07090D;z-index:0}
-#radar .leaflet-container{background:#07090D;font-family:var(--body)}
+#radar .leaflet-container{background:#0B1015;font-family:var(--body)}
+#radar .rad-tiles{filter:invert(1) hue-rotate(185deg) brightness(.72) contrast(1.15) saturate(.35)}
 #radar .leaflet-control-attribution{background:rgba(7,9,13,.6);color:#6B7A8C;font-size:9px}
 #radar .leaflet-control-attribution a{color:#8FA3B8}
 .rad-vign{position:absolute;inset:0;pointer-events:none;z-index:500;background:radial-gradient(120% 80% at 50% 45%,transparent 55%,rgba(5,7,10,.75) 100%)}
 .rad-top{position:absolute;z-index:700;top:calc(10px + env(safe-area-inset-top,0px));left:12px;right:12px;display:flex;align-items:center;gap:10px}
 .rad-x{width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.12);background:rgba(15,19,26,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:#E8EEF5;font-size:17px;flex:none}
 .rad-ttl{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.05}
-.rad-ttl b{font-family:var(--display);font-size:22px;letter-spacing:.22em;background:linear-gradient(90deg,#22E39A,#38B6FF);-webkit-background-clip:text;background-clip:text;color:transparent}
+.rad-ttl b{font-family:var(--display);font-size:24px;font-weight:700;letter-spacing:.01em;color:#fff}
 .rad-ttl span{font-size:12px;color:#8FA3B8;letter-spacing:.04em}
 .rad-seg{display:flex;padding:3px;border-radius:12px;background:rgba(15,19,26,.72);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
 .rad-seg button{border:0;background:none;color:#8FA3B8;font-family:var(--display);font-weight:700;font-size:14px;letter-spacing:.06em;text-transform:uppercase;padding:6px 12px;border-radius:9px}
-.rad-seg button[aria-pressed="true"]{background:rgba(56,182,255,.18);color:#E8EEF5;box-shadow:inset 0 0 0 1px rgba(56,182,255,.45)}
+.rad-seg button[aria-pressed="true"]{background:#E7ECF1;color:#0F151B}
 .rad-kpi{position:absolute;z-index:700;top:calc(60px + env(safe-area-inset-top,0px));left:12px;right:12px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
 .rad-kpi::-webkit-scrollbar{display:none}
 .rad-kpi>*{flex:none;border:1px solid rgba(255,255,255,.1);background:rgba(15,19,26,.7);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:14px;padding:7px 12px;color:#E8EEF5;text-align:left;display:flex;flex-direction:column}
@@ -406,7 +418,7 @@ body.radar-on nav.tabs{display:none}
 .rad-kpi b em{font-style:normal;font-size:14px;color:#8FA3B8;margin-left:2px}
 .rad-kpi span{font-weight:700;font-size:13.5px;white-space:nowrap}
 .rad-leg{position:absolute;z-index:700;right:12px;top:calc(118px + env(safe-area-inset-top,0px));display:flex;align-items:center;gap:6px;font-size:10.5px;color:#8FA3B8;font-weight:600;background:rgba(15,19,26,.6);border-radius:10px;padding:5px 8px;backdrop-filter:blur(10px)}
-.rad-leg i{width:70px;height:6px;border-radius:3px;background:linear-gradient(90deg,#FF3B5C,#FFB020,#22E39A)}
+.rad-leg i{width:70px;height:6px;border-radius:3px;background:linear-gradient(90deg,#F2786A,#E2B24E,#53C98A)}
 #radar.has-sel .rad-kpi,#radar.has-sel .rad-leg{opacity:0;pointer-events:none}
 .rad-kpi,.rad-leg{transition:opacity .2s}
 .rad-load{position:absolute;z-index:700;left:50%;top:50%;transform:translate(-50%,-50%);font-size:14px;color:#8FA3B8;background:rgba(15,19,26,.8);padding:10px 16px;border-radius:12px}
@@ -424,7 +436,7 @@ body.radar-on nav.tabs{display:none}
 .rad-grip{align-self:center;width:44px;height:16px;border:0;background:none;position:relative;flex:none}
 .rad-grip::after{content:"";position:absolute;left:4px;right:4px;top:6px;height:5px;border-radius:3px;background:rgba(255,255,255,.25)}
 .rad-head{display:flex;align-items:center;gap:14px}
-.rad-ring{--p:0;--c:#22E39A;width:66px;height:66px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;position:relative;
+.rad-ring{--p:0;--c:#53C98A;width:66px;height:66px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;position:relative;
   background:conic-gradient(var(--c) calc(var(--p)*1%),rgba(255,255,255,.08) 0);box-shadow:0 0 22px color-mix(in srgb,var(--c) 45%,transparent)}
 .rad-ring::before{content:"";position:absolute;inset:6px;border-radius:50%;background:#0D1117}
 .rad-ring b,.rad-ring small{position:relative;font-family:var(--display);font-weight:700}
@@ -446,21 +458,22 @@ body.radar-on nav.tabs{display:none}
 .rad-row{width:100%;display:flex;align-items:center;gap:10px;border:0;background:none;color:#E8EEF5;padding:9px 6px;border-bottom:1px solid rgba(255,255,255,.06);text-align:left;border-radius:10px;font-size:14px}
 .rad-row>i{width:8px;height:8px;border-radius:50%;flex:none}
 .rad-row .n{flex:1;min-width:0;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.rad-row.on{background:rgba(56,182,255,.12)}
+.rad-row.on{background:rgba(255,255,255,.08)}
 .rad-row .ans{font-size:13px}
 .rad-acts{display:flex;gap:8px;margin-top:10px;flex:none}
 .rad-acts .btn{flex:1;min-height:46px;border-radius:14px}
 .rad-acts .btn.ghost{background:rgba(255,255,255,.06);color:#E8EEF5;border-color:rgba(255,255,255,.12)}
-.rad-acts .btn:not(.ghost){background:linear-gradient(90deg,#22E39A,#38B6FF);color:#04110C;border:0}
+.rad-acts .btn:not(.ghost){background:#E7ECF1;color:#0F151B;border:0}
 /* tarjeta de entrada */
-.radcard{position:relative;overflow:hidden;display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:1px solid rgba(56,182,255,.35);border-radius:20px;padding:16px;color:#E8EEF5;
-  background:radial-gradient(90% 120% at 100% 0%,rgba(34,227,154,.28),transparent 60%),radial-gradient(80% 120% at 0% 100%,rgba(56,182,255,.25),transparent 60%),#0B1016}
-.radcard .rc-glow{position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.03) 0 1px,transparent 1px 22px),repeating-linear-gradient(90deg,rgba(255,255,255,.03) 0 1px,transparent 1px 22px);pointer-events:none}
-.radcard .rc-txt{position:relative;flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
-.radcard small{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#22E39A;font-weight:700}
-.radcard b{font-family:var(--display);font-size:24px;letter-spacing:.02em}
-.radcard .rc-txt>span{font-size:13.5px;color:#9FB2C6}
-.radcard .rc-go{position:relative;flex:none;font-family:var(--display);font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:linear-gradient(90deg,#22E39A,#38B6FF);color:#04110C;border-radius:12px;padding:10px 14px}
+.radcard{display:flex;align-items:center;gap:14px;width:100%;text-align:left;border:1px solid var(--line);border-radius:20px;padding:14px;background:var(--surface);color:var(--ink)}
+.radcard .rc-map{width:58px;height:58px;border-radius:16px;flex:none;display:grid;place-items:center;background:var(--surface-2)}
+.radcard .rc-map svg{width:46px;height:46px}
+.radcard .rc-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.radcard b{font-family:var(--display);font-size:22px;font-weight:700}
+.radcard .rc-txt>span{font-size:13.5px;color:var(--muted)}
+.radcard .rc-txt strong{color:var(--ink)}
+.radcard .rc-go{width:38px;height:38px;border-radius:50%;flex:none;display:grid;place-items:center;background:var(--cta)}
+.radcard .rc-go svg{width:18px;height:18px;fill:none;stroke:var(--cta-ink);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .fails{display:flex;flex-direction:column}
 /* "Siguiente" siempre a mano en el móvil: se queda pegado abajo mientras haya contenido debajo */
 #nextQ,#rnext{position:sticky;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:30;box-shadow:0 8px 24px rgba(0,0,0,.35)}
@@ -538,7 +551,7 @@ const firebaseConfig = {
 const PARKS = ["NORTE","SUR","OESTE","CAMPANAR","SALER"];
 const PSHORT = ["Norte","Sur","Oeste","Campanar","Saler"];
 const DATA_V = "20";
-const APP_V = "46";
+const APP_V = "48";
 // Si hay una versión nueva subida, las pestañas abiertas se recargan solas (cuando no estás a mitad de preguntas),
 // para que una pestaña vieja no guarde datos con código antiguo.
 // Solo recarga si version.txt es MÁS NUEVO que esta página, y lo hace con ?v= para saltarse la caché del navegador y de GitHub.
@@ -633,7 +646,7 @@ const S = {
   quiz: null, rankRange: "semana", rankSort: "pts", champ: null, duels: [], duelsById: {}, duelForm: null, flags: [], flagsLoaded: false, route: null, rOrig: "p",
   colors: (()=>{ try{ return JSON.parse(localStorage.getItem("cbl.colors")||"[]")||[]; }catch{ return []; } })(),
   lang: (()=>{ try{ return localStorage.getItem("cbl.lang")||"va"; }catch{ return "va"; } })(),
-  free: { blocks: new Set(["C"]), n: 10, parks: new Set([0,1,2,3,4]), addr: true },
+  free: { blocks: new Set(["C","E","M","H","G","P","K"]), n: 10, parks: new Set([0,1,2,3,4]), addr: true },
 };
 if(S.view==="zonas"){ S.view="rank"; S.rankMode="bar"; }
 if(!["hoy","duelos","libre","rutas","rank","fallos"].includes(S.view)) S.view = "hoy";
@@ -992,6 +1005,13 @@ function weekStats(pid){ const t=today(), ws=weekStart(t), pws=addDays(ws,-7), p
   const cur=accRange(pid, ws, t), prev=accRange(pid, pws, pwe); return {cur, prev, delta: cur.n>=20 && prev.n>=20 ? cur.acc-prev.acc : null}; }
 function weekPos(pid){ const [from,to]=rangeDays("semana"); const rows=playerList().map(p=>{ let pts=0; const d=S.days[p.id]||{}; for(const ds in d) if(ds>=from&&ds<=to) pts+=dayPts(d[ds]); return {id:p.id,pts}; }).sort((a,b)=>b.pts-a.pts); const i=rows.findIndex(r=>r.id===pid); return i<0||!rows[i].pts?null:i+1; }
 const ARROW='<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+function weekStripHTML(){
+  if(!S.pid) return ""; const t=today(), ws=weekStart(t), d=myDays(); const L=["L","M","X","J","V","S","D"];
+  let done=0; const cells=L.map((l,k)=>{ const ds=addDays(ws,k), dy=d[ds]?.dy, ok=!!dy?.done; if(ok) done++;
+    const cls = ok ? "ok" : ds===t ? "today" : ds<t ? "miss" : "fut";
+    return `<div class="wd ${cls}"><span>${l}</span><i>${ok?"✓":ds===t?"":ds<t?"·":""}</i></div>`; }).join("");
+  return `<div class="card week"><div class="spread" style="margin-bottom:10px"><span class="eyebrow">Tu semana</span><span class="muted" style="font-size:13px"><b style="color:var(--ink)">${done}</b>/7 retos</span></div><div class="wstrip">${cells}</div></div>`;
+}
 function hoyHTML(){
   const ds = today(); const mine = myDays()[ds]?.dy;
   const ids = dailyIds(ds);
@@ -1000,22 +1020,23 @@ function hoyHTML(){
   const rc = rankCardHTML();
   const st = S.pid ? streak(S.pid) : 0, n = dailyIds(ds).length, mix=(t=>t.charAt(0).toUpperCase()+t.slice(1))(mixText(dailyPlan(ds).mix));
   h += `<div class="vtop"><div><small>${esc(longDate(ds).replace(/^./,c=>c.toUpperCase()))}</small><h1 class="ttl">${S.pid&&S.players[S.pid]?`Hola, ${esc(aliasOf(S.pid))}`:"Liga del Callejero"}</h1></div><div class="rt">${st?`<span class="streakp" title="Días seguidos haciendo el reto">🔥 <span class="num">${st}</span></span>`:""}${meBtnHTML()}</div></div>`;
+  h += weekStripHTML();
   h += `<div class="hero${done?" done":""}"><div class="ey">${done?"Reto del día · hecho":"Reto del día"}</div>`;
   if(done) h += `<h2 class="num">${fmt(mine.pts)} <small>/ ${mine.n||n} · ${fmtT(mine.ms||0)}</small></h2><p>${mix}.</p>`;
   else h += `<h2>${n} preguntas</h2><p>${mix}. Las mismas para todos.</p><button class="cta" id="startDaily">${started?`Seguir · ${mine.ans.length}/${n}`:"Empezar"} ${ARROW}</button>`;
   h += `<div class="ff-wrap">${ffSlot(S.pid,92)}</div></div>`;
   if(S.pid && S.players[S.pid]){ const wp=weekPos(S.pid), ra=rankAcc(S.pid), rk=rankOf(S.pid);
     const w=weekStats(S.pid), dl=w.delta, dTxt = dl==null ? "" : `<em class="dl ${dl>=0.5?"up":dl<=-0.5?"down":"eq"}">${dl>=0.5?"▲":dl<=-0.5?"▼":"="} ${Math.abs(Math.round(dl))}</em>`;
-    h += `<div class="stats3"><div class="st3"><span>Acierto</span><b class="num">${w.cur.n?Math.round(w.cur.acc):"–"}<small>${w.cur.n?"%":""}</small>${dTxt}</b>${dl!=null?`<div class="dlrow"><span>vs la pasada</span></div>`:`<div class="dlrow"><span>${w.prev.n?`Pasada: ${Math.round(w.prev.acc)} %`:"esta semana"}</span></div>`}</div><div class="st3"><span>Liga</span><b class="num">${wp?wp+"º":"–"}</b><div class="dlrow"><span>esta semana</span></div></div><div class="st3"><span>Rango</span><b>${rk?esc(rk.name):"–"}</b><div class="dlrow"><span>${ra.n?Math.round(ra.acc)+" % · 15 días":"&nbsp;"}</span></div></div></div>`; }
+    h += `<div class="stats3"><div class="st3 fill" style="--f:${w.cur.n?Math.round(w.cur.acc):0}%"><span>Acierto</span><b class="num">${w.cur.n?Math.round(w.cur.acc):"–"}<small>${w.cur.n?"%":""}</small>${dTxt}</b>${dl!=null?`<div class="dlrow"><span>vs la pasada</span></div>`:`<div class="dlrow"><span>${w.prev.n?`Pasada: ${Math.round(w.prev.acc)} %`:"esta semana"}</span></div>`}</div><div class="st3"><span>Liga</span><b class="num">${wp?wp+"º":"–"}</b><div class="dlrow"><span>esta semana</span></div></div><div class="st3"><span>Rango</span><b>${rk?esc(rk.name):"–"}</b><div class="dlrow"><span>${ra.n?Math.round(ra.acc)+" % · 15 días":"&nbsp;"}</span></div></div></div>`; }
   // cómo van los demás
   const ps = playerList();
   if(ps.length){
     const rows = ps.map(p=>{ const dy=S.days[p.id]?.[ds]?.dy; return {p,dy}; })
       .sort((x,y)=>(!!y.dy?.done - !!x.dy?.done) || ((y.dy?.pts||0)-(x.dy?.pts||0)) || ((x.dy?.ms||9e9)-(y.dy?.ms||9e9)));
     h += `<div class="card"><div class="spread"><h3 style="font-size:22px">Hoy</h3><span class="muted" style="font-size:13px">${rows.filter(r=>r.dy?.done).length} de ${rows.length} han jugado</span></div><div style="margin-top:4px">`;
-    let pos=0;
+    let pos=0, prevPts=null, prevPos=0;
     for(const {p,dy} of rows){
-      const fin = dy?.done; if(fin) pos++; const see = fin && (done||p.id===S.pid);
+      const fin = dy?.done; if(fin){ pos++; if(prevPts!=null && dy.pts===prevPts) pos=prevPos; prevPts=dy.pts; prevPos=pos; } const see = fin && (done||p.id===S.pid);
       const msg = see && dy.msg ? `<small>“${esc(dy.msg)}”</small>` : "";
       let right;
       if(see) right = `<span class="sc num">${fmt(dy.pts)}<small>${fmtT(dy.ms||0)}</small></span>`;
@@ -1029,7 +1050,7 @@ function hoyHTML(){
     if(done) h += duelHTML(ds, ids);
     const y = addDays(ds,-1);
     const yw = ps.map(p=>({p,dy:S.days[p.id]?.[y]?.dy})).filter(r=>r.dy?.done).sort((a,b)=>(b.dy.pts-a.dy.pts)||(a.dy.ms-b.dy.ms));
-    if(yw.length) h += `<p class="muted" style="margin:0;font-size:14px">Ayer ganó <b style="color:var(--ink)">${esc(yw[0].p.alias)}</b> con ${fmt(yw[0].dy.pts)} puntos en ${fmtT(yw[0].dy.ms)}.</p>`;
+    if(yw.length){ const top=yw.filter(r=>r.dy.pts===yw[0].dy.pts); h += `<p class="muted" style="margin:0;font-size:14px">${top.length>1?`Ayer empataron <b style="color:var(--ink)">${top.map(r=>esc(r.p.alias)).join(" y ")}</b>`:`Ayer ganó <b style="color:var(--ink)">${esc(yw[0].p.alias)}</b>`} con ${fmt(yw[0].dy.pts)} puntos.</p>`; }
   }
   h += rc;
   h += feedHTML();
@@ -1142,7 +1163,7 @@ function ligaHTML(){
   const winsBy = {};
   for(let ds=from<"2000"?earliestDay():from; ds<=to && ds<today(); ds=addDays(ds,1)){
     const w = ps.map(p=>({id:p.id,dy:S.days[p.id]?.[ds]?.dy})).filter(x=>x.dy?.done).sort((a,b)=>(b.dy.pts-a.dy.pts)||(a.dy.ms-b.dy.ms));
-    if(w.length>1) winsBy[w[0].id] = (winsBy[w[0].id]||0)+1;
+    if(w.length>1) for(const x of w) if(x.dy.pts===w[0].dy.pts) winsBy[x.id] = (winsBy[x.id]||0)+1;
   }
   let h = `<div class="seg full" role="group">${["hoy","semana","mes","todo"].map(r=>`<button data-range="${r}" aria-pressed="${S.rankRange===r}">${r==="todo"?"Total":r}</button>`).join("")}</div>`;
   if(!rows.length) return h + `<div class="card"><p class="muted" style="margin:0">Aún no hay nadie en la liga. Elige tu nombre para estrenarla.</p></div>` + recordsHTML();
@@ -1151,7 +1172,8 @@ function ligaHTML(){
     h += `<div class="podium">${order.map(r=>{ const k=byPts.indexOf(r)+1; return `<div class="pod p${k}">${ffSlot(r.p.id,k===1?78:62,true)}<div class="who2">${esc(aliasOf(r.p.id))}${S.champ===r.p.id?" 🏆":""}</div><div class="bar"><span class="pn">${k}</span><span class="pp num">${fmt(r.pts)}</span></div></div>`; }).join("")}</div>`; }
   h += `<div class="spread"><div class="seg" role="group" style="font-size:13px">${[["pts","Puntos"],["reto","Reto"],["acc","Acierto"]].map(([k,l])=>`<button data-sort="${k}" aria-pressed="${S.rankSort===k}">${l}</button>`).join("")}</div><button class="linkbtn" data-info style="font-size:13.5px;color:var(--muted);text-decoration:none">ⓘ Cómo se puntúa</button></div>
     <p class="muted" id="ptsInfo" hidden style="margin:0;font-size:14px">Puntos = reto diario + entreno libre. Los dos parques bien, 1 punto. Principal bien y apoyo mal, medio punto. Si fallas el principal, 0. Desde 10 aciertos seguidos, ×1,5. Los repasos suman puntos pero no cuentan para el % de acierto.</p>`;
-  h += `<div class="lcards">${rows.map((r,i)=>`<div class="lc${r.p.id===S.pid?" me":""}"><span class="ps">${i+1}</span>${avatar(r.p.id)}<div class="nm"><div class="n1">${esc(aliasOf(r.p.id))}${S.champ===r.p.id?" 🏆":""}</div><div class="tags"><span>${r.n?Math.round(r.acc*100)+" %":"– %"}</span>${r.streak?`<span>🔥 ${r.streak} d</span>`:""}${winsBy[r.p.id]?`<span>🏆 ${winsBy[r.p.id]}</span>`:""}<span>${r.retos} reto${r.retos===1?"":"s"}</span></div></div><div class="bp num">${S.rankSort==="acc"?(r.n?Math.round(r.acc*100)+"%":"–"):fmt(S.rankSort==="reto"?r.dpts:r.pts)}<small>${S.rankSort==="pts"?fmt(r.dpts)+" reto":fmt(r.pts)+" pts"}</small></div></div>`).join("")}</div>`;
+  const maxV=Math.max(1e-9,...rows.map(r=>S.rankSort==="acc"?r.acc:S.rankSort==="reto"?r.dpts:r.pts));
+  h += `<div class="lcards">${rows.map((r,i)=>`<div class="lc${r.p.id===S.pid?" me":""}" style="--f:${Math.round(100*(S.rankSort==="acc"?r.acc:S.rankSort==="reto"?r.dpts:r.pts)/maxV)}%"><span class="ps">${i+1}</span>${avatar(r.p.id)}<div class="nm"><div class="n1">${esc(aliasOf(r.p.id))}${S.champ===r.p.id?" 🏆":""}</div><div class="tags"><span>${r.n?Math.round(r.acc*100)+" %":"– %"}</span>${r.streak?`<span>🔥 ${r.streak} d</span>`:""}${winsBy[r.p.id]?`<span>🏆 ${winsBy[r.p.id]}</span>`:""}<span>${r.retos} reto${r.retos===1?"":"s"}</span></div></div><div class="bp num">${S.rankSort==="acc"?(r.n?Math.round(r.acc*100)+"%":"–"):fmt(S.rankSort==="reto"?r.dpts:r.pts)}<small>${S.rankSort==="pts"?fmt(r.dpts)+" reto":fmt(r.pts)+" pts"}</small></div></div>`).join("")}</div>`;
   { const lead = rows[0], me = rows.find(r=>r.p.id===S.pid);
     if(S.rankSort==="pts"){ if(me && lead && me!==lead && lead.pts>0) h += `<p class="muted" style="margin:0;font-size:14px;text-align:center">Te faltan <b style="color:var(--ink)">${fmt(lead.pts-me.pts)}</b> puntos para pillar a ${esc(lead.p.alias)}.</p>`;
       else if(me && me===lead && rows[1] && me.pts>0) h += `<p class="muted" style="margin:0;font-size:14px;text-align:center">Vas primero, con <b style="color:var(--ink)">${fmt(me.pts-rows[1].pts)}</b> puntos de ventaja.</p>`; } }
@@ -1165,7 +1187,7 @@ function recordsHTML(){
   const iDone = !!myDays()[today()]?.dy?.done;
   const rows = ps.map(p=>{ let bd=null; const d=S.days[p.id]||{}; for(const ds in d){ const dy=d[ds].dy; if(dy?.done && (ds<today()||iDone||p.id===S.pid) && (!bd || dy.pts>bd.pts || (dy.pts===bd.pts && dy.ms<bd.ms))) bd={pts:dy.pts,ms:dy.ms||0}; } return {p, sv:survBest(p.id), bd, titles:titles[p.id]||0}; }).sort((a,b)=>b.titles-a.titles || b.sv-a.sv);
   let h = `<div class="card"><h3 style="font-size:22px">Palmarés y récords</h3><div class="scroll" style="margin-top:8px"><table class="tbl"><thead><tr><th></th><th>Jugador</th><th title="Semanas ganadas">Títulos</th><th title="Mejor racha en Supervivencia">Superv.</th><th>Mejor reto</th><th title="Duelos ganados">Duelos</th></tr></thead><tbody>`;
-  for(const r of rows) h += `<tr class="${r.p.id===S.pid?"me":""}"><td></td><td>${whoHTML(r.p.id)}</td><td class="big">${r.titles}</td><td>${r.sv||"–"}</td><td>${r.bd?`${fmt(r.bd.pts)} · ${fmtT(r.bd.ms)}`:"–"}</td><td>${duelsWon(r.p.id)}</td></tr>`;
+  for(const r of rows) h += `<tr class="${r.p.id===S.pid?"me":""}"><td></td><td>${whoHTML(r.p.id)}</td><td class="big">${r.titles}</td><td>${r.sv||"–"}</td><td>${r.bd?fmt(r.bd.pts):"–"}</td><td>${duelsWon(r.p.id)}</td></tr>`;
   h += `</tbody></table></div>`;
   if(history.length) h += `<p class="muted" style="font-size:13px;margin:10px 0 0">Últimos campeones: ${history.slice(-5).reverse().map(x=>`semana del ${new Date(x.ws+"T12:00:00Z").toLocaleDateString("es-ES",{day:"numeric",month:"short",timeZone:"UTC"})}, ${esc(aliasOf(x.id))} (${fmt(x.pts)})`).join(" · ")}</p>`;
   else h += `<p class="muted" style="font-size:13px;margin:10px 0 0">Quien más puntos haga de lunes a domingo se lleva un título y luce la corona ♛ junto a su nombre toda la semana siguiente.</p>`;
@@ -2052,7 +2074,7 @@ function drawHeat(){
 // ======================= RADAR DE BARRIOS (mapa a pantalla completa) =======================
 const RAD = { map:null, el:null, sel:null, who:"me", tab:"bad", layers:null, streetL:null, polys:{}, focusId:null, open:false };
 const radHeat = acc => { const t=Math.max(0,Math.min(1,(acc-0.5)/0.45)); // 50 % rojo neón → 72 % ámbar → 95 % verde neón
-  const stops=[[0,[255,59,92]],[0.5,[255,176,32]],[1,[34,227,154]]]; let i=0; while(i<stops.length-2 && t>stops[i+1][0]) i++;
+  const stops=[[0,[242,120,106]],[0.5,[226,178,78]],[1,[83,201,138]]]; let i=0; while(i<stops.length-2 && t>stops[i+1][0]) i++;
   const [a,ca]=stops[i], [b,cb]=stops[i+1], u=(t-a)/(b-a); return `rgb(${ca.map((v,k)=>Math.round(v+(cb[k]-v)*u)).join(",")})`; };
 const radLo = () => RAD.who==="me" ? (SRS.loaded ? SRS.lo : BAR.lo[S.pid]) || {} : null;
 function radStat(b){
@@ -2066,9 +2088,9 @@ function radarOpen(){
   if(S.pid && SRS.loaded) BAR.lo[S.pid]=SRS.lo; loadAllLo(false);
   RAD.open=true; RAD.sel=null; RAD.focusId=null;
   document.body.classList.add("radar-on");
-  const el=RAD.el=document.createElement("div"); el.id="radar"; el.setAttribute("role","dialog"); el.setAttribute("aria-label","Radar de barrios");
+  const el=RAD.el=document.createElement("div"); el.id="radar"; el.setAttribute("role","dialog"); el.setAttribute("aria-label","Mapa de barrios");
   el.innerHTML=`<div id="radMap"></div><div class="rad-vign"></div>
-    <div class="rad-top"><button class="rad-x" id="radX" aria-label="Cerrar">✕</button><div class="rad-ttl"><b>RADAR</b><span>Acierto por barrio</span></div>
+    <div class="rad-top"><button class="rad-x" id="radX" aria-label="Cerrar">✕</button><div class="rad-ttl"><b>Mapa de barrios</b><span>Toca uno para ver sus calles</span></div>
       <div class="rad-seg" role="group"><button data-radw="me" aria-pressed="true">Tú</button><button data-radw="grp" aria-pressed="false">Grupo</button></div></div>
     <div class="rad-kpi" id="radKpi"></div>
     <div class="rad-leg"><span>50 %</span><i></i><span>95 %</span></div>
@@ -2078,9 +2100,8 @@ function radarOpen(){
   el.querySelector("#radX").addEventListener("click", radarClose);
   el.querySelectorAll("[data-radw]").forEach(b=>b.addEventListener("click",()=>{ RAD.who=b.dataset.radw; el.querySelectorAll("[data-radw]").forEach(x=>x.setAttribute("aria-pressed",String(x===b))); radarPaint(); if(RAD.sel) radarSheet(); }));
   const m=RAD.map=L.map("radMap",{zoomControl:false, attributionControl:true, preferCanvas:false, zoomSnap:0.25}).setView([39.4699,-0.3763],12.5);
-  L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_nolabels/{z}/{x}/{y}{r}.png",{subdomains:"abcd",maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions" target="_blank" rel="noopener">CARTO</a>'}).addTo(m);
-  m.createPane("radLabels"); m.getPane("radLabels").style.zIndex=650; m.getPane("radLabels").style.pointerEvents="none";
-  L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_only_labels/{z}/{x}/{y}{r}.png",{subdomains:"abcd",maxZoom:19,pane:"radLabels",opacity:.55}).addTo(m);
+  // Mapa base de OpenStreetMap (sin clave), oscurecido con un filtro para que pegue con el resto.
+  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,className:"rad-tiles",attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'}).addTo(m);
   m.createPane("radStreets"); m.getPane("radStreets").style.zIndex=450;
   m.on("click",e=>{ if(!e.originalEvent._radHit){ RAD.sel=null; RAD.focusId=null; radarPaint(); radarSheet(); } });
   try{ history.pushState({radar:1},""); }catch{}
@@ -2123,7 +2144,7 @@ function radarSelect(id){
 }
 function radState(id){ const lo=RAD.who==="me"?radLo():null; if(lo){ const v=lo[id]; return v==null?"new":v>=1?"ok":v>0?"half":"bad"; }
   let a=0,s=0; for(const p of playerList()){ const v=BAR.lo[p.id]?.[id]; if(v!=null){ a++; s+=v; } } if(!a) return "new"; const m=s/a; return m>=.99?"ok":m>=.5?"half":"bad"; }
-const RADC={ok:"#22E39A",half:"#FFB020",bad:"#FF3B5C",new:"#6B7A8C"};
+const RADC={ok:"#53C98A",half:"#E2B24E",bad:"#F2786A",new:"#6B7A8C"};
 function radarStreets(){
   const m=RAD.map; if(!m) return; if(RAD.streetL){ RAD.streetL.remove(); RAD.streetL=null; }
   const b=RAD.sel&&BAR.byId[RAD.sel]; if(!b) return;
@@ -2159,7 +2180,8 @@ function radarSheet(){
   sh.querySelector("#radPrac").addEventListener("click",()=>{ const ids=sample(activePool(b.items), Math.min(20,b.items.length), Math.random); radarClose(); S.view="libre"; startQuiz("barrio", ids); });
   sh.querySelector("#radFails").addEventListener("click",()=>{ const ids=[...groups.bad,...groups.half]; if(!ids.length) return; radarClose(); S.view="fallos"; startQuiz("fails", sample(ids, Math.min(20,ids.length), Math.random)); });
 }
-function radarCardHTML(){ return window.L ? `<button class="radcard" id="radOpen"><span class="rc-glow"></span><span class="rc-txt"><small>Nuevo</small><b>Radar de barrios</b><span>Mapa de calor a pantalla completa. Toca un barrio y mira qué calles fallas.</span></span><span class="rc-go">Abrir</span></button>` : ""; }
+function radarCardHTML(){ if(!window.L) return ""; const lo=SRS.loaded?SRS.lo:null; let a=0,s1=0; if(lo) for(const id of BYBLOCK.C||[]){ const v=lo[id]; if(v!=null){ a++; s1+=v; } }
+  return `<button class="radcard" id="radOpen"><span class="rc-map" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M14 10l12 4 12-6 12 6 4 18-6 14-12 10-14-2-10-12-4-16z" style="fill:color-mix(in srgb,var(--good) 30%,transparent);stroke:var(--good);stroke-width:1.5"/><path d="M26 14l-2 18 14 4 12-6M24 32l-8 10M38 36l2 16" style="fill:none;stroke:var(--half);stroke-width:1.5"/><circle cx="38" cy="36" r="3.5" style="fill:var(--bad)"/></svg></span><span class="rc-txt"><b>Mapa de barrios</b><span>${a?`Tu acierto en calles: <strong>${Math.round(100*s1/a)} %</strong> · toca un barrio y mira qué calles fallas`:"Toca un barrio y mira qué calles fallas"}</span></span><span class="rc-go" aria-hidden="true">${ARROW}</span></button>`; }
 function zonasHTML(){
   if(BAR.state==="idle") loadBarrios();
   if(S.pid && SRS.loaded) BAR.lo[S.pid]=SRS.lo;
