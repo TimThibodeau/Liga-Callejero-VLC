@@ -624,9 +624,14 @@ body.radar-on nav.tabs{display:none}
 .rc-fa #duelGo{background:#F4C21B;color:#1B1F24;border:0;font-size:18px}
 
 /* ===== VS estilo videojuego ===== */
-.vslist{display:flex;flex-direction:column;gap:16px}
+.vslist{display:flex;flex-direction:column;gap:12px}
+.vs-img{position:absolute;left:50%;top:54%;height:84%;width:auto;transform:translate(-50%,-50%);z-index:3;pointer-events:none;filter:drop-shadow(0 6px 10px rgba(0,0,0,.35));animation:vsPulseI 2.4s ease-in-out infinite}
+.vs-stage.big .vs-img{height:min(40%,240px);top:30%}
+@keyframes vsPulseI{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,-50%) scale(1.06)}}
+.vs-intro .vs-img{animation:slamI .45s cubic-bezier(.2,1.4,.4,1) .55s both,vsPulseI 2.4s ease-in-out 1s infinite}
+@keyframes slamI{from{transform:translate(-50%,-50%) scale(3.2);opacity:0}to{transform:translate(-50%,-50%) scale(1);opacity:1}}
 .vs3{border-radius:26px;overflow:hidden;background:#101722;border:3px solid #1F2B3B;box-shadow:0 16px 36px rgba(0,0,0,.28);display:flex;flex-direction:column}
-.vs-stage{position:relative;height:236px;overflow:hidden;isolation:isolate}
+.vs-stage{position:relative;height:146px;overflow:hidden;isolation:isolate}
 .vs-stage.big{height:min(72vh,520px);border-radius:28px}
 .vs-pan{position:absolute;inset:0}
 .vs-pan.a{background:radial-gradient(90% 80% at 20% 60%,color-mix(in srgb,#fff 18%,var(--a)),var(--a) 55%,color-mix(in srgb,#000 35%,var(--a)));clip-path:polygon(0 0,62% 0,40% 100%,0 100%)}
@@ -634,10 +639,10 @@ body.radar-on nav.tabs{display:none}
 .vs-cut{position:absolute;inset:0;background:linear-gradient(105deg,transparent 49.2%,rgba(255,255,255,.95) 49.6%,rgba(255,255,255,.95) 50.4%,transparent 50.8%);transform:skewX(-12deg);filter:drop-shadow(0 0 8px rgba(255,255,255,.8));z-index:1;pointer-events:none}
 .vs-sp{position:absolute;bottom:-6px;left:var(--x);width:5px;height:5px;border-radius:50%;background:#FFD66B;box-shadow:0 0 8px #FFB020;opacity:0;animation:vsSpark var(--s) linear var(--d) infinite;z-index:1}
 @keyframes vsSpark{0%{transform:translate(0,0);opacity:0}15%{opacity:1}100%{transform:translate(14px,-210px);opacity:0}}
-.vs-fig{position:absolute;bottom:-14px;z-index:2}
+.vs-fig{position:absolute;bottom:-8px;z-index:2}
 .vs-fig .ff{filter:drop-shadow(0 12px 10px rgba(0,0,0,.45))}
-.vs-fig.me{left:0}.vs-fig.me .fig{transform:rotate(-4deg)}
-.vs-fig.rv{right:0}.vs-fig.rv .fig{transform:scaleX(-1) rotate(-4deg)}
+.vs-fig.me{left:10px}.vs-fig.me .fig{transform:rotate(-4deg)}
+.vs-fig.rv{right:10px}.vs-fig.rv .fig{transform:scaleX(-1) rotate(-4deg)}
 .vs-bolt{position:absolute;left:50%;top:50%;width:70px;height:130px;transform:translate(-50%,-50%) rotate(8deg);z-index:2;filter:drop-shadow(0 0 10px #FFE58A)}
 .vs-bolt path{fill:#FFF5C2;animation:bolt 2.4s steps(1) infinite}
 @keyframes bolt{0%,100%{opacity:.95}45%{opacity:.2}48%{opacity:1}52%{opacity:.4}}
@@ -646,13 +651,14 @@ body.radar-on nav.tabs{display:none}
   filter:drop-shadow(0 4px 0 #5A2100) drop-shadow(0 8px 14px rgba(0,0,0,.45));animation:vsPulse 2.4s ease-in-out infinite}
 .vs-stage.big .vs-word{font-size:120px;-webkit-text-stroke:4px #7A2E00}
 @keyframes vsPulse{0%,100%{transform:translate(-50%,-52%) rotate(-6deg) scale(1)}50%{transform:translate(-50%,-52%) rotate(-6deg) scale(1.06)}}
-.vs-tags{position:absolute;top:10px;left:10px;right:10px;display:flex;justify-content:space-between;z-index:4}
-.vs-tag{display:flex;align-items:center;gap:6px;font-family:var(--display);font-weight:700;font-size:16px;letter-spacing:.04em;text-transform:uppercase;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.3);background:rgba(0,0,0,.22);border-radius:20px;padding:3px 10px 3px 3px}
-.vs-tag.b{padding:3px 3px 3px 10px}.vs-tag .av{width:26px;height:26px;font-size:13px;border:2px solid rgba(255,255,255,.85)}
-.vs-info{display:flex;align-items:center;gap:10px;padding:12px 14px 0;color:#E7ECF1}
-.vs-info p{margin:0;font-size:14px;line-height:1.3;flex:1}.vs-info p b{color:#fff}
-.vs-info .rc-last i{width:24px;height:24px}
-.vs-btn{margin:12px 14px 14px;border:0;border-radius:18px;padding:14px;font-family:var(--display);font-weight:700;font-size:24px;letter-spacing:.04em;text-transform:uppercase;color:#fff;
+.vs-tags{position:absolute;top:8px;left:8px;right:8px;display:flex;justify-content:space-between;z-index:4}
+.vs-stage.big .vs-tag{font-size:16px}
+.vs-tag{display:flex;align-items:center;gap:6px;font-family:var(--display);font-weight:700;font-size:14px;letter-spacing:.04em;text-transform:uppercase;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.3);background:rgba(0,0,0,.22);border-radius:20px;padding:3px 10px 3px 3px}
+.vs-tag.b{padding:3px 3px 3px 10px}.vs-tag .av{width:22px;height:22px;font-size:11px;border:2px solid rgba(255,255,255,.85)}
+.vs-info{display:flex;align-items:center;gap:10px;padding:10px 12px 0;color:#E7ECF1}
+.vs-info p{margin:0;font-size:13px;line-height:1.3;flex:1}.vs-info p b{color:#fff}
+.vs-info .rc-last i{width:20px;height:20px;font-size:10.5px}
+.vs-btn{margin:10px 12px 12px;border:0;border-radius:16px;padding:9px;font-family:var(--display);font-weight:700;font-size:20px;letter-spacing:.04em;text-transform:uppercase;color:#fff;
   background:linear-gradient(180deg,#FFB547 0%,#FF8A1F 55%,#F06A0F 100%);box-shadow:inset 0 2px 0 rgba(255,255,255,.55),inset 0 -4px 0 rgba(0,0,0,.18),0 6px 0 #A9440A,0 10px 18px rgba(240,106,15,.35);text-shadow:0 2px 0 rgba(0,0,0,.25);transition:transform .12s,box-shadow .12s}
 .vs-btn:active{transform:translateY(4px);box-shadow:inset 0 2px 0 rgba(255,255,255,.55),inset 0 -4px 0 rgba(0,0,0,.18),0 2px 0 #A9440A,0 4px 10px rgba(240,106,15,.3)}
 .vs3 .rc-form{margin:12px 14px 14px}
@@ -787,7 +793,7 @@ const firebaseConfig = {
 const PARKS = ["NORTE","SUR","OESTE","CAMPANAR","SALER"];
 const PSHORT = ["Norte","Sur","Oeste","Campanar","Saler"];
 const DATA_V = "20";
-const APP_V = "53";
+const APP_V = "55";
 // Si hay una versión nueva subida, las pestañas abiertas se recargan solas (cuando no estás a mitad de preguntas),
 // para que una pestaña vieja no guarde datos con código antiguo.
 // Solo recarga si version.txt es MÁS NUEVO que esta página, y lo hace con ?v= para saltarse la caché del navegador y de GitHub.
@@ -1699,8 +1705,8 @@ const BOLT='<svg class="vs-bolt" viewBox="0 0 120 220" aria-hidden="true"><path 
 function vsStage(me, rv, big){ const ca=colorOf(me), cb=colorOf(rv);
   return `<div class="vs-stage${big?" big":""}" style="--a:${ca};--b:${cb}"><div class="vs-pan a"></div><div class="vs-pan b"></div><div class="vs-cut"></div>
     ${Array.from({length:9},(_,k)=>`<i class="vs-sp" style="--x:${8+k*11}%;--d:${(k*0.37)%2.2}s;--s:${1.6+(k%3)*0.5}s"></i>`).join("")}
-    <div class="vs-fig me">${ffSlot(me,big?190:136,true)}</div><div class="vs-fig rv">${ffSlot(rv,big?190:136,true)}</div>
-    ${BOLT}<div class="vs-word" aria-hidden="true">VS</div>
+    <div class="vs-fig me">${ffSlot(me,big?170:82,true)}</div><div class="vs-fig rv">${ffSlot(rv,big?170:82,true)}</div>
+    ${FF_IMG?`<img class="vs-img" src="vs.webp?v=${APP_V}" alt="" draggable="false">`:`${BOLT}<div class="vs-word" aria-hidden="true">VS</div>`}
     <div class="vs-tags"><span class="vs-tag a">${avatar(me)}Tú</span><span class="vs-tag b">${esc(aliasOf(rv))}${avatar(rv)}</span></div></div>`; }
 function arenaHTML(r){ const h=h2h(r.id), f=S.duelForm, open=f&&f.fixed&&f.rival===r.id;
   const msg = !h.n ? "Aún no os habéis enfrentado." : h.streak>=2 ? (h.sk==="w"?`Le has ganado los últimos <b>${h.streak}</b>.`:h.sk==="l"?`Te ha ganado los últimos <b>${h.streak}</b>. Toca revancha.`:`<b>${h.streak}</b> empates seguidos.`) : h.sk==="w" ? "Ganaste el último." : h.sk==="l" ? "Perdiste el último. Toca revancha." : "El último acabó en empate.";
