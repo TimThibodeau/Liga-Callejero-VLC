@@ -793,7 +793,7 @@ const firebaseConfig = {
 const PARKS = ["NORTE","SUR","OESTE","CAMPANAR","SALER"];
 const PSHORT = ["Norte","Sur","Oeste","Campanar","Saler"];
 const DATA_V = "20";
-const APP_V = "55";
+const APP_V = "56";
 // Si hay una versión nueva subida, las pestañas abiertas se recargan solas (cuando no estás a mitad de preguntas),
 // para que una pestaña vieja no guarde datos con código antiguo.
 // Solo recarga si version.txt es MÁS NUEVO que esta página, y lo hace con ?v= para saltarse la caché del navegador y de GitHub.
@@ -807,7 +807,7 @@ document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==
 window.addEventListener("pageshow",e=>{ if(e.persisted && !S.quiz) location.reload(); });
 setInterval(()=>{ if(document.visibilityState==="visible") checkVersion(); }, 300000);
 setInterval(checkVersion, 10*60*1000);
-setTimeout(checkVersion, 4000);
+checkVersion();
 let DATA_BASE = 1e9;
 const NEW_ITEMS_FROM = "2026-10-30";
 const TYPE_ES = {"C/":"Calle","AV":"Avenida","PL":"Plaza","PL.":"Plaza","CAMI":"Camino","CTRA":"Carretera","ENTD":"Entrada","CV":"Camino Viejo","SENDA":"Senda","PG":"Paseo","PTGE":"Pasaje","GV":"Gran Vía","PTDA":"Partida","PARTIDA":"Partida","CRA":"Carrera","GRUP":"Grupo","BARRI":"Barrio","PONT":"Puente","GLORIETA":"Glorieta"};
