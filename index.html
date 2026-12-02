@@ -272,7 +272,7 @@ section.view{display:flex;flex-direction:column;gap:16px}
 .park.dim{opacity:.38}
 .qextra{display:none;flex-direction:column;gap:12px}
 .qextra.open{display:flex}
-section.view.answered{padding-bottom:150px}
+section.view.answered{padding-bottom:156px}
 .frsum{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;text-align:left;border:1px solid var(--line);background:var(--surface-2);border-radius:14px;padding:11px 14px;font-size:14.5px}
 .frsum>span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .frset{display:flex;flex-direction:column;gap:8px}
@@ -298,7 +298,7 @@ body.focus section.view.quizv{min-height:calc(100svh - 24px - env(safe-area-inse
 body.focus .qspacer{flex:1 1 auto;min-height:4px;max-height:120px}
 @keyframes shake{0%,100%{transform:none}20%{transform:translateX(-6px)}40%{transform:translateX(5px)}60%{transform:translateX(-3px)}80%{transform:translateX(2px)}}
 .answered .plaque.shake{animation:shake .35s ease-out}
-.qsheet{position:fixed;left:0;right:0;bottom:0;z-index:45;max-width:720px;margin:0 auto;border-radius:24px 24px 0 0;padding:16px max(16px,env(safe-area-inset-left,0px)) calc(16px + env(safe-area-inset-bottom,0px));
+.qsheet{will-change:transform;position:fixed;left:0;right:0;bottom:0;z-index:45;max-width:720px;margin:0 auto;border-radius:24px 24px 0 0;padding:16px max(16px,env(safe-area-inset-left,0px)) calc(16px + env(safe-area-inset-bottom,0px));
   background:var(--surface);border-top:1px solid var(--line);box-shadow:0 -10px 30px rgba(0,0,0,.18);animation:sheetUp .22s cubic-bezier(.2,.8,.2,1)}
 @keyframes sheetUp{from{transform:translateY(40%);opacity:.4}to{transform:none;opacity:1}}
 .qsheet.v1{background:linear-gradient(180deg,color-mix(in srgb,var(--good) 20%,var(--surface)) 0%,var(--surface) 100%)}
@@ -709,8 +709,9 @@ section.view.enter>*{animation:rise .42s cubic-bezier(.2,.8,.2,1) both}
 section.view.enter>*:nth-child(2){animation-delay:.04s}section.view.enter>*:nth-child(3){animation-delay:.08s}section.view.enter>*:nth-child(4){animation-delay:.12s}section.view.enter>*:nth-child(5){animation-delay:.16s}section.view.enter>*:nth-child(n+6){animation-delay:.2s}
 @keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 /* nueva pregunta: el cartel entra deslizando */
-section.view.qin .plaque{animation:plaqIn .3s cubic-bezier(.2,.8,.2,1) both}
-section.view.qin .pick{animation:rise .3s cubic-bezier(.2,.8,.2,1) .05s both}
+section.view.qin .plaque{animation:plaqIn .26s cubic-bezier(.2,.8,.2,1) both;will-change:transform,opacity}
+section.view.qin .pick{animation:riseQ .26s cubic-bezier(.2,.8,.2,1) .04s both;will-change:transform,opacity}
+@keyframes riseQ{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @keyframes plaqIn{from{opacity:0;transform:translateX(26px) rotate(1deg)}to{opacity:1;transform:none}}
 nav.tabs button svg{transition:transform .2s cubic-bezier(.2,.8,.2,1)}
 nav.tabs button[aria-selected="true"] svg{transform:translateY(-1px) scale(1.08)}
@@ -793,7 +794,7 @@ const firebaseConfig = {
 const PARKS = ["NORTE","SUR","OESTE","CAMPANAR","SALER"];
 const PSHORT = ["Norte","Sur","Oeste","Campanar","Saler"];
 const DATA_V = "20";
-const APP_V = "56";
+const APP_V = "58";
 // Si hay una versión nueva subida, las pestañas abiertas se recargan solas (cuando no estás a mitad de preguntas),
 // para que una pestaña vieja no guarde datos con código antiguo.
 // Solo recarga si version.txt es MÁS NUEVO que esta página, y lo hace con ?v= para saltarse la caché del navegador y de GitHub.
@@ -1205,7 +1206,8 @@ function setView(v){
 document.querySelectorAll("nav.tabs button").forEach(b=>b.addEventListener("click",()=>setView(b.dataset.v)));
 
 function quizHome(m){ return m==="daily"?"hoy":m==="duel"?"duelos":(m==="srs"||m==="fails"||m==="fav")?"fallos":m==="aviso"?"rutas":"libre"; }
-function render(){
+function render(){ try{ return render0(); }catch(e){ console.error(e); crashUI(); } }
+function render0(){
   document.querySelectorAll("nav.tabs button").forEach(b=>{
     b.setAttribute("aria-selected", String(b.dataset.v===S.view || (S.view==="rutas" && b.dataset.v==="fallos")));
     const v=b.dataset.v; let n=0;
@@ -2766,6 +2768,8 @@ let MAP = null;
 function drawMap(){
   if(MAP){ try{ MAP.remove(); }catch{} MAP = null; }
   const el = $("#qmap"); if(!el || !window.L) return;
+  if(!el.offsetParent) return; // oculto (panel de zonas/mapa cerrado): no cargar mapa ni teselas
+
   const ll = el.dataset.lat ? [+el.dataset.lat, +el.dataset.lng] : null, cv = el.dataset.cv, isC = el.dataset.c==="1";
   const m = MAP = L.map(el, {scrollWheelZoom:false, zoomAnimation:false, fadeAnimation:false, markerZoomAnimation:false}).setView(ll||[39.4699,-0.3763], ll?15:13);
   L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {maxZoom:19, attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'}).addTo(m);
@@ -3007,6 +3011,12 @@ async function initDb(){
 }
 
 // ---------- boot ----------
+// Si algo falla, nunca dejar la pantalla vacía: mostrar un botón para recargar.
+function crashUI(msg){ const m=$("#main"); if(!m) return; if(m.querySelector(".crash")) return;
+  m.insertAdjacentHTML("afterbegin",`<section class="view crash"><div class="card" style="display:flex;flex-direction:column;gap:10px"><b style="font-size:18px">Algo se ha quedado colgado</b><p class="muted" style="margin:0;font-size:14px">${esc(msg||"Recarga para seguir. No se pierde nada.")}</p><button class="btn" onclick="location.reload()">Recargar</button></div></section>`); }
+let ERRN=0; addEventListener("error",e=>{ if(!e.message || /ResizeObserver|Script error/.test(e.message)) return; if(++ERRN>2) return; try{ render(); }catch{ crashUI(); } });
+addEventListener("unhandledrejection",()=>{});
+setTimeout(()=>{ if(!ITEMS.length) crashUI("La app está tardando en arrancar (la conexión va lenta o el móvil la había dejado dormida)."); }, 9000);
 applyColors();
 fetch("data.json?v="+DATA_V).then(r=>r.json()).then(data=>{
   ITEMS = data.items; BYBLOCK = {}; DATA_BASE = data.base || ITEMS.length;
@@ -3015,7 +3025,7 @@ fetch("data.json?v="+DATA_V).then(r=>r.json()).then(data=>{
   render();
   if(window.claude && typeof window.claude.use==="function") initDb().catch(()=>{ S.dbChecked=true; render(); });
   else { S.dbChecked = true; render(); }
-}).catch(()=>{ $("#main").innerHTML = `<section class="view"><div class="notice bad">No se han podido cargar los datos del callejero. Recarga la página.</div></section>`; });
+}).catch(()=>{ crashUI("No se han podido cargar los datos del callejero. Comprueba la conexión y recarga."); });
 })();
 </script>
 
