@@ -312,6 +312,9 @@ body.focus .qspacer{flex:1 1 auto;min-height:4px;max-height:120px}
 .qverd small{color:var(--muted);font-size:14px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .qpt{margin-left:auto;font-family:var(--display);font-size:30px;font-weight:700}
 .qnext{display:flex;gap:10px;margin-top:14px}
+.srsline{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:13.5px;color:var(--muted);font-weight:600}
+.srsline.ok{color:var(--good)}
+.srsline .dots{display:flex;gap:4px}.srsline .dots i{width:9px;height:9px;border-radius:50%;background:color-mix(in srgb,var(--ink) 18%,transparent)}.srsline .dots i.on{background:var(--good)}
 .qnext #nextQ{flex:1;height:54px;border-radius:16px;font-size:21px;letter-spacing:.06em;position:static;box-shadow:none}
 .qmore{width:54px;height:54px;border-radius:16px;border:0;background:color-mix(in srgb,var(--ink) 9%,transparent);display:grid;place-items:center;flex:none}
 .qmore svg{width:24px;height:24px;fill:none;stroke:var(--ink);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
@@ -429,12 +432,21 @@ body.radar-on nav.tabs{display:none}
 @keyframes radPulse{0%,100%{stroke-opacity:1}50%{stroke-opacity:.45}}
 #radar .rad-tip{background:rgba(15,19,26,.92);color:#E8EEF5;border:1px solid rgba(255,255,255,.12);border-radius:8px;font-weight:600;box-shadow:none}
 #radar .rad-tip::before{display:none}
-.rad-sheet{position:absolute;z-index:720;left:0;right:0;bottom:0;max-width:720px;margin:0 auto;max-height:46vh;display:flex;flex-direction:column;
+.rad-sheet{position:absolute;z-index:720;left:0;right:0;bottom:0;max-width:720px;margin:0 auto;max-height:var(--sh,40vh);display:flex;flex-direction:column;
   padding:6px 16px calc(12px + env(safe-area-inset-bottom,0px));border-radius:24px 24px 0 0;background:rgba(13,17,23,.86);backdrop-filter:blur(22px) saturate(1.3);-webkit-backdrop-filter:blur(22px) saturate(1.3);
   border:1px solid rgba(255,255,255,.1);border-bottom:0;box-shadow:0 -20px 50px rgba(0,0,0,.5);animation:sheetUp .25s cubic-bezier(.2,.8,.2,1);transition:max-height .3s ease}
-.rad-sheet.big{max-height:82vh}
+.rad-sheet.big{--sh:78vh}
+.rad-sheet.mini .rad-per,.rad-sheet.mini .rad-tabs,.rad-sheet.mini .rad-list{display:none}
+@media (min-width:900px){
+  .rad-sheet{left:14px;right:auto;bottom:14px;width:380px;max-width:380px;margin:0;border-radius:22px;border-bottom:1px solid rgba(255,255,255,.1);padding-bottom:12px;--sh:min(58vh,560px)}
+  .rad-sheet.big{--sh:calc(100vh - 110px)}
+  .rad-sheet .rad-acts .btn{min-height:40px;font-size:15px;white-space:nowrap;padding-inline:8px}
+  .rad-hd h3{font-size:22px}.rad-ring{width:56px;height:56px}.rad-ring b{font-size:20px}
+}
 .rad-sheet[hidden]{display:none}
-.rad-grip{align-self:center;width:44px;height:16px;border:0;background:none;position:relative;flex:none}
+.rad-bar{position:relative;display:flex;justify-content:center;align-items:center;flex:none;height:18px}
+.rad-sz{position:absolute;right:-4px;top:-2px;width:30px;height:24px;border:0;border-radius:8px;background:rgba(255,255,255,.07);color:#B8C6D6;font-size:13px}
+.rad-grip{align-self:center;width:64px;height:18px;border:0;background:none;position:relative;flex:none;cursor:ns-resize;touch-action:none}
 .rad-grip::after{content:"";position:absolute;left:4px;right:4px;top:6px;height:5px;border-radius:3px;background:rgba(255,255,255,.25)}
 .rad-head{display:flex;align-items:center;gap:14px}
 .rad-ring{--p:0;--c:#53C98A;width:66px;height:66px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;position:relative;
@@ -533,7 +545,13 @@ body.radar-on nav.tabs{display:none}
 .sh-ring::before{content:"";position:absolute;inset:8px;border-radius:50%;background:rgba(0,0,0,.28)}
 .sh-ring b,.sh-ring span{position:relative}
 .sh-ring b{font-family:var(--display);font-size:26px;line-height:1}.sh-ring b small{font-size:13px;opacity:.8}
+.sh-ring em{position:relative;font-style:normal;font-size:11px;font-weight:800;margin-top:2px;color:#fff;background:rgba(255,255,255,.2);border-radius:8px;padding:0 6px}
 .sh-ring span{font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;opacity:.85}
+.mazo{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.mazo>div{background:var(--surface-2);border-radius:12px;padding:8px 6px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:2px}
+.mazo b{font-family:var(--display);font-size:22px;line-height:1}.mazo span{font-size:11px;color:var(--muted);font-weight:600;display:flex;flex-direction:column;align-items:center;gap:3px}
+.mazo .ok b{color:var(--good)}
+.mazo .dots{display:flex;gap:3px}.mazo .dots i{width:7px;height:7px;border-radius:50%;background:color-mix(in srgb,var(--ink) 20%,transparent)}.mazo .dots i.on{background:var(--good)}
 .tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .tile{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;border:1px solid var(--line);background:var(--surface);border-radius:18px;padding:14px;min-height:104px;color:var(--ink)}
 .tile .ti{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:var(--surface-2);font-size:17px;margin-bottom:6px;color:var(--brand)}
@@ -794,7 +812,7 @@ const firebaseConfig = {
 const PARKS = ["NORTE","SUR","OESTE","CAMPANAR","SALER"];
 const PSHORT = ["Norte","Sur","Oeste","Campanar","Saler"];
 const DATA_V = "24";
-const APP_V = "62";
+const APP_V = "63";
 // Si hay una versión nueva subida, las pestañas abiertas se recargan solas (cuando no estás a mitad de preguntas),
 // para que una pestaña vieja no guarde datos con código antiguo.
 // Solo recarga si version.txt es MÁS NUEVO que esta página, y lo hace con ?v= para saltarse la caché del navegador y de GitHub.
@@ -1482,7 +1500,7 @@ function srsSubscribe(){
       // Una versión vieja de la web (sin favoritas) guarda el documento sin el campo "fav" y lo borraría: lo recuperamos.
       if(v.fav) SRS.fav={...v.fav}; else { const bk=favBackup(); if(bk && Object.keys(bk).length){ SRS.fav=bk; SRS.favFix=true; } else if(!SRS.fav) SRS.fav={}; } SRS.c={...(v.c||{})}; SRS.cfg={n:10,b:["C"],...(v.cfg||{})}; SRS.nd=v.nd||""; SRS.nn=v.nn||0; }
     const first = !SRS.loaded; SRS.loaded=true; if(SRS.favFix){ SRS.favFix=false; srsSave(); }
-    if(first){ srsSeed(); loSeed(); hSeed(); srsSpread(); }
+    if(first){ srsSeed(); loSeed(); hSeed(); srsMigrate(); srsSpread(); }
     // Nuestro propio guardado: los datos ya están en pantalla, no hace falta repintar (no rompe el buscador ni los mapas).
     const own = !first && (snap.metadata?.hasPendingWrites || Date.now()-(SRS.selfAt||0)<4000);
     if(!own && !S.quiz && !(S.route && S.view==="rutas")) render();
@@ -1535,16 +1553,26 @@ async function srsFlush(){
   SRS.busy=false;
 }
 function srsError(e){ try{console.error("Repaso",e);}catch{} S.writeError="No se ha podido guardar el repaso. En la web de GitHub, revisa que has pegado las reglas nuevas en Firebase (Firestore → Reglas)."; render(); }
+// Regla del repaso: entra lo que fallas (en cualquier modo). Cada acierto seguido la aleja (mañana, en 3 días…)
+// y al TERCER acierto seguido, se da por aprendida y sale del mazo. Un fallo la devuelve a 0.
+const SRS_GOAL=3;
+function srsLearn(id){ delete SRS.c[id]; const t=today(); const L=SRS.cfg.L||{n:0}; L.n=(L.n||0)+1; if(L.d!==t){ L.d=t; L.t=0; } L.t=(L.t||0)+1; SRS.cfg.L=L; }
+function srsLearnedToday(){ const L=SRS.cfg.L; return L&&L.d===today()?L.t||0:0; }
 function srsAnswer(id, sc, inRepaso){
-  if(!SRS.loaded || !S.pid) return;
+  if(!SRS.loaded || !S.pid) return null;
   const t=dnum(today()); let c=srsGet(id);
-  if(!c){ if(!inRepaso && sc>=1) return; c={d:t,iv:0,e:250,r:0,l:0}; }
-  else if(!inRepaso && sc>=1) return;
-  if(sc>=1){ c.iv = c.r===0?1 : c.r===1?3 : Math.max(c.iv+1, Math.round(c.iv*c.e/100)); c.r++; }
-  else if(sc>=0.5){ c.iv = Math.max(1, Math.round(c.iv*1.2)); c.e=Math.max(130,c.e-15); c.r++; }
-  else { c.iv=1; c.e=Math.max(130,c.e-20); c.l++; c.r=0; }
-  c.d = (!inRepaso && sc<1) ? t : t + c.iv;
-  srsPut(id,c); srsSave();
+  if(!c){ if(sc>=1) return null; c={d:t,iv:0,e:250,r:0,l:0}; }
+  if(sc>=1){ c.r++; if(c.r>=SRS_GOAL){ srsLearn(id); srsSave(); return {learned:true,r:SRS_GOAL}; }
+    c.iv = c.r===1 ? 1 : 3; c.d = t + c.iv; }
+  else { c.r=0; c.l++; c.iv=1; c.d = inRepaso ? t+1 : t; }
+  srsPut(id,c); srsSave(); return {learned:false,r:c.r};
+}
+// Una vez: lo que ya llevas acertado 3 veces seguidas (en cualquier modo) sale del mazo; el resto arranca con su racha actual.
+function srsMigrate(){
+  if(!SRS.loaded || SRS.cfg.m3) return;
+  let n=0; for(const k in SRS.c){ const h=String(SRS.h[k]||""); let st=0; for(let i=h.length-1;i>=0&&h[i]==="1";i--) st++;
+    const c=srsGet(k); if(!c) continue; if(st>=SRS_GOAL){ delete SRS.c[k]; n++; continue; } c.r=Math.min(c.r,st); if(c.r===0 && c.d>dnum(today())+1) c.d=dnum(today()); srsPut(k,c); }
+  SRS.cfg.m3=1; SRS.cfg.L={n:(SRS.cfg.L?.n||0)+n, d:"", t:0}; srsSave();
 }
 function srsDue(){ const t=dnum(today()); const out=[]; for(const k in SRS.c){ const c=srsGet(k); if(c && c.d<=t) out.push([+k,c]); } out.sort((a,b)=>(b[1].l-a[1].l)||(a[1].d-b[1].d)); return out.map(x=>x[0]); }
 function srsCap(){ const c=SRS.cfg.cap; return c===undefined ? 100 : c; }
@@ -1581,31 +1609,34 @@ function fallosHTML(){
   const ready = SRS.loaded;
   const due = ready?srsDueCount():0, nw = ready?Math.min(srsNewLeft(), srsNewPick(srsNewLeft()).length):0;
   const cards = Object.keys(SRS.c);
-  const mature = ready ? cards.filter(k=>srsGet(k).iv>=21).length : 0, learning = cards.length - mature;
-  const pm = cards.length ? Math.round(100*mature/cards.length) : 0;
+  const learnedAll = ready ? (SRS.cfg.L?.n||0) : 0, learnedT = ready ? srsLearnedToday() : 0;
+  const prog = ready ? [0,0,0].map((_,k)=>cards.filter(c=>(srsGet(c)?.r||0)===k).length) : [0,0,0];
+  const pm = learnedAll+cards.length ? Math.round(100*learnedAll/(learnedAll+cards.length)) : 0;
   if(!S.db) h += `<div class="card"><p class="muted" style="margin:0">El repaso necesita conexión con la liga.</p></div>`;
   else if(!ready) h += `<div class="card"><p class="muted" style="margin:0">Cargando tus tarjetas…</p></div>`;
   else {
     const any=due+nw>0;
     h += `<div class="srshero${any?"":" clear"}"><div class="sh-txt"><div class="ey">Repaso diario</div>${any?`<h2 class="num">${due+nw}</h2><p>${due} repaso${due===1?"":"s"}${nw?` · ${nw} nueva${nw===1?"":"s"}`:""}</p><button class="cta" id="startSrs">Empezar ${ARROW}</button>`:`<h2>Todo al día ✓</h2><p>Mañana te tocan ${srsForecast(1)}.</p>`}</div>
-      <div class="sh-ring" style="--p:${pm}"><b class="num">${pm}<small>%</small></b><span>aprendidas</span></div></div>`;
-    const beasts = cards.map(k=>({id:+k,c:srsGet(k)})).filter(x=>x.c.l>=2).sort((a,b)=>b.c.l-a.c.l).slice(0,15);
+      <div class="sh-ring" style="--p:${pm}"><b class="num">${learnedAll.toLocaleString("es-ES")}</b><span>aprendidas</span>${learnedT?`<em>+${learnedT} hoy</em>`:""}</div></div>`;
+    const beasts = cards.map(k=>({id:+k,c:srsGet(k)})).filter(x=>x.c.l>=2).sort((a,b)=>(b.c.l-a.c.l)||(a.c.r-b.c.r)).slice(0,15);
     const nf=favIds().length;
     h += `<div class="tiles">
       <button class="tile" data-rtile="fav"><span class="ti">★</span><b>Favoritas</b><small>${nf} guardada${nf===1?"":"s"}</small></button>
       <button class="tile" data-rtile="map"><span class="ti">◉</span><b>Mapa de barrios</b><small>Dónde fallas</small></button>
       <button class="tile" data-rtile="rutas"><span class="ti">↗</span><b>Recorridos</b><small>Aviso, rutas, salidas</small></button>
       <button class="tile${S.beastOpen?" on":""}" data-rtile="beasts" ${beasts.length?"":"disabled"}><span class="ti">☠</span><b>Bestias negras</b><small>${beasts.length?`${beasts.length} que se te resisten`:"Ninguna, de momento"}</small></button></div>`;
-    if(S.beastOpen && beasts.length) h += `<div class="card"><div class="spread"><span class="eyebrow">Tus bestias negras</span><span class="row" style="gap:6px"><button class="btn ghost small" id="bprev" aria-label="Anterior">‹</button><span class="muted num" id="bpos" style="font-size:15px">1 de ${beasts.length}</span><button class="btn ghost small" id="bnext" aria-label="Siguiente">›</button></span></div><div class="bcar" id="bcar">${beasts.map(x=>{const it=ITEMS[x.id]; return `<div class="bcard" data-bi="${x.id}"><span class="kind">${esc(kindOf(it))}</span><b class="bn">${esc(it[1])}</b>${it[2]&&it[2]!=="null"&&!"PKS".includes(it[0])?`<span class="muted bi">${esc(it[2])}</span>`:""}<div class="bp">${ansHTML(it)}</div><span class="pill lost">${x.c.l} fallos</span></div>`;}).join("")}</div>${window.L?`<div id="beastmap" class="beastmap" role="img" aria-label="Mapa de la bestia negra"></div>`:""}</div>`;
+    if(S.beastOpen && beasts.length) h += `<div class="card"><div class="spread"><span class="eyebrow">Tus bestias negras</span><span class="row" style="gap:6px"><button class="btn ghost small" id="bprev" aria-label="Anterior">‹</button><span class="muted num" id="bpos" style="font-size:15px">1 de ${beasts.length}</span><button class="btn ghost small" id="bnext" aria-label="Siguiente">›</button></span></div><div class="bcar" id="bcar">${beasts.map(x=>{const it=ITEMS[x.id]; return `<div class="bcard" data-bi="${x.id}"><span class="kind">${esc(kindOf(it))}</span><b class="bn">${esc(it[1])}</b>${it[2]&&it[2]!=="null"&&!"PKS".includes(it[0])?`<span class="muted bi">${esc(it[2])}</span>`:""}<div class="bp">${ansHTML(it)}</div><span class="pill lost">${x.c.l} fallos · ${x.c.r}/3 seguidas</span></div>`;}).join("")}</div>${window.L?`<div id="beastmap" class="beastmap" role="img" aria-label="Mapa de la bestia negra"></div>`:""}</div>`;
     h += favHTML();
     const fc = Array.from({length:7},(_,i)=>srsForecast(i+1)); const mx=Math.max(1,...fc);
-    h += `<div class="card"><div class="spread" style="margin-bottom:10px"><span class="eyebrow">Tu mazo</span><span class="muted" style="font-size:13px">${learning} en estudio · ${mature} aprendidas</span></div>
+    h += `<div class="card"><div class="spread" style="margin-bottom:10px"><span class="eyebrow">Tu mazo</span><span class="muted" style="font-size:13px">${cards.length} en estudio · ${learnedAll} aprendidas</span></div>
+      <div class="mazo">${[["0 de 3",0],["1 de 3",1],["2 de 3",2]].map(([l,k])=>`<div><b class="num">${prog[k]}</b><span><i class="dots">${[0,1,2].map(j=>`<i class="${j<k?"on":""}"></i>`).join("")}</i>${l}</span></div>`).join("")}<div class="ok"><b class="num">${learnedAll}</b><span>🎓 aprendidas</span></div></div>
+      <div class="eyebrow" style="margin:14px 0 8px">Próximos días</div>
       <div class="fc">${fc.map((n,i)=>{const ds=addDays(today(),i+1); const lab=new Date(ds+"T12:00:00Z").toLocaleDateString("es-ES",{weekday:"short",timeZone:"UTC"}).replace(".",""); return `<div class="fcol"><span class="num">${n}</span><i style="height:${Math.round(56*n/mx)+2}px"></i><span class="muted">${lab}</span></div>`;}).join("")}</div>
       <details class="salidas" style="margin-top:12px"><summary><span><b>Ajustes del repaso</b></span><span class="muted">${SRS.cfg.n||0} nuevas/día</span></summary><div style="display:flex;flex-direction:column;gap:12px;padding-top:8px">
       <div><div class="eyebrow" style="margin-bottom:8px">Nuevas por día</div><div class="seg" role="group">${[0,10,20,30].map(n=>`<button data-srsn="${n}" aria-pressed="${(SRS.cfg.n||0)===n}">${n}</button>`).join("")}</div></div>
       <div><div class="eyebrow" style="margin-bottom:8px">Máximo de repasos al día</div><div class="seg" role="group">${[[50,"50"],[100,"100"],[150,"150"],[0,"Sin límite"]].map(([n,l])=>`<button data-srscap="${n}" aria-pressed="${srsCap()===n}">${l}</button>`).join("")}</div></div>
       <div><div class="eyebrow" style="margin-bottom:8px">Las nuevas salen de</div><div class="chips">${["C","E","M","H","G","K"].map(b=>`<button class="chip" data-srsb="${b}" aria-pressed="${(SRS.cfg.b||[]).includes(b)}">${BLOCKS[b]}</button>`).join("")}</div></div>
-      <p class="muted" style="font-size:13px;margin:0">Como Anki: si aciertas, vuelven cada vez más tarde (1, 3, 7… días); si fallas, mañana. Lo que falles en cualquier modo entra aquí solo. Los repasos no cuentan para tu % de acierto.</p></div></details></div>`;
+      <p class="muted" style="font-size:13px;margin:0">Lo que falles en cualquier modo entra aquí solo. Cada acierto seguido la aleja (mañana, en 3 días) y al tercer acierto seguido, aquí o en cualquier otro modo, queda aprendida y sale. Si la vuelves a fallar, vuelve a entrar. Los repasos no cuentan para tu % de acierto.</p></div></details></div>`;
   }
   return h;
 }
@@ -2481,7 +2512,7 @@ function radarPaint(){
     const ll=b.polys.map(p=>p.map(r=>r.map(([x,y])=>[y,x])));
     const pg=L.polygon(ll,{className:"rad-poly"+(isSel?" sel":"")+(has?"":" empty"),color:isSel?"#FFFFFF":col,weight:isSel?2.4:1,opacity:has?.9:.35,fillColor:col,fillOpacity:has?(RAD.sel&&!isSel?.12:.34):.04,dashArray:has?null:"3 4"}).addTo(RAD.layers);
     if(isSel) pg.getElement && setTimeout(()=>{ const e=pg.getElement(); if(e) e.style.filter=`drop-shadow(0 0 8px ${col})`; },0);
-    pg.on("click",e=>{ e.originalEvent._radHit=1; radarSelect(b.id); });
+    pg.on("click",e=>{ e.originalEvent._radHit=1; if(RAD.sel===b.id){ return; } radarSelect(b.id); });
     RAD.polys[b.id]=pg; all.push(...ll[0][0]);
     if(has){ A+=st.a; S1+=st.acc*st.a; if(st.a>=8){ if(!best||st.acc>best[1]) best=[b,st.acc]; if(!worst||st.acc<worst[1]) worst=[b,st.acc]; } }
   }
@@ -2494,7 +2525,7 @@ function radarPaint(){
 function radarSelect(id){
   const b=BAR.byId[id]; if(!b) return; RAD.sel=id; RAD.focusId=null; RAD.tab=null;
   radarPaint(); radarSheet();
-  const pg=RAD.polys[id]; if(pg){ const sh=$("#radSheet"); const pb=sh?Math.min(innerHeight*.5, sh.offsetHeight)+20:20; RAD.map.flyToBounds(pg.getBounds(),{paddingTopLeft:[30,90],paddingBottomRight:[30,pb],duration:.6,maxZoom:16}); }
+  const pg=RAD.polys[id]; if(pg){ const P=radPad(); RAD.map.flyToBounds(pg.getBounds(),{paddingTopLeft:P.tl,paddingBottomRight:P.br,duration:.6,maxZoom:16}); }
   if(navigator.vibrate){ try{navigator.vibrate(8);}catch{} }
 }
 function radState(id){ const lo=RAD.who==="me"?radLo():null; if(lo){ const v=lo[id]; return v==null?"new":v>=1?"ok":v>0?"half":"bad"; }
@@ -2506,11 +2537,13 @@ function radarStreets(){
   loadGeo().then(()=>{ if(!RAD.map||RAD.sel!==b.id) return; if(RAD.streetL) RAD.streetL.remove(); const g=RAD.streetL=L.layerGroup().addTo(m);
     for(const id of b.items){ const it=ITEMS[id], st=radState(id), lines=streetLines(it[9]); if(!lines) continue; const f=RAD.focusId===id;
       lines.forEach(l=>{ if(f) L.polyline(l,{pane:"radStreets",color:"#fff",weight:12,opacity:.25}).addTo(g);
-        L.polyline(l,{pane:"radStreets",color:f?"#FFFFFF":RADC[st],weight:f?5:st==="new"?2:3.2,opacity:st==="new"&&!f?.55:.95,className:"rad-st"}).on("click",e=>{ e.originalEvent._radHit=1; radarFocus(id); }).bindTooltip(it[1],{direction:"top",className:"rad-tip"}).addTo(g); }); }
+        L.polyline(l,{pane:"radStreets",color:f?"#FFFFFF":RADC[st],weight:f?5:st==="new"?2:3.2,opacity:st==="new"&&!f?.55:.95,className:"rad-st",interactive:false}).addTo(g);
+        L.polyline(l,{pane:"radStreets",color:"#000",weight:18,opacity:0,className:"rad-hit"}).on("click",e=>{ e.originalEvent._radHit=1; L.DomEvent.stop(e); radarFocus(id); }).bindTooltip(it[1],{direction:"top",className:"rad-tip",sticky:true}).addTo(g); }); }
   });
 }
+function radPad(){ const sh=$("#radSheet"), wide=innerWidth>=900; const w=sh&&!sh.hidden?sh.offsetWidth:0, h=sh&&!sh.hidden?sh.offsetHeight:0; return wide ? {tl:[w+40,90], br:[40,40]} : {tl:[30,90], br:[30,Math.min(innerHeight*.5,h)+20]}; }
 function radarFocus(id){ RAD.focusId=id; radarStreets(); const row=document.querySelector(`[data-radst="${id}"]`); document.querySelectorAll("[data-radst]").forEach(r=>r.classList.toggle("on",+r.dataset.radst===id)); if(row) row.scrollIntoView({block:"nearest",behavior:"smooth"});
-  const it=ITEMS[id], lines=streetLines(it[9]); if(lines&&RAD.map){ const pts=lines.flat(); RAD.map.flyToBounds(L.latLngBounds(pts),{paddingTopLeft:[40,100],paddingBottomRight:[40,($("#radSheet")?.offsetHeight||200)+20],maxZoom:17,duration:.5}); } }
+  const it=ITEMS[id], lines=streetLines(it[9]); if(lines&&RAD.map){ const pts=lines.flat(); const P=radPad(); RAD.map.flyToBounds(L.latLngBounds(pts),{paddingTopLeft:P.tl,paddingBottomRight:P.br,maxZoom:17,duration:.5}); } }
 function radarSheet(){
   const sh=$("#radSheet"); if(!sh) return; const b=RAD.sel&&BAR.byId[RAD.sel];
   if(RAD.el) RAD.el.classList.toggle("has-sel", !!b);
@@ -2521,7 +2554,7 @@ function radarSheet(){
   const acc=st.a?st.acc:0, col=st.a>=5?radHeat(acc):"#6B7A8C", K=kingOf(b.items);
   const per = RAD.who==="grp" ? playerList().map(p=>({p,L:levelOf(b.items,BAR.lo[p.id])})).filter(x=>x.L.a).sort((a,b)=>b.L.acc-a.L.acc) : [];
   const T=[["bad","Fallos"],["half","Medias"],["ok","Aciertos"],["new","Sin ver"]];
-  sh.innerHTML=`<button class="rad-grip" id="radGrip" aria-label="Ampliar"></button>
+  sh.innerHTML=`<div class="rad-bar"><button class="rad-grip" id="radGrip" aria-label="Arrastra para cambiar el tamaño"></button><button class="rad-sz" id="radSz" aria-label="${RAD.size==="mini"?"Mostrar":"Minimizar"}">${RAD.size==="mini"?"▴":"▾"}</button></div>
     <div class="rad-head"><div class="rad-ring" style="--p:${Math.round(acc*100)};--c:${col}"><b>${st.a?Math.round(acc*100):"–"}</b><small>${st.a?"%":""}</small></div>
       <div class="rad-hd"><small>${esc(DISTRITOS[b.d]||"")}</small><h3>${esc(b.name)}</h3>
       <div class="rad-chips"><span>${st.a}/${st.n} vistas</span>${RAD.who==="me"&&st.lvl?`<span style="color:${LVLC[st.lvl]}">● ${LVL[st.lvl]}</span>`:""}${K?`<span>♛ ${esc(aliasOf(K.pid))}</span>`:""}</div></div></div>
@@ -2529,7 +2562,14 @@ function radarSheet(){
     <div class="rad-tabs">${T.map(([k,l])=>`<button data-radt="${k}" aria-pressed="${RAD.tab===k}" style="--tc:${RADC[k]}"><i></i>${l}<em>${groups[k].length}</em></button>`).join("")}</div>
     <div class="rad-list">${groups[RAD.tab].length?groups[RAD.tab].map(id=>{ const it=ITEMS[id]; return `<button class="rad-row${RAD.focusId===id?" on":""}" data-radst="${id}"><i style="background:${RADC[radState(id)]}"></i><span class="n">${esc(it[1])}</span>${ansHTML(it)}</button>`; }).join(""):`<p class="muted" style="margin:10px 0;text-align:center">Nada por aquí.</p>`}</div>
     <div class="rad-acts"><button class="btn ghost" id="radFails" ${groups.bad.length+groups.half.length?"":"disabled"}>Repasar ${groups.bad.length+groups.half.length}</button><button class="btn" id="radPrac">Practicar barrio</button></div>`;
-  sh.querySelector("#radGrip").addEventListener("click",()=>sh.classList.toggle("big"));
+  sh.classList.toggle("mini", RAD.size==="mini"); sh.classList.toggle("big", RAD.size==="big"); if(RAD.shH) sh.style.setProperty("--sh",RAD.shH+"px");
+  sh.querySelector("#radSz").addEventListener("click",()=>{ RAD.size = RAD.size==="mini" ? null : "mini"; RAD.shH=null; sh.style.removeProperty("--sh"); radarSheet(); });
+  // Arrastrar la rayita cambia el tamaño del panel (ratón o dedo)
+  const g=sh.querySelector("#radGrip");
+  g.addEventListener("pointerdown",e=>{ e.preventDefault(); g.setPointerCapture(e.pointerId); const y0=e.clientY, h0=sh.getBoundingClientRect().height; let moved=false;
+    const mv=ev=>{ const dy=y0-ev.clientY; if(Math.abs(dy)>4) moved=true; const hh=Math.max(120,Math.min(innerHeight-90,h0+dy)); RAD.size=null; sh.classList.remove("mini","big"); RAD.shH=hh; sh.style.setProperty("--sh",hh+"px"); };
+    const up=()=>{ g.removeEventListener("pointermove",mv); g.removeEventListener("pointerup",up); if(!moved){ RAD.size = RAD.size==="big"?null:"big"; RAD.shH=null; sh.style.removeProperty("--sh"); radarSheet(); } };
+    g.addEventListener("pointermove",mv); g.addEventListener("pointerup",up); });
   sh.querySelectorAll("[data-radt]").forEach(x=>x.addEventListener("click",()=>{ RAD.tab=x.dataset.radt; radarSheet(); }));
   sh.querySelectorAll("[data-radst]").forEach(x=>x.addEventListener("click",()=>radarFocus(+x.dataset.radst)));
   sh.querySelector("#radPrac").addEventListener("click",()=>{ const ids=sample(activePool(b.items), Math.min(20,b.items.length), Math.random); radarClose(); S.view="libre"; startQuiz("barrio", ids); });
@@ -2625,7 +2665,7 @@ function quizHTML(){
     const v = sc===1?"v1":sc===0.5?"v05":"v0";
     const extra = zonesHTML(it,q.vp)+flagHTML(it,id)+mapHTML(it);
     h += `<div class="qextra${S.qOpen?" open":""}" id="qextra">${extra}</div>
-      <div class="qsheet ${v}" role="status"><div class="qverd"><span class="qic">${sc===1?"✓":sc===0.5?"½":"✕"}</span><div><b>${sc===1?"Correcto":sc===0.5?"Medio acierto":"Fallo"}</b><small>${sc===1?"":"Era "}${ansHTML(it)}</small></div><span class="qpt num">+${fmt(sc)}</span></div>
+      <div class="qsheet ${v}" role="status"><div class="qverd"><span class="qic">${sc===1?"✓":sc===0.5?"½":"✕"}</span><div><b>${sc===1?"Correcto":sc===0.5?"Medio acierto":"Fallo"}</b><small>${sc===1?"":"Era "}${ansHTML(it)}</small></div><span class="qpt num">+${fmt(sc)}</span></div>${q.srsr?(q.srsr.learned?`<div class="srsline ok">🎓 ¡Aprendida! Sale de tu repaso.</div>`:`<div class="srsline"><span class="dots">${[0,1,2].map(k=>`<i class="${k<q.srsr.r?"on":""}"></i>`).join("")}</span>${q.srsr.r?`${SRS_GOAL-q.srsr.r} acierto${SRS_GOAL-q.srsr.r===1?"":"s"} más seguido${SRS_GOAL-q.srsr.r===1?"":"s"} y la aprendes`:"3 aciertos seguidos y la aprendes"}</div>`):""}
       <div class="qnext">${extra.trim()?`<button class="qmore" id="qMap" aria-pressed="${!!S.qOpen}" aria-label="Ver zonas y mapa"><svg viewBox="0 0 24 24"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg></button>`:""}<button class="btn" id="nextQ">${(q.mode==="surv"?sc===1:q.i+1<q.ids.length)?"Siguiente":"Ver resultado"}</button></div></div>`;
   } else if(q.answered){
     const sc = q.results[q.results.length-1].sc;
@@ -2691,6 +2731,7 @@ function summaryHTML(){
     ${q.bonus?`<p style="margin:8px 0 0">🔥 Mejor combo: <b>${q.best}</b> seguidas · <b>+${fmt(q.bonus)}</b> puntos extra para la liga.</p>`:""}
     ${q.mode==="srs"?`<p class="muted" style="margin:8px 0 0">Mañana te tocan ${srsForecast(1)} tarjetas.</p>`:""}${q.mode==="duel"?duelSummary(q):""}
     <div class="sumbar"><button class="btn ghost" id="closeQ">Cerrar</button>${q.mode==="daily"?`<button class="btn" id="seeRank">Ver la clasificación</button>`:q.mode==="srs"?(srsDueCount()?`<button class="btn" id="again">Seguir repasando</button>`:""):q.mode==="duel"||q.mode==="boss"?"":`<button class="btn" id="again">${q.mode==="aviso"?"Otra guardia":"Otra tanda"}</button>`}</div></div>`;
+  if(q.learnedN) h += `<div class="card" style="display:flex;align-items:center;gap:12px"><span style="font-size:30px">🎓</span><div><b style="font-size:18px">${q.learnedN} aprendida${q.learnedN===1?"":"s"} en esta tanda</b><div class="muted" style="font-size:13px">Salen de tu repaso. Llevas ${(SRS.cfg.L?.n||0).toLocaleString("es-ES")} en total.</div></div></div>`;
   { const last=new Map(); for(const r of q.results) last.set(r.id, r.sc); const all=[...last].map(([id,sc])=>({id,sc}));
     const row=r=>{ const it=ITEMS[r.id]; return `<div class="f"><span>${starHTML(r.id)}${markHTML(r.sc)} <b>${esc(it[1])}</b></span>${ansHTML(it)}</div>`; };
     const bad=all.filter(r=>r.sc<1), good=all.filter(r=>r.sc>=1);
@@ -2728,8 +2769,10 @@ function answer(){
       recordStats(d, it, q.sel, sc);
     });
   }
-  if(q.mode==="srs"){ if(!q.seen.has(id)){ q.seen.add(id); if(q.newSet.has(id)){ if(SRS.nd!==today()){ SRS.nd=today(); SRS.nn=0; } SRS.nn++; } srsAnswer(id, sc, true); } }
-  else srsAnswer(id, sc, false);
+  q.srsr = null;
+  if(q.mode==="srs"){ if(!q.seen.has(id)){ q.seen.add(id); if(q.newSet.has(id)){ if(SRS.nd!==today()){ SRS.nd=today(); SRS.nn=0; } SRS.nn++; } q.srsr=srsAnswer(id, sc, true); } }
+  else if(!Array.isArray(it[3]) && it[0]!=="S") q.srsr=srsAnswer(id, sc, REVIEW_MODES.has(q.mode));
+  if(q.srsr?.learned) q.learnedN=(q.learnedN||0)+1;
   if(SRS.loaded && S.pid && !Array.isArray(it[3]) && q.mode!=="barrio"){ SRS.lo[id]=sc; hPush(id,sc); srsSaveLazy(); }
   render(); showVerdict();
 }
