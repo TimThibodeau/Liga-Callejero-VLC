@@ -625,7 +625,7 @@ body.radar-on nav.tabs{display:none}
 
 /* ===== VS estilo videojuego ===== */
 .vslist{display:flex;flex-direction:column;gap:12px}
-.vs-img{position:absolute;left:50%;top:54%;height:84%;width:auto;transform:translate(-50%,-50%);z-index:3;pointer-events:none;filter:drop-shadow(0 6px 10px rgba(0,0,0,.35));animation:vsPulseI 2.4s ease-in-out infinite}
+.vs-img{position:absolute;left:50%;top:54%;height:84%;width:auto;aspect-ratio:360/399;transform:translate(-50%,-50%);z-index:3;pointer-events:none;filter:drop-shadow(0 6px 10px rgba(0,0,0,.35));animation:vsPulseI 2.4s ease-in-out infinite}
 .vs-stage.big .vs-img{height:min(40%,240px);top:30%}
 @keyframes vsPulseI{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,-50%) scale(1.06)}}
 .vs-intro .vs-img{animation:slamI .45s cubic-bezier(.2,1.4,.4,1) .55s both,vsPulseI 2.4s ease-in-out 1s infinite}
@@ -793,8 +793,8 @@ const firebaseConfig = {
 "use strict";
 const PARKS = ["NORTE","SUR","OESTE","CAMPANAR","SALER"];
 const PSHORT = ["Norte","Sur","Oeste","Campanar","Saler"];
-const DATA_V = "20";
-const APP_V = "58";
+const DATA_V = "24";
+const APP_V = "62";
 // Si hay una versión nueva subida, las pestañas abiertas se recargan solas (cuando no estás a mitad de preguntas),
 // para que una pestaña vieja no guarde datos con código antiguo.
 // Solo recarga si version.txt es MÁS NUEVO que esta página, y lo hace con ?v= para saltarse la caché del navegador y de GitHub.
@@ -803,9 +803,11 @@ function checkVersion(){ fetch("version.txt?t="+Date.now(),{cache:"no-store"}).t
 let HID_AT=0, OPEN_DAY=null;
 function freshen(){ const away=HID_AT?Date.now()-HID_AT:0; HID_AT=0; checkVersion();
   const dayChanged = OPEN_DAY && typeof today==="function" && today()!==OPEN_DAY;
-  if((away>90000 || dayChanged) && !S.quiz && !S.route && !document.querySelector("input:focus")) location.reload(); }
+  // Antes recargaba la página entera al volver: en el iPhone (app en pantalla de inicio) eso a veces dejaba la pantalla gris.
+  // Los datos ya llegan en directo, así que basta con repintar.
+  if((away>60000 || dayChanged) && !S.quiz && !(S.route && S.view==="rutas") && !document.querySelector("input:focus")){ if(dayChanged) OPEN_DAY=today(); try{ render(); }catch{} } }
 document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="visible") freshen(); else HID_AT=Date.now(); });
-window.addEventListener("pageshow",e=>{ if(e.persisted && !S.quiz) location.reload(); });
+window.addEventListener("pageshow",e=>{ if(e.persisted){ try{ render(); }catch{} checkVersion(); } });
 setInterval(()=>{ if(document.visibilityState==="visible") checkVersion(); }, 300000);
 setInterval(checkVersion, 10*60*1000);
 checkVersion();
@@ -1068,7 +1070,7 @@ function firefighterSVG(rank, uid, med){
 }
 // Bomberos ilustrados (uno por rango). Si las imágenes no están subidas, se usa el dibujo vectorial de siempre.
 const FF_FILES=["aspirante","aspirante","bombero","cabo","sargento","oficial","jefe"];
-let FF_IMG=true; { const t=new Image(); t.onerror=()=>{ FF_IMG=false; try{ render(); }catch{} }; t.src="bombero-bombero.webp?v="+APP_V; }
+let FF_IMG=true; { const v=new Image(); v.src="vs.webp?v="+APP_V; const t=new Image(); t.onerror=()=>{ FF_IMG=false; try{ render(); }catch{} }; t.src="bombero-bombero.webp?v="+APP_V; }
 function ffArt(rank, uid, med){ return FF_IMG ? `<img class="ffimg" src="bombero-${FF_FILES[rank]||"bombero"}.webp?v=${APP_V}" alt="" draggable="false" decoding="async">` : firefighterSVG(rank, uid, med); }
 function ffSlot(pid, w, center){ const r=rankOf(pid); if(!r) return ""; return `<div class="ff${center?" ffc":""}" data-ff="${esc(pid)}" role="button" tabindex="0" aria-label="Bombero de ${esc(aliasOf(pid))}" style="width:${w}px;height:${Math.round(w*1.42)}px${center?";margin:0 auto":""}"><div class="fig">${ffArt(r.i,"s"+pid+w,r.med)}</div></div>`; }
 const GAGS=[
@@ -1708,7 +1710,7 @@ function vsStage(me, rv, big){ const ca=colorOf(me), cb=colorOf(rv);
   return `<div class="vs-stage${big?" big":""}" style="--a:${ca};--b:${cb}"><div class="vs-pan a"></div><div class="vs-pan b"></div><div class="vs-cut"></div>
     ${Array.from({length:9},(_,k)=>`<i class="vs-sp" style="--x:${8+k*11}%;--d:${(k*0.37)%2.2}s;--s:${1.6+(k%3)*0.5}s"></i>`).join("")}
     <div class="vs-fig me">${ffSlot(me,big?170:82,true)}</div><div class="vs-fig rv">${ffSlot(rv,big?170:82,true)}</div>
-    ${FF_IMG?`<img class="vs-img" src="vs.webp?v=${APP_V}" alt="" draggable="false">`:`${BOLT}<div class="vs-word" aria-hidden="true">VS</div>`}
+    ${FF_IMG?`<img class="vs-img" src="vs.webp?v=${APP_V}" width="360" height="399" alt="" draggable="false">`:`${BOLT}<div class="vs-word" aria-hidden="true">VS</div>`}
     <div class="vs-tags"><span class="vs-tag a">${avatar(me)}Tú</span><span class="vs-tag b">${esc(aliasOf(rv))}${avatar(rv)}</span></div></div>`; }
 function arenaHTML(r){ const h=h2h(r.id), f=S.duelForm, open=f&&f.fixed&&f.rival===r.id;
   const msg = !h.n ? "Aún no os habéis enfrentado." : h.streak>=2 ? (h.sk==="w"?`Le has ganado los últimos <b>${h.streak}</b>.`:h.sk==="l"?`Te ha ganado los últimos <b>${h.streak}</b>. Toca revancha.`:`<b>${h.streak}</b> empates seguidos.`) : h.sk==="w" ? "Ganaste el último." : h.sk==="l" ? "Perdiste el último. Toca revancha." : "El último acabó en empate.";
