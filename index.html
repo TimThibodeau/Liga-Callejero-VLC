@@ -659,8 +659,22 @@ body.radar-on nav.tabs{display:none}
 @keyframes vsSpark{0%{transform:translate(0,0);opacity:0}15%{opacity:1}100%{transform:translate(14px,-210px);opacity:0}}
 .vs-fig{position:absolute;bottom:-8px;z-index:2}
 .vs-fig .ff{filter:drop-shadow(0 12px 10px rgba(0,0,0,.45))}
-.vs-fig.me{left:10px}.vs-fig.me .fig{transform:rotate(-4deg)}
-.vs-fig.rv{right:10px}.vs-fig.rv .fig{transform:scaleX(-1) rotate(-4deg)}
+/* primer plano: zoom al busto, inclinados ~30º hacia el VS */
+.vs-fig{bottom:-84px;transform-origin:50% 100%}
+.vs-fig.me{left:-46px;rotate:28deg}
+.vs-fig.rv{right:-46px;rotate:-28deg}.vs-fig.rv .fig{transform:scaleX(-1)}
+.vs-stage.big .vs-fig{bottom:-90px;transform-origin:50% 40%}.vs-stage.big .vs-fig.me{left:-62px}.vs-stage.big .vs-fig.rv{right:-62px}
+.ddet{flex-basis:100%;width:100%;margin-top:6px}
+.ddet summary{cursor:pointer;font-size:13px;font-weight:600;color:var(--muted);list-style:none;padding:4px 0}
+.ddet summary::-webkit-details-marker{display:none}
+.ddet summary::before{content:"▸ ";display:inline-block;transition:transform .2s}.ddet[open] summary::before{transform:rotate(90deg)}
+.ddet-b{padding:4px 0 2px;animation:fadeIn .2s ease-out}
+.dqr{display:grid;grid-template-columns:1fr 62px 62px;align-items:center;gap:6px;padding:4px 6px;border-radius:8px;font-size:13px}
+.dqr.diff{background:color-mix(in srgb,var(--ink) 6%,transparent)}
+.dqh b{font-size:11px;text-align:center;text-transform:uppercase;letter-spacing:.04em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dqn{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dq{font-style:normal;text-align:center;font-weight:700}.dq.ok{color:#1E9E5A}.dq.ko{color:#D23B3B}.dq.half{color:#D98A00}.dq.n{color:var(--muted)}
+.dtime{display:block;font-size:11px;font-weight:500;color:var(--muted);text-align:center}
 .vs-bolt{position:absolute;left:50%;top:50%;width:70px;height:130px;transform:translate(-50%,-50%) rotate(8deg);z-index:2;filter:drop-shadow(0 0 10px #FFE58A)}
 .vs-bolt path{fill:#FFF5C2;animation:bolt 2.4s steps(1) infinite}
 @keyframes bolt{0%,100%{opacity:.95}45%{opacity:.2}48%{opacity:1}52%{opacity:.4}}
@@ -811,8 +825,8 @@ const firebaseConfig = {
 "use strict";
 const PARKS = ["NORTE","SUR","OESTE","CAMPANAR","SALER"];
 const PSHORT = ["Norte","Sur","Oeste","Campanar","Saler"];
-const DATA_V = "24";
-const APP_V = "63";
+const DATA_V = "25";
+const APP_V = "65";
 // Si hay una versión nueva subida, las pestañas abiertas se recargan solas (cuando no estás a mitad de preguntas),
 // para que una pestaña vieja no guarde datos con código antiguo.
 // Solo recarga si version.txt es MÁS NUEVO que esta página, y lo hace con ?v= para saltarse la caché del navegador y de GitHub.
@@ -1730,7 +1744,7 @@ function duelIds(mix, n){
   return sample([].concat(sample(B("C"),nC,rnd), sample(B("E"),nE,rnd), sample([].concat(B("H"),B("M")),nHM,rnd)), n, rnd);
 }
 function duelSide(D){ return D.a===S.pid?"ra":D.b===S.pid?"rb":null; }
-function duelWinner(D){ const A=D.ra, B=D.rb; if(!A?.done||!B?.done) return null; if(A.pts!==B.pts) return A.pts>B.pts?D.a:D.b; if((A.ms||0)!==(B.ms||0)) return (A.ms||0)<(B.ms||0)?D.a:D.b; return "tie"; }
+function duelWinner(D){ const A=D.ra, B=D.rb; if(!A?.done||!B?.done) return null; if(A.pts!==B.pts) return A.pts>B.pts?D.a:D.b; return "tie"; } // el tiempo se enseña pero no desempata
 function duelsWon(pid){ return S.duels.filter(D=>duelWinner(D)===pid).length; }
 function h2h(rid){ const ds=S.duels.filter(D=>(D.a===S.pid&&D.b===rid)||(D.b===S.pid&&D.a===rid)).map(D=>({D,w:duelWinner(D)})).filter(x=>x.w).sort((a,b)=>(b.D.c||0)-(a.D.c||0));
   let W=0,Lo=0,T=0; for(const x of ds){ if(x.w==="tie") T++; else if(x.w===S.pid) W++; else Lo++; }
@@ -1740,7 +1754,7 @@ const BOLT='<svg class="vs-bolt" viewBox="0 0 120 220" aria-hidden="true"><path 
 function vsStage(me, rv, big){ const ca=colorOf(me), cb=colorOf(rv);
   return `<div class="vs-stage${big?" big":""}" style="--a:${ca};--b:${cb}"><div class="vs-pan a"></div><div class="vs-pan b"></div><div class="vs-cut"></div>
     ${Array.from({length:9},(_,k)=>`<i class="vs-sp" style="--x:${8+k*11}%;--d:${(k*0.37)%2.2}s;--s:${1.6+(k%3)*0.5}s"></i>`).join("")}
-    <div class="vs-fig me">${ffSlot(me,big?170:82,true)}</div><div class="vs-fig rv">${ffSlot(rv,big?170:82,true)}</div>
+    <div class="vs-fig me">${ffSlot(me,big?240:150,true)}</div><div class="vs-fig rv">${ffSlot(rv,big?240:150,true)}</div>
     ${FF_IMG?`<img class="vs-img" src="vs.webp?v=${APP_V}" width="360" height="399" alt="" draggable="false">`:`${BOLT}<div class="vs-word" aria-hidden="true">VS</div>`}
     <div class="vs-tags"><span class="vs-tag a">${avatar(me)}Tú</span><span class="vs-tag b">${esc(aliasOf(rv))}${avatar(rv)}</span></div></div>`; }
 function arenaHTML(r){ const h=h2h(r.id), f=S.duelForm, open=f&&f.fixed&&f.rival===r.id;
@@ -1776,7 +1790,7 @@ function duelsHTML(){
   if(todo.length) h+=`<div class="card"><div class="eyebrow" style="margin-bottom:6px">Te toca jugar</div><div class="dlist">${todo.map(duelRow).join("")}</div></div>`;
   if(S.pid && ps.length) h+=`<div class="vslist">${ps.map(arenaHTML).join("")}</div>`;
   if(recent.length) h+=`<div class="card"><div class="eyebrow" style="margin-bottom:6px">${recent.length===1&&(recent[0].c||0)<since?"Tu último duelo":"Ayer y hoy"}</div><div class="dlist">${recent.map(duelRow).join("")}</div></div>`;
-  h+=`<p class="muted" style="font-size:12.5px;text-align:center;margin:0">Gana quien más puntos haga; si empatáis, quien tarde menos.</p>`;
+  h+=`<p class="muted" style="font-size:12.5px;text-align:center;margin:0">Gana quien más puntos haga. Si empatáis, es empate: el tiempo solo se enseña.</p>`;
   return h;
 }
 function duelRow(D){
@@ -1785,14 +1799,25 @@ function duelRow(D){
   const names=`${esc(aliasOf(D.a))} <span class="muted">vs</span> ${esc(aliasOf(D.b))}`;
   const meta=`${D.n} preg. · ${DUEL_MIX[D.mix]||""} · ${ago(D.c||0)}`;
   let right="";
-  if(w){ right=`<span class="dscore"><b class="${w===D.a?"win":""}">${fmt(D.ra.pts)}</b> – <b class="${w===D.b?"win":""}">${fmt(D.rb.pts)}</b></span>`;
+  if(w){ right=`<span class="dscore"><b class="${w===D.a?"win":""}">${fmt(D.ra.pts)}</b> – <b class="${w===D.b?"win":""}">${fmt(D.rb.pts)}</b><small class="dtime">${fmtT(D.ra.ms||0)} · ${fmtT(D.rb.ms||0)}</small></span>`;
     const res = w==="tie"?"Empate":side?(w===S.pid?"Has ganado":"Has perdido"):`Gana ${esc(aliasOf(w))}`;
     right+=`<span class="pill ${side&&w===S.pid?"done":side&&w!=="tie"?"lost":""}">${res}</span>`;
     if(side) right+=`<button class="btn ghost small" data-drematch="${esc(D.id)}">Revancha</button>`;
   } else if(side && !me?.done){ right=`${rv?.done?`<span class="pill going">${esc(aliasOf(rivalId))} ya ha jugado</span>`:""}<button class="btn small" data-dplay="${esc(D.id)}">${me?.ans?.length?`Seguir ${me.ans.length}/${D.n}`:"Jugar"}</button>`; }
   else if(side){ right=`<span class="muted" style="font-size:13px">Tu nota: ${fmt(me.pts)}. Falta ${esc(aliasOf(rivalId))}</span>`; }
   else right=`<span class="pill">En juego</span>`;
-  return `<div class="drow"><div class="dnames"><span>${names}</span><span class="muted" style="font-size:12px">${meta}</span></div><div class="dright">${right}</div></div>`;
+  const det = w ? `<details class="ddet" data-ddet="${esc(D.id)}"><summary>Ver pregunta a pregunta</summary><div class="ddet-b"></div></details>` : "";
+  return `<div class="drow"><div class="dnames"><span>${names}</span><span class="muted" style="font-size:12px">${meta}</span></div><div class="dright">${right}</div>${det}</div>`;
+}
+// Detalle de un duelo: se construye solo al abrir el desplegable (no cuesta nada si no se abre).
+function duelDetailHTML(D){
+  const mk=r=>{ const m={}; for(const x of (r?.ans||[])) m[x.i]=x; return m; }, A=mk(D.ra), B=mk(D.rb);
+  const ic=x=>!x?'<i class="dq n">–</i>':x.s>=1?'<i class="dq ok">✓</i>':x.s>0?'<i class="dq half">½</i>':'<i class="dq ko">✗</i>';
+  const rows=D.ids.map(id=>{ const it=ITEMS[id]; if(!it) return ""; const a=A[id], b=B[id];
+    const diff=(a?.s||0)!==(b?.s||0);
+    return `<div class="dqr${diff?" diff":""}"><span class="dqn">${esc(it[1])}</span>${ic(a)}${ic(b)}</div>`; }).join("");
+  return `<div class="dqr dqh"><span class="dqn"></span><b>${esc(aliasOf(D.a))}</b><b>${esc(aliasOf(D.b))}</b></div>${rows}
+    <p class="muted" style="font-size:12px;margin:6px 0 0">Tiempo: ${esc(aliasOf(D.a))} ${fmtT(D.ra.ms||0)} · ${esc(aliasOf(D.b))} ${fmtT(D.rb.ms||0)} (no cuenta)</p>`;
 }
 async function duelCreate(rival, n, mix){
   const ids=duelIds(mix,n); const ref=S.db.collection("duels").doc();
@@ -1822,7 +1847,7 @@ function duelAnswer(q, id, sc, ms){
 function duelSummary(q){
   const D=S.duelsById[q.duel]; if(!D) return "";
   const oside=q.side==="ra"?"rb":"ra", rid=q.side==="ra"?D.b:D.a, rv=D[oside], w=duelWinner(D);
-  if(w) return `<p style="margin:8px 0 0">${w==="tie"?"Empate":w===S.pid?"<b>Has ganado</b>":"<b>Has perdido</b>"} · ${esc(aliasOf(rid))} hizo ${fmt(rv.pts)} en ${fmtT(rv.ms||0)}.</p>`;
+  if(w) return `<p style="margin:8px 0 0">${w==="tie"?"<b>Empate</b>":w===S.pid?"<b>Has ganado</b>":"<b>Has perdido</b>"} · ${esc(aliasOf(rid))} hizo ${fmt(rv.pts)} en ${fmtT(rv.ms||0)} (el tiempo no cuenta).</p>`;
   return `<p class="muted" style="margin:8px 0 0">Falta que juegue ${esc(aliasOf(rid))}. Lo verás en Duelos.</p>`;
 }
 function subscribeDuels(){
@@ -1926,7 +1951,7 @@ function activePool(ids){ const ex=flaggedSet(Date.now()+1); return ex.size ? id
 
 // ----- RECORRIDOS -----
 const STATIONS = [
-  {n:"Parque Norte", a:"Sale por C/ Daniel Balaciart", ll:[39.48088,-0.35528], r:[
+  {n:"Parque Norte", a:"C/ Daniel Balaciart, 12", ll:[39.48187,-0.3543], r:[
     "C/ Daniel Balaciart – C/ Dr. Vicente Zaragozá – Av. Cataluña – Pl. Vicent Enric i Tarancón – Av. Blasco Ibáñez…",
     "C/ Daniel Balaciart – C/ Dr. Vicente Zaragozá – Av. Cataluña – Pl. Vicent Enric i Tarancón – Av. Aragón…",
     "C/ Daniel Balaciart – C/ Dr. Vicente Zaragozá – Av. Cataluña – Av. Tarongers…",
@@ -1934,7 +1959,7 @@ const STATIONS = [
     "C/ Daniel Balaciart – C/ Dr. Vicente Zaragozá – Av. Cataluña – Av. Tarongers – Av. Ingeniero Fausto Elio…",
     "C/ Daniel Balaciart – C/ Dr. Vicente Zaragozá – Av. Primado Reig…",
     "C/ Daniel Balaciart – Av. Primado Reig – Av. Cataluña…"]},
-  {n:"Parque Central (Sur)", a:"Sale por C/ Bombero Ramón Duart", ll:[39.45184,-0.36483], r:[
+  {n:"Parque Central (Sur)", a:"C/ Bombero Ramón Duart, 2", ll:[39.45411,-0.3666], r:[
     "C/ Bombero Ramón Duart – Av. Hermanos Maristas – Av. Ausiàs March – Av. Fernando Abril Martorell…",
     "C/ Bombero Ramón Duart – Av. Antonio Ferrandis – Av. Fernando Abril Martorell…",
     "C/ Bombero Ramón Duart – Av. Hermanos Maristas – Av. Instituto Obrero Valenciano – Pte. Monteolivete…",
@@ -1944,21 +1969,23 @@ const STATIONS = [
     "C/ Bombero Ramón Duart – Av. de la Plata – Av. Dr. Waksman – Pl. Manuel Sanchis Guarner – Pte. Giorgeta – Av. Giorgeta – Av. Pérez Galdós…",
     "C/ Bombero Ramón Duart – Av. de la Plata – Av. Dr. Waksman – Pl. Manuel Sanchis Guarner – Pte. Giorgeta – C/ San Vicente…",
     "C/ Bombero Ramón Duart – Av. de la Plata – C/ Zapadores – C/ Maestro Aguilar – Pl. Barón de Cortés – C/ Consulado del Mar – Pl. Dr. Landete – C/ Ruzafa"]},
-  {n:"Parque Oeste", a:"Sale por C/ Músico Ayllón", ll:[39.4664,-0.401], r:[
+  {n:"Parque Oeste", a:"C/ Músico Ayllón, 8", ll:[39.4669,-0.40384], r:[
     "C/ Músico Ayllón – Av. Tres Cruces – Av. del Cid – C/ San José de Calasanz – Pl. Obispo Amigó – C/ San Francisco de Borja – C/ Pintor Benedito – Pl. de España…",
     "C/ Miguel Paredes – C/ José Maestre – C/ Llombai – C/ José Maestre – Av. Tres Forques…",
     "C/ Músico Ayllón – Av. Tres Cruces – Av. Archiduque Carlos…",
     "C/ Músico Ayllón – Av. Tres Cruces – C/ Campos Crespo – C/ Fontanares…",
     "C/ Músico Ayllón – Av. Tres Cruces – Av. Gaspar Aguilar…",
     "C/ Músico Ayllón – Av. Tres Cruces – Av. Dr. Tomás Sala…"]},
-  {n:"Parque Campanar", a:"Sale por C/ Antoni Reig i Ventura", ll:[39.48274,-0.40573], r:[
+  {n:"Parque Campanar", a:"C/ Antoni Reig i Ventura, s/n (frente al 3)", ll:[39.48283,-0.40556], r:[
     "C/ Antoni Reig i Ventura – C/ Josep Alminyana i Vallés – Av. Pío Baroja – Av. Maestro Rodrigo – CV-30…",
     "C/ Antoni Reig i Ventura – C/ Josep Alminyana i Vallés – Av. Pío Baroja – C/ de la Safor…",
     "C/ Antoni Reig i Ventura – C/ Josep Alminyana i Vallés – C/ José Sanchis – Av. Maestro Rodrigo – Av. General Avilés…",
     "C/ Antoni Reig i Ventura – C/ Josep Alminyana i Vallés – C/ José Sanchis – Av. Maestro Rodrigo – Pte. de Campanar – Av. Pérez Galdós…",
     "C/ Antoni Reig i Ventura – C/ Arturo Ballester – Av. General Avilés – Av. Pío Baroja – Pte. Nou d’Octubre…"]},
-  {n:"Parque Saler/Devesa", a:"CV-500, km 8,3", ll:[39.40465,-0.33796], r:["Av. de los Pinares – CV-500"]}
+  {n:"Parque Saler/Devesa", a:"CV-500, km 8,3", ll:[39.3606,-0.32757], r:["Av. de los Pinares – CV-500"]}
 ];
+// Puerta de salida exacta de cada parque (número de calle): de ahí arrancan todos los recorridos.
+function stTip(st){ return `${esc(st.n)}<br><small style="font-weight:500">${esc(st.a)}</small>`; }
 function rnorm(s){
   s=String(s||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toUpperCase().replace(/\(.*?\)/g," ").replace(/[^A-Z0-9 ]/g," ").replace(/\s+/g," ").trim();
   s=s.replace(/^(C|CL|CALLE|CARRER|AV|AVDA|AVENIDA|AVINGUDA|PL|PLAZA|PLACA|PG|PASSEIG|PASEO|PS|CAMI VELL|CAMINO VIEJO|CAMI NOU|CAMI|CAMINO|GV|GRAN VIA|RONDA|PONT|PUENTE|CTRA|CARRETERA|BULEVARD|BULEVAR|TRAVESSIA|TRAVESSERA|PASSATGE|ENTD|ENTRADOR|SENDA|PTDA|PARTIDA|GLORIETA|CARRERA|CRA)\s+/,"");
@@ -1978,7 +2005,7 @@ function routeNames(){ if(!RNAMES){ const seen=new Set(); RNAMES=[]; for(const i
 function routePool(){ return activePool((BYBLOCK.C||[]).filter(id=>itemLL(ITEMS[id]) && ITEMS[id][4]>=0)); }
 function dailyRoute(ds){ const rnd=mulberry(hashStr("ruta|"+ds)()); const ex=flaggedSet(dayStart(ds)); const pool=(BYBLOCK.C||[]).filter(id=>ITEMS[id][5]!=null && ITEMS[id][4]>=0 && !ex.has(id)); return sample(pool,1,rnd)[0]; }
 // Cruces de cada salida habitual (calculados con el trazado oficial de calles), en el mismo orden que STATIONS[k].r.
-const STATION_WP=[[[[39.48209,-0.35433],[39.48183,-0.351995],[39.47652,-0.35544]],[[39.48209,-0.35433],[39.48183,-0.351995],[39.47652,-0.35544],[39.47624,-0.355505]],[[39.48209,-0.35433],[39.48183,-0.351995]],[[39.48209,-0.35433],[39.48183,-0.351995],[39.476175,-0.33361],[39.47282,-0.3341]],[[39.48209,-0.35433],[39.48183,-0.351995],[39.47668,-0.33349]],[[39.48209,-0.35433],[39.48554,-0.36504]],[[39.47944,-0.356905],[39.47855,-0.35557]]],[[[39.4529,-0.365565],[39.450485,-0.370405],[39.44649,-0.36924]],[[39.448715,-0.36261],[39.44636,-0.36845]],[[39.4529,-0.365565],[39.45423,-0.361485]],[[39.4529,-0.365565],[39.45423,-0.361485],[39.456105,-0.356645]],[[39.45496,-0.366965],[39.458665,-0.358365],[39.45846,-0.35803]],[[39.45496,-0.366965],[39.458665,-0.358365],[39.46317,-0.36081]],[[39.45496,-0.366965],[39.456875,-0.37526],[39.45548,-0.37928],[39.46234,-0.38672]],[[39.45496,-0.366965],[39.456875,-0.37526]],[[39.45496,-0.366965],[39.45961,-0.36934],[39.46188,-0.3707],[39.46345,-0.37213]]],[[[39.46719,-0.40566],[39.46958,-0.40537],[39.467015,-0.39007],[39.46639,-0.38665],[39.466325,-0.386285],[39.46587,-0.3837],[39.46558,-0.38226]],[[39.465155,-0.403595]],[[39.46719,-0.40566],[39.45848,-0.40254]],[[39.46719,-0.40566],[39.45376,-0.399425],[39.45656,-0.390575]],[[39.46719,-0.40566],[39.450085,-0.39468]],[[39.46719,-0.40566],[39.44989,-0.394715]]],[[[39.4849,-0.40583],[39.487365,-0.405015]],[[39.4849,-0.40583],[39.48761,-0.40487]],[[39.48284,-0.40188]],[],[[39.483325,-0.404795],[39.48333,-0.40322],[39.481415,-0.406765]]],[[]]];
+const STATION_WP=[[[[39.48217,-0.35429],[39.48183,-0.351995],[39.47652,-0.35544]],[[39.48217,-0.35429],[39.48183,-0.351995],[39.47652,-0.35544],[39.47624,-0.355505]],[[39.48217,-0.35429],[39.48183,-0.351995]],[[39.48217,-0.35429],[39.48183,-0.351995],[39.476175,-0.33361],[39.47282,-0.3341]],[[39.48217,-0.35429],[39.48183,-0.351995],[39.47668,-0.33349]],[[39.48217,-0.35429],[39.48554,-0.36504]],[[39.47944,-0.356905],[39.47855,-0.35557]]],[[[39.4529,-0.365565],[39.450485,-0.370405],[39.44649,-0.36924]],[[39.448715,-0.36261],[39.44636,-0.36845]],[[39.4529,-0.365565],[39.45423,-0.361485]],[[39.4529,-0.365565],[39.45423,-0.361485],[39.456105,-0.356645]],[[39.45496,-0.366965],[39.458665,-0.358365],[39.45846,-0.35803]],[[39.45496,-0.366965],[39.458665,-0.358365],[39.46317,-0.36081]],[[39.45496,-0.366965],[39.456875,-0.37526],[39.45548,-0.37928],[39.46234,-0.38672]],[[39.45496,-0.366965],[39.456875,-0.37526]],[[39.45496,-0.366965],[39.45961,-0.36934],[39.46188,-0.3707],[39.46345,-0.37213]]],[[[39.46719,-0.40566],[39.46958,-0.40537],[39.467015,-0.39007],[39.46639,-0.38665],[39.466325,-0.386285],[39.46587,-0.3837],[39.46558,-0.38226]],[[39.465465,-0.40398]],[[39.46719,-0.40566],[39.45848,-0.40254]],[[39.46719,-0.40566],[39.45376,-0.399425],[39.45656,-0.390575]],[[39.46719,-0.40566],[39.450085,-0.39468]],[[39.46719,-0.40566],[39.44989,-0.394715]]],[[[39.4849,-0.40583],[39.487365,-0.405015]],[[39.4849,-0.40583],[39.48761,-0.40487]],[[39.48284,-0.40188]],[],[[39.483325,-0.404795],[39.48333,-0.40322],[39.481415,-0.406765]]],[[]]];
 async function osrmVia(pts, alts){
   const c=pts.map(p=>p[1]+","+p[0]).join(";");
   const r=await fetch(`https://router.project-osrm.org/route/v1/driving/${c}?overview=full&geometries=geojson&steps=true${alts?"&alternatives=2":""}`);
@@ -2057,7 +2084,7 @@ function drawRouteMap(){
   RMAP=L.map(el,{scrollWheelZoom:false, zoomAnimation:false, fadeAnimation:false, markerZoomAnimation:false});
   L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'}).addTo(RMAP);
   const pts=[st.ll];
-  if(R.checked) L.circleMarker(st.ll,{radius:9,color:"#fff",weight:3,fillColor:"#15212C",fillOpacity:1}).addTo(RMAP).bindTooltip(st.n,{permanent:true,direction:"top",className:"rtip"});
+  if(R.checked) L.circleMarker(st.ll,{radius:9,color:"#fff",weight:3,fillColor:"#15212C",fillOpacity:1}).addTo(RMAP).bindTooltip(stTip(st),{permanent:true,direction:"top",className:"rtip"});
   loadGeo().then(()=>{ if(!RMAP) return; const lines=streetLines(it[9]); const dest=itemLL(it);
     // Como en el examen: el destino no se ve hasta comprobar.
     if(!R.checked){ RMAP.fitBounds(L.latLngBounds(STATIONS.slice(0,4).map(s=>s.ll)).pad(0.25),{animate:false}); return; }
@@ -2094,7 +2121,7 @@ function routeBoardHTML(ds, done){
 function routeQuestionHTML(){
   const R=S.route, q=R.list[R.i], it=ITEMS[q.id], st=STATIONS[q.o], role=q.role==="a"?"coopera":"actúa";
   let h=`<div class="qhead"><span class="eyebrow">${R.mode==="daily"?"Recorrido del día":"Práctica"} · ${R.i+1} de ${R.list.length}</span><span class="muted" style="font-size:13px">Parque que ${role}</span></div>
-  <div class="plaque"><span class="kind">${R.checked?`Desde ${esc(st.n)}`:`Sales del parque que ${role}`}</span><span class="name">${esc(it[1])}</span>${it[2]&&it[2]!=="null"?`<span class="info">${esc(it[2])}</span>`:""}</div>
+  <div class="plaque"><span class="kind">${R.checked?`Desde ${esc(st.n)} · ${esc(st.a)}`:`Sales del parque que ${role}`}</span><span class="name">${esc(it[1])}</span>${it[2]&&it[2]!=="null"?`<span class="info">${esc(it[2])}</span>`:""}</div>
   <div id="rmap" class="rmapbox" role="img" aria-label="Mapa del recorrido"></div>`;
   if(!R.checked){
     h+=`<div class="pick"><div class="lab"><span class="eyebrow">¿De qué parque sales?</span></div><div class="parks">${PARKS.map((_,i)=>`<button class="park" data-rpk="${i}" aria-pressed="${R.pk===i}" style="--pc:var(--p${i})"><i></i>${PSHORT[i]}</button>`).join("")}</div></div>
@@ -2879,7 +2906,7 @@ function drawAvMap(){
   const el=$("#avmap"), q=S.quiz; if(!el||!window.L||!q) return; const it=ITEMS[q.ids[q.i]], L0=q.loc;
   const m=AVMAP=L.map(el,{zoomAnimation:false, fadeAnimation:false, markerZoomAnimation:false, doubleClickZoom:false}).setView(VLC_C,12);
   L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'}).addTo(m);
-  STATIONS.forEach((st,i)=>{ if(i===4 && it[3]!==4 && it[4]!==4) return; L.circleMarker(st.ll,{radius:6,color:"#fff",weight:2,fillColor:parkColor(i),fillOpacity:1}).addTo(m).bindTooltip(PSHORT[i],{direction:"top"}); });
+  STATIONS.forEach((st,i)=>{ if(i===4 && it[3]!==4 && it[4]!==4) return; L.circleMarker(st.ll,{radius:6,color:"#fff",weight:2,fillColor:parkColor(i),fillOpacity:1}).addTo(m).bindTooltip(PSHORT[i]+`<br><small style="font-weight:500">${esc(st.a)}</small>`,{direction:"top"}); });
   if(!L0){ m.fitBounds(L.latLngBounds(STATIONS.slice(0,4).map(s=>s.ll)).pad(0.25),{animate:false});
     m.on("click",ev=>{ if(q.loc) return; const p=[ev.latlng.lat,ev.latlng.lng]; loadGeo().then(()=>{ const d=distToItem(it,p); q.loc={ll:p,d}; (q.locs||(q.locs=[])).push(d); render(); }); });
     return; }
@@ -2887,7 +2914,7 @@ function drawAvMap(){
     const lines = it[0]==="C" ? streetLines(it[9]) : null; const dest=itemLL(it);
     if(lines) lines.forEach(l=>{ L.polyline(l,{color:"#fff",weight:11,opacity:.85}).addTo(m); L.polyline(l,{color:col,weight:6}).addTo(m); pts.push(...l); });
     if(Array.isArray(q.rt)) q.rt.slice().reverse().forEach((r,kk)=>{ const k=q.rt.length-1-kk; L.polyline(r.line,{color:RTCOL[k],weight:k?4:6,opacity:.9,dashArray:k?"8 6":null}).addTo(m); pts.push(...r.line); });
-    if(q.rtFrom!=null && Array.isArray(q.rt)){ const st=STATIONS[q.rtFrom]; L.circleMarker(st.ll,{radius:9,color:"#fff",weight:3,fillColor:"#15212C",fillOpacity:1}).addTo(m).bindTooltip(st.n,{permanent:true,direction:"top",className:"rtip"}); pts.push(st.ll); }
+    if(q.rtFrom!=null && Array.isArray(q.rt)){ const st=STATIONS[q.rtFrom]; L.circleMarker(st.ll,{radius:9,color:"#fff",weight:3,fillColor:"#15212C",fillOpacity:1}).addTo(m).bindTooltip(stTip(st),{permanent:true,direction:"top",className:"rtip"}); pts.push(st.ll); }
     if(dest && (!lines || it[0]!=="C")){ L.circleMarker(dest,{radius:9,color:"#fff",weight:3,fillColor:col,fillOpacity:1}).addTo(m).bindTooltip(it[1],{direction:"top"}); pts.push(dest); }
     if(!L0.skip){ L.circleMarker(L0.ll,{radius:7,color:"#15212C",weight:2,fillColor:"#fff",fillOpacity:1}).addTo(m).bindTooltip("Tu marca",{direction:"bottom"}); pts.push(L0.ll);
       if(dest) L.polyline([L0.ll, dest],{color:"#15212C",weight:2,dashArray:"4 5",opacity:.8}).addTo(m); }
@@ -2942,6 +2969,9 @@ function bindView(){
   document.querySelectorAll("[data-dmix]").forEach(b=>b.addEventListener("click",()=>{ S.duelForm.mix=b.dataset.dmix; render(); }));
   on("#duelGo", ()=>{ const f=S.duelForm; if(f&&f.rival){ const btn=$("#duelGo"); if(btn) btn.disabled=true; duelCreate(f.rival,f.n,f.mix); } });
   document.querySelectorAll("[data-dplay]").forEach(b=>b.addEventListener("click",()=>{ const D=S.duelsById[b.dataset.dplay]; if(D && !D[duelSide(D)]?.ans?.length) duelIntro(D, ()=>duelPlay(b.dataset.dplay)); else duelPlay(b.dataset.dplay); }));
+  document.querySelectorAll("[data-ddet]").forEach(d=>{ const fill=()=>{ const b=d.querySelector(".ddet-b"); if(d.open && !b.dataset.f){ const D=S.duelsById[d.dataset.ddet]; if(D){ b.innerHTML=duelDetailHTML(D); b.dataset.f=1; } } };
+    S.ddetOpen=S.ddetOpen||{}; if(S.ddetOpen[d.dataset.ddet]){ d.open=true; fill(); }
+    d.addEventListener("toggle",()=>{ S.ddetOpen[d.dataset.ddet]=d.open; fill(); }); });
   document.querySelectorAll("[data-drematch]").forEach(b=>b.addEventListener("click",()=>{ const D=S.duelsById[b.dataset.drematch]; if(!D) return; S.duelForm={rival:D.a===S.pid?D.b:D.a, n:D.n, mix:D.mix||"reto"}; render(); }));
   on("#trainWeak", e=>{ const k=+e.currentTarget.dataset.weak; const pool=[]; for(const b of ["C","E"]) for(const id of BYBLOCK[b]||[]) if(ITEMS[id][3]===k) pool.push(id); S.view="libre"; startQuiz("free", sample(pool, Math.min(20,pool.length), Math.random)); });
   document.querySelectorAll("[data-srscap]").forEach(b=>b.addEventListener("click",()=>{ SRS.cfg.cap=+b.dataset.srscap; srsSave(); srsSpread(); render(); }));
