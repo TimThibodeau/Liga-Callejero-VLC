@@ -826,7 +826,7 @@ const firebaseConfig = {
 const PARKS = ["NORTE","SUR","OESTE","CAMPANAR","SALER"];
 const PSHORT = ["Norte","Sur","Oeste","Campanar","Saler"];
 const DATA_V = "25";
-const APP_V = "65";
+const APP_V = "66";
 // Si hay una versión nueva subida, las pestañas abiertas se recargan solas (cuando no estás a mitad de preguntas),
 // para que una pestaña vieja no guarde datos con código antiguo.
 // Solo recarga si version.txt es MÁS NUEVO que esta página, y lo hace con ?v= para saltarse la caché del navegador y de GitHub.
@@ -1511,15 +1511,26 @@ function srsSubscribe(){
     if(SRS.busy || SRS.dirty) return;
     const v = snap.exists ? snap.data() : null;
     if(v){ SRS.lo={...(v.lo||{})}; SRS.h={...(v.h||{})};
+      // Escudo: si llega un repaso con muchas menos calles que la última copia buena de este dispositivo
+      // (lo típico cuando una versión vieja de la web, abierta en otro sitio, lo pisa), se recupera solo.
+      const sh=srsShadowGet(S.pid), nLo=Object.keys(SRS.lo).length;
+      if(sh && sh.n>=50 && nLo < sh.n*0.85){ SRS.lo={...SRS.lo,...sh.lo}; SRS.h={...SRS.h,...sh.h}; SRS.healed=true; }
       // Una versión vieja de la web (sin favoritas) guarda el documento sin el campo "fav" y lo borraría: lo recuperamos.
-      if(v.fav) SRS.fav={...v.fav}; else { const bk=favBackup(); if(bk && Object.keys(bk).length){ SRS.fav=bk; SRS.favFix=true; } else if(!SRS.fav) SRS.fav={}; } SRS.c={...(v.c||{})}; SRS.cfg={n:10,b:["C"],...(v.cfg||{})}; SRS.nd=v.nd||""; SRS.nn=v.nn||0; }
+      if(v.fav) SRS.fav={...v.fav}; else { const bk=favBackup(); if(bk && Object.keys(bk).length){ SRS.fav=bk; SRS.favFix=true; } else if(!SRS.fav) SRS.fav={}; } SRS.c={...(v.c||{})}; SRS.cfg={n:10,b:["C"],...(v.cfg||{})}; SRS.nd=v.nd||""; SRS.nn=v.nn||0;
+      if(SRS.healed){ const sh=srsShadowGet(S.pid); SRS.c={...(sh.c||{}),...SRS.c}; SRS.cfg={...SRS.cfg,lo1:1,h1:1,m3:1,s:1}; if(sh.L && (!SRS.cfg.L || (SRS.cfg.L.n||0)<(sh.L.n||0))) SRS.cfg.L=sh.L; } }
     const first = !SRS.loaded; SRS.loaded=true; if(SRS.favFix){ SRS.favFix=false; srsSave(); }
+    if(SRS.healed){ SRS.healed=false; srsSave(); } else if(v) srsShadowPut();
     if(first){ srsSeed(); loSeed(); hSeed(); srsMigrate(); srsSpread(); }
     // Nuestro propio guardado: los datos ya están en pantalla, no hace falta repintar (no rompe el buscador ni los mapas).
     const own = !first && (snap.metadata?.hasPendingWrites || Date.now()-(SRS.selfAt||0)<4000);
     if(!own && !S.quiz && !(S.route && S.view==="rutas")) render();
   }, e=>{ SRS.loaded=true; srsError(e); });
 }
+// Copia local (en este dispositivo) del último repaso bueno: % por calle, historial y mazo.
+function srsShadowGet(pid){ try{ const v=JSON.parse(localStorage.getItem("srsShadow:"+pid)||"null"); return v&&v.lo?v:null; }catch{ return null; } }
+function srsShadowPut(){ if(!S.pid||!SRS.loaded) return; const n=Object.keys(SRS.lo||{}).length; const old=srsShadowGet(S.pid);
+  if(old && n < old.n*0.85) return; // nunca guardamos encima una versión que ha perdido datos
+  try{ localStorage.setItem("srsShadow:"+S.pid, JSON.stringify({n,lo:SRS.lo,h:SRS.h,c:SRS.c,L:SRS.cfg.L||null,t:Date.now()})); }catch{} }
 function srsSeed(){
   if(!SRS.loaded || !S.myDaysLoaded || SRS.cfg.s) return;
   const t=dnum(today());
@@ -1563,7 +1574,7 @@ async function srsFlush(){
   const ref=srsRef(); if(!ref || !S.canWrite){ SRS.dirty=false; return; }
   if(SRS.busy){ SRS.timer=setTimeout(srsFlush,500); return; }
   SRS.busy=true; SRS.dirty=false; SRS.selfAt=Date.now();
-  try{ await favBackup(SRS.fav||{}); await ref.set({c:SRS.c, lo:SRS.lo||{}, h:SRS.h||{}, fav:SRS.fav||{}, cfg:SRS.cfg, nd:SRS.nd, nn:SRS.nn, u:Date.now()}); }catch(e){ srsError(e); }
+  try{ await favBackup(SRS.fav||{}); await ref.set({c:SRS.c, lo:SRS.lo||{}, h:SRS.h||{}, fav:SRS.fav||{}, cfg:SRS.cfg, nd:SRS.nd, nn:SRS.nn, u:Date.now()}); srsShadowPut(); }catch(e){ srsError(e); }
   SRS.busy=false;
 }
 function srsError(e){ try{console.error("Repaso",e);}catch{} S.writeError="No se ha podido guardar el repaso. En la web de GitHub, revisa que has pegado las reglas nuevas en Firebase (Firestore → Reglas)."; render(); }
@@ -1862,13 +1873,11 @@ function subscribeDuels(){
 }
 // Recupera de una copia lo que se pueda haber perdido (últimas respuestas, calles vistas, tarjetas de repaso)
 // de todos los jugadores. Nunca borra nada: solo añade lo que falta y junta el historial.
+// La copia manda: lo que hay en la copia se recupera tal cual (% por calle, historial y mazo);
+// lo que solo existe ahora (calles nuevas desde la copia) se conserva.
 function mergeSrs(cur, bak){
   const out={lo:{...(cur.lo||{})}, h:{...(cur.h||{})}, c:{...(cur.c||{})}}; let n=0;
-  for(const k in (bak.h||{})){ const b=String(bak.h[k]), c=out.h[k];
-    let m = !c ? b : c===b ? b : (c.length>=b.length && c.startsWith(b)) ? c : (b+c).slice(-3);
-    if(m!==c){ out.h[k]=m; n++; } }
-  for(const k in (bak.lo||{})) if(out.lo[k]==null){ out.lo[k]=bak.lo[k]; n++; }
-  for(const k in (bak.c||{})) if(out.c[k]==null){ out.c[k]=bak.c[k]; n++; }
+  for(const f of ["lo","h","c"]) for(const k in (bak[f]||{})){ const b=bak[f][k]; if(JSON.stringify(out[f][k])!==JSON.stringify(b)){ out[f][k]=b; n++; } }
   return {out,n};
 }
 async function doRestore(file){
@@ -1877,9 +1886,14 @@ async function doRestore(file){
     say("Leyendo…"); const data=JSON.parse(await file.text()); if(!data||!data.players) throw new Error("no es una copia");
     let tot=0, who=[];
     for(const pid in data.players){ const bak=data.players[pid]?.srs; if(!bak) continue;
-      if(pid===S.pid && SRS.loaded){ const {out,n}=mergeSrs({lo:SRS.lo,h:SRS.h,c:SRS.c},bak); SRS.lo=out.lo; SRS.h=out.h; SRS.c=out.c; SRS.cfg.h1=1; if(n) srsSave(); tot+=n; if(n) who.push(data.players[pid].alias||aliasOf(pid)); continue; }
+      const bL=bak.cfg?.L;
+      if(pid===S.pid && SRS.loaded){ const {out,n}=mergeSrs({lo:SRS.lo,h:SRS.h,c:SRS.c},bak); SRS.lo=out.lo; SRS.h=out.h; SRS.c=out.c; SRS.cfg={...SRS.cfg,h1:1,lo1:1,m3:1,s:1};
+        if(bL && (SRS.cfg.L?.n||0)<(bL.n||0)) SRS.cfg.L=bL; if(n) srsSave(); tot+=n; if(n) who.push(data.players[pid].alias||aliasOf(pid)); continue; }
       const ref=S.db.doc(`players/${pid}/srs/main`); const snap=await ref.get(); const cur=snap.exists?(snap.data()||{}):{};
-      const {out,n}=mergeSrs(cur,bak); if(n){ await ref.set({lo:out.lo,h:out.h,c:out.c,cfg:{...(bak.cfg||{}),...(cur.cfg||{}),h1:1}},{merge:true}); tot+=n; who.push(data.players[pid].alias||aliasOf(pid)); }
+      // A los demás solo se les toca si se ve que han perdido datos (para no deshacer lo que hayan jugado después de la copia).
+      if(Object.keys(cur.lo||{}).length >= Object.keys(bak.lo||{}).length*0.85) continue;
+      const {out,n}=mergeSrs(cur,bak); if(n){ const cfg={...(bak.cfg||{}),...(cur.cfg||{}),h1:1,lo1:1,m3:1,s:1}; if(bL && (cur.cfg?.L?.n||0)<(bL.n||0)) cfg.L=bL;
+        await ref.set({lo:out.lo,h:out.h,c:out.c,cfg,u:Date.now()},{merge:true}); tot+=n; who.push(data.players[pid].alias||aliasOf(pid)); }
     }
     BAR.loAt=0; loadAllLo(true);
     say(tot?`Recuperado: ${who.join(", ")}`:"No faltaba nada"); render();
