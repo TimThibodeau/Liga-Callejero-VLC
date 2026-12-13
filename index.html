@@ -826,7 +826,7 @@ const firebaseConfig = {
 const PARKS = ["NORTE","SUR","OESTE","CAMPANAR","SALER"];
 const PSHORT = ["Norte","Sur","Oeste","Campanar","Saler"];
 const DATA_V = "25";
-const APP_V = "66";
+const APP_V = "67";
 // Si hay una versión nueva subida, las pestañas abiertas se recargan solas (cuando no estás a mitad de preguntas),
 // para que una pestaña vieja no guarde datos con código antiguo.
 // Solo recarga si version.txt es MÁS NUEVO que esta página, y lo hace con ?v= para saltarse la caché del navegador y de GitHub.
@@ -1516,7 +1516,9 @@ function srsSubscribe(){
       const sh=srsShadowGet(S.pid), nLo=Object.keys(SRS.lo).length;
       if(sh && sh.n>=50 && nLo < sh.n*0.85){ SRS.lo={...SRS.lo,...sh.lo}; SRS.h={...SRS.h,...sh.h}; SRS.healed=true; }
       // Una versión vieja de la web (sin favoritas) guarda el documento sin el campo "fav" y lo borraría: lo recuperamos.
-      if(v.fav) SRS.fav={...v.fav}; else { const bk=favBackup(); if(bk && Object.keys(bk).length){ SRS.fav=bk; SRS.favFix=true; } else if(!SRS.fav) SRS.fav={}; } SRS.c={...(v.c||{})}; SRS.cfg={n:10,b:["C"],...(v.cfg||{})}; SRS.nd=v.nd||""; SRS.nn=v.nn||0;
+      // Si llega sin favoritas (o vacías) pero este dispositivo tiene copia de ellas, se recuperan.
+      const nf=v.fav?Object.keys(v.fav).length:0, bk=favBackup(), nb=bk?Object.keys(bk).length:0;
+      if(nf) SRS.fav={...v.fav}; else if(nb){ SRS.fav=bk; SRS.favFix=true; } else SRS.fav={}; SRS.c={...(v.c||{})}; SRS.cfg={n:10,b:["C"],...(v.cfg||{})}; SRS.nd=v.nd||""; SRS.nn=v.nn||0;
       if(SRS.healed){ const sh=srsShadowGet(S.pid); SRS.c={...(sh.c||{}),...SRS.c}; SRS.cfg={...SRS.cfg,lo1:1,h1:1,m3:1,s:1}; if(sh.L && (!SRS.cfg.L || (SRS.cfg.L.n||0)<(sh.L.n||0))) SRS.cfg.L=sh.L; } }
     const first = !SRS.loaded; SRS.loaded=true; if(SRS.favFix){ SRS.favFix=false; srsSave(); }
     if(SRS.healed){ SRS.healed=false; srsSave(); } else if(v) srsShadowPut();
@@ -1875,6 +1877,13 @@ function subscribeDuels(){
 // de todos los jugadores. Nunca borra nada: solo añade lo que falta y junta el historial.
 // La copia manda: lo que hay en la copia se recupera tal cual (% por calle, historial y mazo);
 // lo que solo existe ahora (calles nuevas desde la copia) se conserva.
+// Sin daños: solo se rellena lo que falta (no se deshace lo jugado después de la copia).
+function fillSrs(cur, bak){
+  const out={lo:{...(cur.lo||{})}, h:{...(cur.h||{})}, c:{...(cur.c||{})}}; let n=0;
+  // El mazo no se rellena: una calle que falta ahí puede ser que la hayas aprendido después de la copia.
+  for(const f of ["lo","h"]) for(const k in (bak[f]||{})) if(out[f][k]==null){ out[f][k]=bak[f][k]; n++; }
+  return {out,n};
+}
 function mergeSrs(cur, bak){
   const out={lo:{...(cur.lo||{})}, h:{...(cur.h||{})}, c:{...(cur.c||{})}}; let n=0;
   for(const f of ["lo","h","c"]) for(const k in (bak[f]||{})){ const b=bak[f][k]; if(JSON.stringify(out[f][k])!==JSON.stringify(b)){ out[f][k]=b; n++; } }
@@ -1887,13 +1896,17 @@ async function doRestore(file){
     let tot=0, who=[];
     for(const pid in data.players){ const bak=data.players[pid]?.srs; if(!bak) continue;
       const bL=bak.cfg?.L;
-      if(pid===S.pid && SRS.loaded){ const {out,n}=mergeSrs({lo:SRS.lo,h:SRS.h,c:SRS.c},bak); SRS.lo=out.lo; SRS.h=out.h; SRS.c=out.c; SRS.cfg={...SRS.cfg,h1:1,lo1:1,m3:1,s:1};
+      if(pid===S.pid && SRS.loaded){ const dmg=Object.keys(SRS.lo||{}).length < Object.keys(bak.lo||{}).length*0.85;
+        const {out,n:n0}=dmg?mergeSrs({lo:SRS.lo,h:SRS.h,c:SRS.c},bak):fillSrs({lo:SRS.lo,h:SRS.h,c:SRS.c},bak);
+        let n=n0; for(const k in (bak.fav||{})) if(!SRS.fav?.[k]){ SRS.fav=SRS.fav||{}; SRS.fav[k]=bak.fav[k]; n++; } SRS.lo=out.lo; SRS.h=out.h; SRS.c=out.c; SRS.cfg={...SRS.cfg,h1:1,lo1:1,m3:1,s:1};
         if(bL && (SRS.cfg.L?.n||0)<(bL.n||0)) SRS.cfg.L=bL; if(n) srsSave(); tot+=n; if(n) who.push(data.players[pid].alias||aliasOf(pid)); continue; }
       const ref=S.db.doc(`players/${pid}/srs/main`); const snap=await ref.get(); const cur=snap.exists?(snap.data()||{}):{};
       // A los demás solo se les toca si se ve que han perdido datos (para no deshacer lo que hayan jugado después de la copia).
-      if(Object.keys(cur.lo||{}).length >= Object.keys(bak.lo||{}).length*0.85) continue;
-      const {out,n}=mergeSrs(cur,bak); if(n){ const cfg={...(bak.cfg||{}),...(cur.cfg||{}),h1:1,lo1:1,m3:1,s:1}; if(bL && (cur.cfg?.L?.n||0)<(bL.n||0)) cfg.L=bL;
-        await ref.set({lo:out.lo,h:out.h,c:out.c,cfg,u:Date.now()},{merge:true}); tot+=n; who.push(data.players[pid].alias||aliasOf(pid)); }
+      const dmg=Object.keys(cur.lo||{}).length < Object.keys(bak.lo||{}).length*0.85;
+      const fav={...(cur.fav||{})}; let nf=0; for(const k in (bak.fav||{})) if(!fav[k]){ fav[k]=bak.fav[k]; nf++; }
+      if(!dmg){ if(nf){ await ref.set({fav},{merge:true}); tot+=nf; who.push(data.players[pid].alias||aliasOf(pid)); } continue; }
+      const {out,n:n0}=mergeSrs(cur,bak); const n=n0+nf; if(n){ const cfg={...(bak.cfg||{}),...(cur.cfg||{}),h1:1,lo1:1,m3:1,s:1}; if(bL && (cur.cfg?.L?.n||0)<(bL.n||0)) cfg.L=bL;
+        await ref.set({lo:out.lo,h:out.h,c:out.c,fav,cfg,u:Date.now()},{merge:true}); tot+=n; who.push(data.players[pid].alias||aliasOf(pid)); }
     }
     BAR.loAt=0; loadAllLo(true);
     say(tot?`Recuperado: ${who.join(", ")}`:"No faltaba nada"); render();
@@ -2723,7 +2736,10 @@ function quizHTML(){
 // ----- FAVORITAS -----
 const REVIEW_MODES = new Set(["srs","fails","fav"]); // repasos: no cuentan para el % de acierto
 const isFav = id => !!(SRS.fav && SRS.fav[id]);
-function favBackup(set){ const k="cbl.fav."+(S.pid||""); try{ if(set){ localStorage.setItem(k, JSON.stringify(set)); return; } return JSON.parse(localStorage.getItem(k)||"null"); }catch{ return null; } }
+function favBackup(set){ const k="cbl.fav."+(S.pid||""); try{ if(set){
+    // Nunca se pisa una copia con favoritas por una vacía: así un fallo no se lleva también la copia.
+    if(!Object.keys(set).length){ const old=JSON.parse(localStorage.getItem(k)||"null"); if(old && Object.keys(old).length>1) return; }
+    localStorage.setItem(k, JSON.stringify(set)); return; } return JSON.parse(localStorage.getItem(k)||"null"); }catch{ return null; } }
 function starHTML(id){ if(!SRS.loaded || !S.pid) return ""; const on=isFav(id); return `<button class="star${on?" on":""}" data-fav="${id}" aria-pressed="${on}" aria-label="${on?"Quitar de favoritas":"Añadir a favoritas"}" title="Favorita">${on?"★":"☆"}</button>`; }
 function favToggle(id){ if(!SRS.loaded) return; SRS.fav=SRS.fav||{}; if(SRS.fav[id]) delete SRS.fav[id]; else SRS.fav[id]=Date.now(); srsSave();
   if(navigator.vibrate){ try{ navigator.vibrate(12); }catch{} }
