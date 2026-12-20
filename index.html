@@ -472,7 +472,10 @@ body.radar-on nav.tabs{display:none}
 .rg-mapw.small{height:26vh;min-height:170px}
 .rg-body{max-width:760px!important}
 .rg-mapw{position:relative;height:44vh;min-height:260px;border-radius:16px;overflow:hidden;border:1px solid var(--line);flex:none}
-#rg .rg-tiles{filter:grayscale(1) brightness(1.07) contrast(.9)}
+#rg .rg-tiles{filter:grayscale(1);opacity:.7}
+#rg .rg-dark .rg-tiles{filter:invert(1) hue-rotate(185deg) brightness(.8) contrast(1.08) saturate(.35);opacity:1}
+.rg-theme{position:absolute;left:10px;top:10px;z-index:500;border:0;border-radius:10px;padding:7px 11px;min-height:34px;font:inherit;font-size:13px;font-weight:600;background:rgba(255,255,255,.94);color:#15212C;box-shadow:0 1px 5px rgba(0,0,0,.3)}
+.rg-dark .rg-theme{background:rgba(21,33,44,.92);color:#fff}
 #rg .leaflet-control-attribution{font-size:10px;opacity:.75}
 #rgMap{position:absolute;inset:0}#rg .leaflet-container{background:transparent}
 .rg-verd{position:absolute;right:10px;top:10px;z-index:500;color:#fff;font-family:var(--display);font-weight:700;font-size:17px;padding:5px 12px;border-radius:12px}
@@ -490,7 +493,7 @@ body.radar-on nav.tabs{display:none}
 .sit-q{padding:0 14px 10px}.sit-q .plaque{margin:0;cursor:default}
 .sit-q.done .plaque{padding-top:10px;padding-bottom:10px}.sit-q.done .kind{display:none}
 .sit-mapw{position:relative;flex:1;min-height:0;margin:0 14px;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
-#sitMap{position:absolute;inset:0;cursor:crosshair}
+#sitMap{position:absolute;inset:0;cursor:grab}
 #sit .leaflet-container{font-family:var(--body);background:transparent}
 .sit-hint{position:absolute;left:10px;bottom:10px;z-index:500;background:color-mix(in srgb,var(--surface) 92%,transparent);border-radius:10px;padding:6px 10px;font-size:12.5px;color:var(--muted);pointer-events:none}
 .sit-sel{animation:fadeIn .15s}
@@ -2951,10 +2954,14 @@ function rgResult(sc, marks){
   $("#rgOut").addEventListener("click",()=>rgClose()); $("#rgMore").addEventListener("click",rgNext);
   rgDrawMap(q); if(navigator.vibrate){ try{ navigator.vibrate(sc===1?12:[20,40,20]); }catch{} }
 }
-function rgBase(m){ // mapa real con nombres, en gris y blanco (también con el tema oscuro)
-  const dark=((getComputedStyle(document.body).getPropertyValue("--bg").trim().toLowerCase())||"#eceff2")<"#8";
-  m.getContainer().style.background="#ECEEF0";
-  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,className:"rg-tiles",attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'}).addTo(m);
+function rgBase(m){ // mapa real con nombres; claro (gris suave) u oscuro, a elegir con el botón del mapa
+  let mode=null; try{ mode=localStorage.getItem("cbl.rgMap"); }catch{}
+  if(mode!=="dark" && mode!=="light") mode=((getComputedStyle(document.body).getPropertyValue("--bg").trim().toLowerCase())||"#eceff2")<"#8"?"dark":"light";
+  const box=m.getContainer(), tl=L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,className:"rg-tiles",attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'}).addTo(m);
+  const btn=document.createElement("button"); btn.className="rg-theme"; btn.type="button";
+  const apply=()=>{ box.classList.toggle("rg-dark",mode==="dark"); box.style.background=mode==="dark"?"#18212A":"#F5F7F9"; btn.textContent=mode==="dark"?"Claro":"Oscuro"; btn.setAttribute("aria-label","Cambiar el mapa a "+(mode==="dark"?"claro":"oscuro")); };
+  btn.addEventListener("click",e=>{ e.stopPropagation(); mode=mode==="dark"?"light":"dark"; try{ localStorage.setItem("cbl.rgMap",mode); }catch{} apply(); });
+  box.appendChild(btn); apply();
 }
 function rgSituMap(q){ // mapa mudo con el parque y el destino, sin la ruta, mientras ordenas
   if(RG.map){ try{ RG.map.remove(); }catch{} RG.map=null; } const el=$("#rgMap"); if(!el) return;
@@ -3023,7 +3030,11 @@ function sitOpen(opts){
   el.querySelector("#sitMap").style.background=bg;
   const m=SIT.map=L.map("sitMap",{zoomControl:false, attributionControl:false, zoomSnap:0.25, minZoom:10.5, maxZoom:18}).setView([39.4699,-0.3763],13);
   L.control.zoom({position:"topright"}).addTo(m);
-  m.on("click",e=>{ if(SIT.answered || !SIT.ids.length) return; sitPin(e.latlng); });
+  m.on("click",e=>{ if(SIT.answered || !SIT.ids.length) return; sitHover(null); sitPin(e.latlng); });
+  // Con ratón: la calle bajo el cursor se resalta un poco, como en el mapa de barrios
+  let hovT=0; m.on("mousemove",e=>{ if(SIT.answered || !GEO || !SIT.ids.length) return; const now=performance.now(); if(now-hovT<40) return; hovT=now;
+    const mpp=40075016*Math.cos(e.latlng.lat*Math.PI/180)/Math.pow(2,m.getZoom()+8), near=sitNearest(e.latlng.lat,e.latlng.lng,Math.max(10,16*mpp)); sitHover(near?near.k:null); });
+  m.on("mouseout",()=>sitHover(null));
   try{ history.pushState({sit:1},""); }catch{}
   sitWait();
 }
@@ -3034,7 +3045,7 @@ function sitWait(){ if(!SIT.open) return;
   sitShow();
 }
 function sitSegs(){ $("#sitSegs").innerHTML=SIT.ids.map((_,k)=>{ const r=SIT.res[k]; return `<i class="${r?(r.sc>=1?"ok":r.sc>0?"h":"ko"):k===SIT.i?"cur":""}"></i>`; }).join(""); $("#sitN").textContent=`${Math.min(SIT.i+1,SIT.ids.length)} / ${SIT.ids.length}`; }
-function sitClear(){ if(SIT.selLine){ try{ SIT.selLine.remove(); }catch{} SIT.selLine=null; } SIT.selK=null; for(const l of SIT.layers){ try{ l.remove(); }catch{} } SIT.layers=[]; if(SIT.pin){ try{ SIT.pin.remove(); }catch{} SIT.pin=null; } }
+function sitClear(){ if(SIT.hovLine){ try{ SIT.hovLine.remove(); }catch{} SIT.hovLine=null; } SIT.hovK=null; if(SIT.selLine){ try{ SIT.selLine.remove(); }catch{} SIT.selLine=null; } SIT.selK=null; for(const l of SIT.layers){ try{ l.remove(); }catch{} } SIT.layers=[]; if(SIT.pin){ try{ SIT.pin.remove(); }catch{} SIT.pin=null; } }
 function sitShow(){
   sitClear(); SIT.answered=false; const it=ITEMS[SIT.ids[SIT.i]];
   $("#sitName").textContent=it[1]; $("#sitQ").className="sit-q"; $("#sitHint").hidden=false; sitSegs();
@@ -3049,19 +3060,24 @@ function sitNearest(lat,lng,maxM){
   const dy=maxM/110540, dx=maxM/85000; let best=null, bd=maxM, bp=null;
   for(const k in GEO){ const B=SIT_BB[k]; if(lat<B[0]-dy||lat>B[1]+dy||lng<B[2]-dx||lng>B[3]+dx) continue; const r=sitDist(lat,lng,GEO[k]); if(r.d<bd){ bd=r.d; best=k; bp=r.p; } }
   return best?{k:best,p:bp}:null; }
+function sitHover(k){ const m=SIT.map; if(!m || SIT.hovK===k) return; SIT.hovK=k;
+  if(SIT.hovLine){ try{ SIT.hovLine.remove(); }catch{} SIT.hovLine=null; }
+  m.getContainer().style.cursor = k!=null ? "pointer" : "";
+  if(k==null || String(k)===String(SIT.selK)) return;
+  if(!m.getPane("marca")){ m.createPane("marca").style.zIndex=450; m.getPane("marca").style.pointerEvents="none"; }
+  SIT.hovLine=L.polyline(GEO[k],{pane:"marca",color:"#7FB2F5",weight:5,opacity:.9,lineCap:"round",interactive:false}).addTo(m); }
 function sitPin(ll0){
   const m=SIT.map, mpp=40075016*Math.cos(ll0.lat*Math.PI/180)/Math.pow(2,m.getZoom()+8), near=sitNearest(ll0.lat,ll0.lng,Math.max(12,24*mpp));
   const ll = near ? L.latLng(near.p[0],near.p[1]) : ll0; SIT.selK = near?near.k:null;
   if(SIT.selLine){ try{ SIT.selLine.remove(); }catch{} SIT.selLine=null; }
   if(near){ if(!m.getPane("marca")){ m.createPane("marca").style.zIndex=450; m.getPane("marca").style.pointerEvents="none"; }
-    SIT.selLine=L.polyline(GEO[near.k],{pane:"marca",color:"#2B7BE4",weight:6,opacity:.95,lineCap:"round",interactive:false,className:"sit-sel"}).addTo(m); }
-  const ic=L.divIcon({className:"sit-pin",html:'<svg viewBox="0 0 28 36" width="28" height="36"><path d="M14 35C6 24 2 19 2 13a12 12 0 1 1 24 0c0 6-4 11-12 22z" fill="#C42A1C" stroke="#fff" stroke-width="2"/><circle cx="14" cy="13" r="4.5" fill="#fff"/></svg>',iconSize:[28,36],iconAnchor:[14,35]});
-  if(SIT.pin) SIT.pin.setLatLng(ll); else SIT.pin=L.marker(ll,{icon:ic,interactive:false,keyboard:false}).addTo(SIT.map);
+    SIT.selLine=L.polyline(GEO[near.k],{pane:"marca",color:"#2B7BE4",weight:8,opacity:.95,lineCap:"round",interactive:false,className:"sit-sel"}).addTo(m); }
+  SIT.pin={ll, getLatLng(){ return this.ll; }, remove(){} }; // sin puntero: lo seleccionado es la calle iluminada
   const b=$("#sitGo"); if(b){ b.disabled=!near; b.textContent=near?"Es esta":"Toca una calle"; } $("#sitHint").hidden=true;
   if(navigator.vibrate){ try{ navigator.vibrate(8); }catch{} }
 }
 function sitCheck(){
-  if(SIT.answered || !SIT.pin) return; SIT.answered=true;
+  if(SIT.answered || !SIT.pin) return; SIT.answered=true; sitHover(null);
   const id=SIT.ids[SIT.i], it=ITEMS[id], lines=GEO[it[9]], ll=SIT.pin.getLatLng(), hit=SIT.selK!=null && String(SIT.selK)===String(it[9]), r=sitDist(ll.lat,ll.lng,lines), d=hit?0:Math.round(r.d);
   if(SIT.selLine && hit){ try{ SIT.selLine.remove(); }catch{} SIT.selLine=null; }
   const sc = hit ? 1 : 0; SIT.res.push({id,sc,d});
