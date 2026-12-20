@@ -491,6 +491,7 @@ body.radar-on nav.tabs{display:none}
 #sitMap{position:absolute;inset:0;cursor:crosshair}
 #sit .leaflet-container{font-family:var(--body);background:transparent}
 .sit-hint{position:absolute;left:10px;bottom:10px;z-index:500;background:color-mix(in srgb,var(--surface) 92%,transparent);border-radius:10px;padding:6px 10px;font-size:12.5px;color:var(--muted);pointer-events:none}
+.sit-sel{animation:fadeIn .15s}
 .sit-pin{filter:drop-shadow(0 3px 4px rgba(0,0,0,.3));animation:sitDrop .22s cubic-bezier(.3,1.5,.5,1)}
 @keyframes sitDrop{from{transform-origin:50% 100%;scale:.4;opacity:0}}
 .sit-street{stroke-dasharray:1600;animation:sitDraw 1s ease-out}
@@ -758,17 +759,18 @@ body.radar-on nav.tabs{display:none}
 .vs-intro .vs-img{animation:slamI .45s cubic-bezier(.2,1.4,.4,1) .55s both,vsPulseI 2.4s ease-in-out 1s infinite}
 @keyframes slamI{from{transform:translate(-50%,-50%) scale(3.2);opacity:0}to{transform:translate(-50%,-50%) scale(1);opacity:1}}
 .vs3{border-radius:26px;overflow:hidden;background:#101722;border:3px solid #1F2B3B;box-shadow:0 16px 36px rgba(0,0,0,.28);display:flex;flex-direction:column}
-.tri-vs{position:relative;height:250px;overflow:hidden;isolation:isolate}
+.tri-vs{position:relative;height:146px;overflow:hidden;isolation:isolate}
 .tri-bg{position:absolute;inset:-40%;background:conic-gradient(from -60deg at 50% 52%,var(--a) 0 120deg,var(--b) 120deg 240deg,var(--c) 240deg 360deg);filter:saturate(1.05) brightness(.92)}
 .tri-bg::after{content:"";position:absolute;inset:0;background:conic-gradient(from -60deg at 50% 52%,#fff 0 1.2deg,transparent 1.2deg 120deg,#fff 120deg 121.2deg,transparent 121.2deg 240deg,#fff 240deg 241.2deg,transparent 241.2deg),radial-gradient(circle at 50% 52%,rgba(255,255,255,.18),transparent 45%);opacity:.85}
 .tri-f{position:absolute;z-index:2;transition:transform .35s cubic-bezier(.2,.8,.2,1)}.tri-f .ff{filter:drop-shadow(0 12px 10px rgba(0,0,0,.45));pointer-events:none}
 .tri-clip{position:absolute;inset:0;z-index:2;clip-path:polygon(50% 52%,calc(50% - 450px) calc(52% - 260px),calc(50% + 450px) calc(52% - 260px));pointer-events:none}
-.tri-f.top{left:50%;top:-6px;translate:-50% 0}
-.tri-f.bl{left:-44px;bottom:-96px;rotate:30deg;transform-origin:50% 100%}
-.tri-f.br{right:-44px;bottom:-96px;rotate:-30deg;transform-origin:50% 100%}.tri-f.br .fig{transform:scaleX(-1)}
-.tri-emb{position:absolute;left:50%;top:60%;translate:-50% -50%;height:42%;width:auto;z-index:3;filter:drop-shadow(0 6px 10px rgba(0,0,0,.45));font-size:64px}
-.tri-t{position:absolute;z-index:4}.tri-t.top{left:50%;top:8px;translate:-150px 0}.tri-t.bl{left:8px;top:96px}.tri-t.br{right:8px;top:96px}
+.tri-f.top{left:50%;top:-22px;translate:-50% 0}
+.tri-f.bl{left:-46px;bottom:-104px;rotate:30deg;transform-origin:50% 100%}
+.tri-f.br{right:-46px;bottom:-104px;rotate:-30deg;transform-origin:50% 100%}.tri-f.br .fig{transform:scaleX(-1)}
+.tri-emb{position:absolute;left:50%;top:64%;translate:-50% -50%;height:58%;width:auto;z-index:3;filter:drop-shadow(0 6px 10px rgba(0,0,0,.45));font-size:64px}
+.tri-t{position:absolute;z-index:4}.tri-t.top{left:8px;top:8px}.tri-t.bl{left:8px;bottom:8px}.tri-t.br{right:8px;bottom:8px}
 .vs3.tri:hover .tri-f.top{transform:translateY(5px)}.vs3.tri:hover .tri-f.bl{transform:translateX(6px)}.vs3.tri:hover .tri-f.br{transform:translateX(-6px)}
+.vs-info .t3{background:#FF8A1F;color:#fff}.tri-last{margin:0 14px;width:auto}.tri-last summary{color:#9AA7B3}.tri-last .dqn{color:#E7ECF1}.tri-last .dqr.diff{background:rgba(255,255,255,.07)}.vs-btn:disabled{filter:grayscale(.7);opacity:.6}
 .tri-body{padding:12px 14px 4px;color:#E7ECF1}.tri-body .tri-open{border-top-color:#2C3946}.tri-body .tri-who>span{color:#9AA7B3}.tri-body .ddet summary{color:#9AA7B3}.tri-body .dqn{color:#E7ECF1}.tri-body .dqr.diff{background:rgba(255,255,255,.07)}
 .tri-stage{display:flex;align-items:flex-end;gap:8px;margin-top:12px;padding:14px 12px 0;border-radius:16px;background:linear-gradient(160deg,#1B2733,#0F151B);overflow:hidden}
 .tri-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0;color:#E7ECF1;animation:triUp .5s cubic-bezier(.2,.9,.3,1.2) both}
@@ -1557,7 +1559,7 @@ function libreHTML(){
   const myBest = survBest(S.pid), top = survTop();
   h += `<div class="card spread"><div style="min-width:0;flex:1 1 260px"><h3 style="font-size:24px">Supervivencia</h3><p class="muted" style="margin:4px 0 0">Calles sin parar hasta el primer fallo. Medio acierto también elimina. Cada respuesta suma al entreno.</p><p style="margin:6px 0 0;font-size:14px">Tu récord: <b>${myBest}</b>${top?` · Récord de la liga: <b>${top.best}</b> (${esc(aliasOf(top.id))})`:""}</p></div><button class="btn" id="startSurv">Jugar</button></div>`;
   { let sb=0; try{ sb=+(localStorage.getItem("cbl.sitBest")||0); }catch{} const si=myDays()[ds]?.si;
-    h += `<div class="card spread"><div style="min-width:0;flex:1 1 260px"><h3 style="font-size:24px">Situar la calle <span class="pill going" style="vertical-align:middle">Nuevo</span></h3><p class="muted" style="margin:4px 0 0">Sale una calle y tocas dónde está en el mapa de barrios, sin nombres. A menos de 100 m, acierto; a menos de 300 m, medio. No cuenta para tu % de parques.</p><p style="margin:6px 0 0;font-size:14px">${sb?`Tu mejor tanda: <b>${fmt(sb)}</b> de 10`:"Aún no has jugado"}${si?.n?` · Hoy: <b>${fmt(si.pts)}</b> de ${si.n}`:""}</p></div><button class="btn" id="startSit">Jugar</button></div>`; }
+    h += `<div class="card spread"><div style="min-width:0;flex:1 1 260px"><h3 style="font-size:24px">Situar la calle <span class="pill going" style="vertical-align:middle">Nuevo</span></h3><p class="muted" style="margin:4px 0 0">Sale una calle y la seleccionas en el mapa mudo: todas las calles, sin nombres. Solo cuenta si tocas esa calle. No afecta a tu % de parques.</p><p style="margin:6px 0 0;font-size:14px">${sb?`Tu mejor tanda: <b>${fmt(sb)}</b> de 10`:"Aún no has jugado"}${si?.n?` · Hoy: <b>${fmt(si.pts)}</b> de ${si.n}`:""}</p></div><button class="btn" id="startSit">Jugar</button></div>`; }
   if(fr?.n) h += `<div class="card grid2"><div class="stat"><span class="eyebrow">Hoy en entreno</span><span class="num">${fmt(fr.pts)} pts</span></div><div class="stat"><span class="eyebrow">Preguntas</span><span class="num">${fr.n}</span></div><div class="stat"><span class="eyebrow">Acierto</span><span class="num">${Math.round(100*fr.pts/fr.n)} %</span></div></div>`;
   h += colorsCardHTML();
   h += flagsListHTML();
@@ -1976,19 +1978,20 @@ function trioDetailHTML(D){
 function trioStage(a,b,c){ // triángulo: tú arriba, los otros dos en las esquinas de abajo
   return `<div class="tri-vs" style="--a:${colorOf(a)};--b:${colorOf(b)};--c:${colorOf(c)}"><div class="tri-bg"></div>
     ${Array.from({length:9},(_,k)=>`<i class="vs-sp" style="--x:${8+k*11}%;--d:${(k*0.37)%2.2}s;--s:${1.6+(k%3)*0.5}s"></i>`).join("")}
-    <div class="tri-clip"><div class="tri-f top">${ffSlot(a,176,true)}</div></div><div class="tri-f bl">${ffSlot(c,150,true)}</div><div class="tri-f br">${ffSlot(b,150,true)}</div>
+    <div class="tri-clip"><div class="tri-f top">${ffSlot(a,128,true)}</div></div><div class="tri-f bl">${ffSlot(c,150,true)}</div><div class="tri-f br">${ffSlot(b,150,true)}</div>
     ${FF_IMG?`<img class="tri-emb" src="vs.webp?v=${APP_V}" width="360" height="399" alt="" draggable="false">`:`<div class="vs-word tri-emb" aria-hidden="true">VS</div>`}
     <span class="vs-tag tri-t top">${avatar(a)}Tú</span><span class="vs-tag tri-t bl">${avatar(c)}${esc(aliasOf(c))}</span><span class="vs-tag b tri-t br">${esc(aliasOf(b))}${avatar(b)}</span></div>`; }
 function trioHTML(){
   const others=playerList().filter(p=>p.id!==S.pid); if(!S.pid || others.length<2) return "";
   const mine=(S.trios||[]).filter(D=>duelSide(D)), open=mine.filter(D=>!trioRank(D)), done=mine.filter(D=>trioRank(D)).slice(0,2);
-  let h=`<div class="vs3 tri">${trioStage(S.pid,others[0].id,others[1].id)}<div class="tri-body"><div class="spread"><div><div class="eyebrow" style="color:#9AA7B3">Batalla a tres</div><h3 style="font-size:26px;color:#fff">Duelo a tres</h3></div></div>
-    <p style="margin:4px 0 0;font-size:14px;color:#9AA7B3">20 preguntas como las del reto, las mismas para los tres. Cada uno juega cuando quiera.</p>`;
-  for(const D of open){ const side=duelSide(D), me=D[side], ss=trioSides(D);
-    h+=`<div class="tri-open"><div class="tri-who">${ss.map(x=>`<span class="${x.r?.done?"ok":""}">${avatar(x.pid)}<em>${esc(aliasOf(x.pid))} · ${x.r?.done?"hecho ✓":x.r?.ans?.length?`${x.r.ans.length}/${D.n}`:"pendiente"}</em></span>`).join("")}</div>
-      ${me?.done?`<span class="muted" style="font-size:13px">Tu nota: ${fmt(me.pts)}. Falta${ss.filter(x=>!x.r?.done).length>1?"n":""} ${ss.filter(x=>!x.r?.done).map(x=>esc(aliasOf(x.pid))).join(" y ")}.</span>`:`<button class="btn small" data-tplay="${esc(D.id)}">${me?.ans?.length?`Seguir ${me.ans.length}/${D.n}`:"Jugar"}</button>`}</div>`; }
-  for(const D of done) h+=`${trioPodium(D)}<details class="ddet" data-tdet="${esc(D.id)}"><summary>Ver pregunta a pregunta · ${ago(D.c||0)}</summary><div class="ddet-b"></div></details>`;
-  return h+`</div>${open.length?"":`<button class="vs-btn" id="trioGo">¡Duelo a tres!</button>`}</div>`;
+  const D=open[0], side=D&&duelSide(D), me=D&&D[side], ss=D?trioSides(D):[];
+  const wait=D?ss.filter(x=>!x.r?.done).map(x=>x.pid===S.pid?"tú":esc(aliasOf(x.pid))):[];
+  const msg = !D ? "20 preguntas como las del reto, las mismas para los tres. Cada uno juega cuando quiera."
+    : me?.done ? `Tu nota: <b>${fmt(me.pts)}</b>. Falta${wait.length>1?"n":""} ${wait.join(" y ")}.` : `En marcha: ${ss.map(x=>`${esc(aliasOf(x.pid))} ${x.r?.done?"✓":x.r?.ans?.length?x.r.ans.length+"/"+D.n:"pendiente"}`).join(" · ")}.`;
+  let h=`<div class="vs3 tri">${trioStage(S.pid,others[0].id,others[1].id)}<div class="vs-info"><div class="rc-last"><i class="t3">3</i></div><p>${msg}</p></div>`;
+  if(done.length) h+=`<details class="ddet tri-last" data-tdet="${esc(done[0].id)}"><summary>Último duelo a tres · ${ago(done[0].c||0)}</summary>${trioPodium(done[0])}<div class="ddet-b"></div></details>`;
+  h+= !D ? `<button class="vs-btn" id="trioGo">¡Duelo a tres!</button>` : me?.done ? `<button class="vs-btn" disabled>Esperando…</button>` : `<button class="vs-btn" data-tplay="${esc(D.id)}">${me?.ans?.length?`¡Seguir! ${me.ans.length}/${D.n}`:"¡Jugar!"}</button>`;
+  return h+`</div>`;
 }
 function duelRow(D){
   const side=duelSide(D), me=side?D[side]:null, oside=side==="ra"?"rb":"ra", rivalId=side?(side==="ra"?D.b:D.a):null, rv=side?D[oside]:null;
@@ -3005,7 +3008,7 @@ function sitOpen(opts){
   const el=SIT.el=document.createElement("div"); el.id="sit"; el.setAttribute("role","dialog"); el.setAttribute("aria-label","Situar la calle");
   el.innerHTML=`<div class="sit-top"><button class="sit-x" id="sitX" aria-label="Salir">✕</button><div class="sit-segs" id="sitSegs"></div><span class="sit-n num" id="sitN"></span></div>
     <div class="sit-q" id="sitQ"><div class="plaque"><span class="kind">¿Dónde está?</span><span class="name" id="sitName">Cargando…</span></div></div>
-    <div class="sit-mapw"><div id="sitMap"></div><div class="sit-hint" id="sitHint">Mapa mudo: calles sin nombre. Toca para marcar; acerca con dos dedos o la rueda.</div></div>
+    <div class="sit-mapw"><div id="sitMap"></div><div class="sit-hint" id="sitHint">Mapa mudo. Acerca y toca la calle para seleccionarla.</div></div>
     <div class="sit-bot" id="sitBot"></div>`;
   document.body.appendChild(el);
   el.querySelector("#sitX").addEventListener("click", ()=>sitClose());
@@ -3024,33 +3027,46 @@ function sitWait(){ if(!SIT.open) return;
   sitShow();
 }
 function sitSegs(){ $("#sitSegs").innerHTML=SIT.ids.map((_,k)=>{ const r=SIT.res[k]; return `<i class="${r?(r.sc>=1?"ok":r.sc>0?"h":"ko"):k===SIT.i?"cur":""}"></i>`; }).join(""); $("#sitN").textContent=`${Math.min(SIT.i+1,SIT.ids.length)} / ${SIT.ids.length}`; }
-function sitClear(){ for(const l of SIT.layers){ try{ l.remove(); }catch{} } SIT.layers=[]; if(SIT.pin){ try{ SIT.pin.remove(); }catch{} SIT.pin=null; } }
+function sitClear(){ if(SIT.selLine){ try{ SIT.selLine.remove(); }catch{} SIT.selLine=null; } SIT.selK=null; for(const l of SIT.layers){ try{ l.remove(); }catch{} } SIT.layers=[]; if(SIT.pin){ try{ SIT.pin.remove(); }catch{} SIT.pin=null; } }
 function sitShow(){
   sitClear(); SIT.answered=false; const it=ITEMS[SIT.ids[SIT.i]];
   $("#sitName").textContent=it[1]; $("#sitQ").className="sit-q"; $("#sitHint").hidden=false; sitSegs();
-  $("#sitBot").innerHTML=`<button class="btn" id="sitGo" disabled>Aquí</button>`;
+  $("#sitBot").innerHTML=`<button class="btn" id="sitGo" disabled>Toca una calle</button>`;
   $("#sitGo").addEventListener("click", sitCheck);
   SIT.map.flyTo([39.4699,-0.3763],13,{duration:0.5});
 }
-function sitPin(ll){
+// Calle más cercana al toque (para poder seleccionarla, como en el mapa de barrios)
+let SIT_BB=null;
+function sitNearest(lat,lng,maxM){
+  if(!SIT_BB){ SIT_BB={}; for(const k in GEO){ let a=90,b=-90,c=180,d=-180; for(const ln of GEO[k]) for(const p of ln){ if(p[0]<a)a=p[0]; if(p[0]>b)b=p[0]; if(p[1]<c)c=p[1]; if(p[1]>d)d=p[1]; } SIT_BB[k]=[a,b,c,d]; } }
+  const dy=maxM/110540, dx=maxM/85000; let best=null, bd=maxM, bp=null;
+  for(const k in GEO){ const B=SIT_BB[k]; if(lat<B[0]-dy||lat>B[1]+dy||lng<B[2]-dx||lng>B[3]+dx) continue; const r=sitDist(lat,lng,GEO[k]); if(r.d<bd){ bd=r.d; best=k; bp=r.p; } }
+  return best?{k:best,p:bp}:null; }
+function sitPin(ll0){
+  const m=SIT.map, mpp=40075016*Math.cos(ll0.lat*Math.PI/180)/Math.pow(2,m.getZoom()+8), near=sitNearest(ll0.lat,ll0.lng,Math.max(12,24*mpp));
+  const ll = near ? L.latLng(near.p[0],near.p[1]) : ll0; SIT.selK = near?near.k:null;
+  if(SIT.selLine){ try{ SIT.selLine.remove(); }catch{} SIT.selLine=null; }
+  if(near){ if(!m.getPane("marca")){ m.createPane("marca").style.zIndex=450; m.getPane("marca").style.pointerEvents="none"; }
+    SIT.selLine=L.polyline(GEO[near.k],{pane:"marca",color:"#2B7BE4",weight:6,opacity:.95,lineCap:"round",interactive:false,className:"sit-sel"}).addTo(m); }
   const ic=L.divIcon({className:"sit-pin",html:'<svg viewBox="0 0 28 36" width="28" height="36"><path d="M14 35C6 24 2 19 2 13a12 12 0 1 1 24 0c0 6-4 11-12 22z" fill="#C42A1C" stroke="#fff" stroke-width="2"/><circle cx="14" cy="13" r="4.5" fill="#fff"/></svg>',iconSize:[28,36],iconAnchor:[14,35]});
   if(SIT.pin) SIT.pin.setLatLng(ll); else SIT.pin=L.marker(ll,{icon:ic,interactive:false,keyboard:false}).addTo(SIT.map);
-  const b=$("#sitGo"); if(b) b.disabled=false; $("#sitHint").hidden=true;
+  const b=$("#sitGo"); if(b){ b.disabled=!near; b.textContent=near?"Es esta":"Toca una calle"; } $("#sitHint").hidden=true;
   if(navigator.vibrate){ try{ navigator.vibrate(8); }catch{} }
 }
 function sitCheck(){
   if(SIT.answered || !SIT.pin) return; SIT.answered=true;
-  const id=SIT.ids[SIT.i], it=ITEMS[id], lines=GEO[it[9]], ll=SIT.pin.getLatLng(), r=sitDist(ll.lat,ll.lng,lines), d=Math.round(r.d);
-  const sc = d<SIT_OK ? 1 : d<SIT_HALF ? 0.5 : 0; SIT.res.push({id,sc,d});
+  const id=SIT.ids[SIT.i], it=ITEMS[id], lines=GEO[it[9]], ll=SIT.pin.getLatLng(), hit=SIT.selK!=null && String(SIT.selK)===String(it[9]), r=sitDist(ll.lat,ll.lng,lines), d=hit?0:Math.round(r.d);
+  if(SIT.selLine && hit){ try{ SIT.selLine.remove(); }catch{} SIT.selLine=null; }
+  const sc = hit ? 1 : 0; SIT.res.push({id,sc,d});
   const col = sc===1?"#1E9E5A":sc===0.5?"#D98A00":"#D23B3B", m=SIT.map;
   if(!m.getPane("marca")){ m.createPane("marca").style.zIndex=450; m.getPane("marca").style.pointerEvents="none"; }
   SIT.layers.push(L.polyline(lines,{pane:"marca",color:"#1E9E5A",weight:7,opacity:1,lineCap:"round",className:"sit-street",interactive:false}).addTo(m));
-  SIT.layers.push(L.polyline([[ll.lat,ll.lng],r.p],{pane:"marca",color:"#C42A1C",weight:2.5,dashArray:"5 6",interactive:false}).addTo(m));
-  SIT.layers.push(L.marker([(ll.lat+r.p[0])/2,(ll.lng+r.p[1])/2],{icon:L.divIcon({className:"sit-dist",html:`<span>${d>=1000?(d/1000).toLocaleString("es-ES",{maximumFractionDigits:1})+" km":d+" m"}</span>`,iconSize:[0,0]}),interactive:false}).addTo(m));
+  if(!hit) SIT.layers.push(L.polyline([[ll.lat,ll.lng],r.p],{pane:"marca",color:"#C42A1C",weight:2.5,dashArray:"5 6",interactive:false}).addTo(m));
+  if(!hit) SIT.layers.push(L.marker([(ll.lat+r.p[0])/2,(ll.lng+r.p[1])/2],{icon:L.divIcon({className:"sit-dist",html:`<span>${d>=1000?(d/1000).toLocaleString("es-ES",{maximumFractionDigits:1})+" km":d+" m"}</span>`,iconSize:[0,0]}),interactive:false}).addTo(m));
   const bb=L.latLngBounds(lines.flat()).extend(ll); m.flyToBounds(bb.pad(0.45),{maxZoom:16,duration:0.7});
   const bar=BAR.byId[BAR.of[id]], last=SIT.i+1>=SIT.ids.length;
   $("#sitQ").className="sit-q done"; sitSegs();
-  $("#sitBot").innerHTML=`<div class="sit-res" style="--c:${col}"><span class="qic">${sc===1?"✓":sc===0.5?"½":"✕"}</span><div><b>${sc===1?"Acierto":sc===0.5?"Medio acierto":"Fallo"} · ${d>=1000?(d/1000).toLocaleString("es-ES",{maximumFractionDigits:1})+" km":d+" m"}</b><small>${bar?esc(bar.name)+" · ":""}${ansHTML(it)}</small></div></div><button class="btn" id="sitNext">${last?"Ver resultado":"Siguiente"}</button>`;
+  $("#sitBot").innerHTML=`<div class="sit-res" style="--c:${col}"><span class="qic">${sc===1?"✓":sc===0.5?"½":"✕"}</span><div><b>${hit?"¡Es esa calle!":`No es esa · estaba a `+(d>=1000?(d/1000).toLocaleString("es-ES",{maximumFractionDigits:1})+" km":d+" m")}</b><small>${bar?esc(bar.name)+" · ":""}${ansHTML(it)}</small></div></div><button class="btn" id="sitNext">${last?"Ver resultado":"Siguiente"}</button>`;
   $("#sitNext").addEventListener("click", ()=>{ SIT.i++; if(SIT.i>=SIT.ids.length) sitEnd(); else sitShow(); });
   if(navigator.vibrate){ try{ navigator.vibrate(sc===1?12:[20,40,20]); }catch{} }
 }
@@ -3064,7 +3080,7 @@ function sitEnd(){
   $("#sitQ").className="sit-q end"; $("#sitName").textContent=`${fmt(pts)} de ${n}`; $("#sitQ").querySelector(".kind").textContent="Situar la calle";
   $("#sitHint").hidden=true; sitSegs();
   const worst=SIT.res.filter(r=>r.sc<1).sort((a,b)=>b.d-a.d).slice(0,5);
-  $("#sitBot").innerHTML=`<div class="sit-sum"><p>Distancia típica: <b>${med>=1000?(med/1000).toLocaleString("es-ES",{maximumFractionDigits:1})+" km":med+" m"}</b>. Acierto a menos de ${SIT_OK} m, medio a menos de ${SIT_HALF} m.</p>${worst.length?`<div class="sit-worst">${worst.map(r=>`<span><b>${esc(ITEMS[r.id][1])}</b><i>${r.d>=1000?(r.d/1000).toLocaleString("es-ES",{maximumFractionDigits:1})+" km":r.d+" m"}</i></span>`).join("")}</div>`:`<p><b>Todas clavadas.</b></p>`}</div>
+  $("#sitBot").innerHTML=`<div class="sit-sum"><p>Solo cuenta si seleccionas la calle exacta. Te has quedado, de media, a <b>${med>=1000?(med/1000).toLocaleString("es-ES",{maximumFractionDigits:1})+" km":med+" m"}</b>.</p>${worst.length?`<div class="sit-worst">${worst.map(r=>`<span><b>${esc(ITEMS[r.id][1])}</b><i>${r.d>=1000?(r.d/1000).toLocaleString("es-ES",{maximumFractionDigits:1})+" km":r.d+" m"}</i></span>`).join("")}</div>`:`<p><b>Todas clavadas.</b></p>`}</div>
     <div class="sit-end"><button class="btn ghost" id="sitOut">Salir</button><button class="btn" id="sitAgain">Otra tanda</button></div>`;
   $("#sitOut").addEventListener("click", ()=>sitClose());
   $("#sitAgain").addEventListener("click", ()=>{ SIT.i=0; SIT.res=[]; SIT.ids=sample(sitPool(),10,Math.random); $("#sitQ").querySelector(".kind").textContent="¿Dónde está?"; sitShow(); });
