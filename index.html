@@ -398,6 +398,111 @@ details.info p{margin:6px 0 0;font-size:14px;color:var(--muted)}
 /* ===== Radar de barrios ===== */
 body.radar-on{overflow:hidden}
 body.radar-on nav.tabs{display:none}
+.camcard{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px 14px;font:inherit;color:var(--ink);box-shadow:0 3px 0 var(--line);transition:transform .08s}
+.camcard:active{transform:translateY(2px)}
+.cam-ci{width:44px;height:44px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.cam-ct{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.15}.cam-ct small{font-size:11.5px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.cam-ct b{font-family:var(--display);font-size:22px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cam-ct em{font-style:normal;font-size:12.5px;color:var(--muted)}
+.cam-go{font-family:var(--display);font-weight:700;font-size:17px;background:#C42A1C;color:#fff;border-radius:12px;padding:9px 14px;box-shadow:0 3px 0 #8E1D12}
+#cam{position:fixed;inset:0;z-index:80;background:var(--bg);color:var(--ink);font-family:var(--body);display:flex;flex-direction:column;animation:radIn .25s ease-out}
+.cam-head{background:#15212C;color:#fff;padding:max(10px,env(safe-area-inset-top,0px)) 14px 10px;border-radius:0 0 20px 20px;box-shadow:0 6px 0 rgba(0,0,0,.25);z-index:2}
+.cam-hrow{display:flex;align-items:center;gap:8px}.cam-ht{flex:1;min-width:0}.cam-ht small{font-size:11px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:#9AA7B3}
+.cam-ht h2{margin:1px 0 0;font-family:var(--display);font-size:28px;line-height:1;color:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cam-tot{font-family:var(--display);font-weight:700;font-size:18px;background:#243240;border-radius:12px;padding:6px 10px;white-space:nowrap}.cam-tot i{color:#F5B400;font-style:normal}.cam-tot small{font-size:12px;opacity:.7}
+.cam-prog{margin-top:10px;height:8px;border-radius:99px;background:#243240;overflow:hidden}.cam-prog i{display:block;height:100%;background:#53C98A;border-radius:99px;transition:width .5s}
+.cam-nav{display:flex;align-items:center;justify-content:space-between;margin-top:8px;font-size:12.5px;color:#9AA7B3}
+.cam-nav button{border:0;background:#243240;color:#fff;font:inherit;font-weight:600;font-size:13px;border-radius:10px;padding:7px 10px;min-height:34px}.cam-nav button:disabled{opacity:.3}
+.cam-scroll{flex:1;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch}
+.cam-path{position:relative;width:min(100%,460px);margin:0 auto}.cam-path svg{position:absolute;inset:0;width:100%;height:100%}
+.cam-road{fill:none;stroke:var(--line);stroke-width:20;stroke-linecap:round;vector-effect:non-scaling-stroke}.cam-dash{fill:none;stroke:var(--surface);stroke-width:3;stroke-dasharray:2 12;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.cam-node{position:absolute;transform:translate(-50%,-50%);border:0;background:none;padding:0;font:inherit;color:var(--ink)}
+.cam-btn{position:relative;display:flex;align-items:center;justify-content:center;width:60px;height:60px;border-radius:50%;background:#B7C1CB;box-shadow:0 6px 0 #95A1AD,0 12px 18px rgba(21,33,44,.14);transition:transform .08s}
+.cam-btn::before{content:"";position:absolute;left:18%;top:10%;width:46%;height:26%;border-radius:50%;background:rgba(255,255,255,.22)}
+.cam-btn>svg{width:30px;height:30px;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}.cam-node:active .cam-btn{transform:translateY(3px)}
+.cam-node.done .cam-btn{background:#1E8A5A;box-shadow:0 6px 0 #146140,0 12px 18px rgba(21,33,44,.14)}
+.cam-node.cur .cam-btn{background:#C42A1C;box-shadow:0 6px 0 #8E1D12,0 12px 18px rgba(21,33,44,.14);width:70px;height:70px}.cam-node.cur .cam-btn>svg{width:36px;height:36px}
+.cam-node.cur .cam-btn::after{content:"";position:absolute;inset:-10px;border-radius:50%;border:4px solid #C42A1C;animation:camPulse 1.6s ease-out infinite}
+@keyframes camPulse{from{transform:scale(.85);opacity:.6}to{transform:scale(1.18);opacity:0}}
+.cam-node.open .cam-btn{background:#5A6774;box-shadow:0 6px 0 #3E4954,0 12px 18px rgba(21,33,44,.14)}
+.cam-node.t-jefe .cam-btn{background:#15212C;box-shadow:0 6px 0 #000,0 12px 18px rgba(21,33,44,.14);border-radius:18px}
+.cam-node.t-jefe.lock .cam-btn{opacity:.55}
+.cam-node.sel .cam-btn{outline:3px solid var(--ink);outline-offset:4px}
+.cam-btn em{position:absolute;right:-4px;bottom:-2px;width:20px;height:20px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:12px;font-weight:700;color:#1E8A5A}
+.cam-lab{position:absolute;top:50%;transform:translateY(-50%);width:132px;line-height:1.1;pointer-events:none}.cam-lab.r{left:calc(100% + 14px);text-align:left}.cam-lab.l{right:calc(100% + 14px);text-align:right}
+.cam-lab b{display:block;font-family:var(--display);font-size:16px}.cam-node.lock .cam-lab b{color:var(--muted)}.cam-lab small{display:block;font-size:11px;font-weight:600;color:var(--muted)}.cam-node.cur .cam-lab small{color:#C42A1C}
+.cam-st i{font-style:normal;font-size:13px;color:var(--line)}.cam-st i.on{color:#F5B400}.cam-st.big{display:flex;justify-content:center;gap:6px}.cam-st.big i{font-size:44px;animation:camStar .4s cubic-bezier(.3,1.6,.5,1) both}.cam-st.big i:nth-child(2){animation-delay:.12s}.cam-st.big i:nth-child(3){animation-delay:.24s}
+@keyframes camStar{from{transform:scale(.2) rotate(-30deg);opacity:0}}
+.cam-me{position:absolute;transform:translate(calc(-50% + var(--sx)*58px),-62%);pointer-events:none;animation:camBob 1.8s ease-in-out infinite}
+@keyframes camBob{50%{margin-top:-5px}}
+.cam-card{display:flex;align-items:center;gap:12px;margin:0 12px max(12px,env(safe-area-inset-bottom,0px));background:var(--surface);border-radius:18px;box-shadow:0 -2px 24px rgba(21,33,44,.14);padding:12px 14px;z-index:2}
+.cam-card .btn{min-height:48px;padding:0 18px;font-size:18px;background:#C42A1C;color:#fff;border:0;box-shadow:0 4px 0 #8E1D12;flex:none}.cam-card .btn:disabled{background:var(--line);box-shadow:none;color:var(--muted)}
+.cam-card .cam-ct em{white-space:normal}
+.cer{position:fixed;inset:0;z-index:80;background:var(--bg);color:var(--ink);font-family:var(--body);display:flex;flex-direction:column;animation:radIn .25s ease-out;padding:max(10px,env(safe-area-inset-top,0px)) 0 max(12px,env(safe-area-inset-bottom,0px))}
+.cer-body{padding:4px 14px;display:flex;flex-direction:column;gap:12px;max-width:560px;width:100%;margin:0 auto;box-sizing:border-box;overflow:auto}.cer-body .plaque{margin:0}
+.cer-h{font-family:var(--display);font-size:26px;margin:4px 0 0}.cer-opts{display:flex;flex-direction:column;gap:8px}
+.cer-opt{display:flex;align-items:center;gap:12px;min-height:58px;text-align:left;padding:8px 14px;border-radius:14px;border:2px solid var(--line);background:var(--surface);font:inherit;font-weight:600;font-size:16px;color:var(--ink)}
+.cer-opt b{width:30px;height:30px;border-radius:9px;background:var(--bg);display:inline-flex;align-items:center;justify-content:center;font-family:var(--display);flex:none}.cer-opt small{display:block;font-weight:400;font-size:12.5px;color:var(--muted)}
+.cer-opt.ok{border-color:#1E9E5A;background:var(--good-bg)}.cer-opt.ko{border-color:#D23B3B;background:var(--bad-bg)}.cer-opt.dim{opacity:.5}
+.cer-fb{margin:0;font-weight:600}.cer-fb.ok{color:var(--good)}.cer-fb.ko{color:var(--bad)}.cer-body .btn{width:100%;min-height:54px;font-size:19px}
+.cam-sum{margin-top:12px;padding-top:12px;border-top:1px solid var(--line);text-align:center}.cam-sum p{margin:6px 0 12px}.cam-sum .btn{width:100%}
+#rg{position:fixed;inset:0;z-index:80;background:var(--bg);color:var(--ink);font-family:var(--body);display:flex;flex-direction:column;animation:radIn .25s ease-out;padding:max(10px,env(safe-area-inset-top,0px)) 0 max(12px,env(safe-area-inset-bottom,0px))}
+.rg-ttl{flex:1;min-width:0;line-height:1.1}.rg-ttl small{display:block;font-size:11.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}.rg-ttl b{font-family:var(--display);font-size:24px}
+.rg-body{flex:1;min-height:0;overflow:auto;padding:4px 14px 0;display:flex;flex-direction:column;gap:10px;max-width:560px;width:100%;margin:0 auto;box-sizing:border-box}
+.rg-trip{display:flex;flex-direction:column;gap:6px}.rg-trip>div{display:flex;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.rg-trip p{margin:0;line-height:1.15;min-width:0}.rg-trip small{display:block;font-size:12px;color:var(--muted)}.rg-trip b{font-family:var(--display);font-size:19px}
+.rg-ic{width:38px;height:38px;border-radius:11px;display:flex;align-items:center;justify-content:center;flex:none}.rg-ic svg{width:21px;height:21px;fill:none;stroke-width:2;stroke-linejoin:round}
+.rg-ic.a{background:#C42A1C}.rg-ic.a svg{stroke:#fff}.rg-ic.b{background:#E2B24E}.rg-ic.b svg{stroke:#15212C}
+.rg-slots{display:flex;flex-direction:column;gap:6px}
+.rg-slot{display:flex;align-items:center;gap:10px;min-height:44px;border-radius:12px;border:2px dashed var(--line);padding:0 12px;color:var(--muted);background:none;font:inherit;text-align:left;width:100%;box-sizing:border-box}
+.rg-slot b{width:22px;height:22px;border-radius:50%;border:2px solid var(--line);display:inline-flex;align-items:center;justify-content:center;font-family:var(--display);font-size:14px;flex:none}
+.rg-slot span{flex:1;min-width:0;font-size:14px}.rg-slot i{font-style:normal;color:var(--muted)}
+.rg-slot.on{border:1px solid var(--line);background:var(--surface);color:var(--ink);animation:fadeIn .15s}.rg-slot.on span{font-weight:600;font-size:15px}.rg-slot.on b{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.rg-slot.fix{opacity:1}.rg-slot.fix b{background:#C42A1C;border-color:#C42A1C;color:#fff}
+.rg-chips{display:flex;flex-wrap:wrap;gap:8px}
+.rg-chip{padding:10px 12px;border-radius:12px;border:0;background:var(--ink);color:var(--bg);font:inherit;font-weight:600;font-size:14px;box-shadow:0 3px 0 rgba(0,0,0,.35);transition:transform .08s}
+.rg-chip:active{transform:translateY(2px)}.rg-chip:disabled{opacity:.25;box-shadow:none}
+.rg-body>.btn{width:100%;min-height:52px;font-size:19px;position:sticky;bottom:0;flex:none}.rg-body>.sit-end{position:sticky;bottom:0;background:var(--bg);padding-top:6px}.rg-body>.sit-end .btn{min-height:52px;font-size:18px}
+.rg-opts{display:flex;flex-direction:column;gap:8px}
+.rg-opt{display:flex;gap:12px;align-items:center;text-align:left;background:var(--surface);border:2px solid var(--line);border-radius:16px;padding:8px 10px;font:inherit;color:var(--ink);width:100%;box-sizing:border-box}
+.rg-opt svg{border-radius:10px;background:var(--surface-2);flex:none}.rg-opt span{min-width:0;flex:1}
+.rg-opt b{display:block;font-family:var(--display);font-size:20px}.rg-opt em{font-style:normal;font-family:var(--body);font-size:12.5px;font-weight:600;color:var(--muted);margin-left:6px}
+.rg-opt small{display:block;font-size:13px;color:var(--muted);line-height:1.25}
+.rg-opt.ok{border-color:#1E9E5A}.rg-opt.ko{border-color:#D23B3B}
+.rg-opts.done .rg-opt{padding:6px 8px}
+.rg-mapw{position:relative;height:38vh;min-height:230px;border-radius:16px;overflow:hidden;border:1px solid var(--line);flex:none}
+#rgMap{position:absolute;inset:0}#rg .leaflet-container{background:transparent}
+.rg-verd{position:absolute;right:10px;top:10px;z-index:500;color:#fff;font-family:var(--display);font-weight:700;font-size:17px;padding:5px 12px;border-radius:12px}
+.rg-truck svg{transform-origin:50% 50%;filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))}
+.rg-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px 14px}.rg-h{font-family:var(--display);font-size:21px;min-width:0}
+.rg-steps{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
+.rg-steps li{display:flex;gap:10px;align-items:flex-start;font-size:14.5px}.rg-steps b{width:22px;height:22px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-family:var(--display);font-size:13px;color:#fff;flex:none}
+.rg-steps li.ok b{background:#1E9E5A}.rg-steps li.ko b{background:#D23B3B}.rg-steps small{display:block;color:var(--muted);font-size:12.5px}
+#sit{position:fixed;inset:0;z-index:80;background:var(--bg);color:var(--ink);font-family:var(--body);display:flex;flex-direction:column;animation:radIn .25s ease-out;padding:max(10px,env(safe-area-inset-top,0px)) 0 max(12px,env(safe-area-inset-bottom,0px))}
+.sit-top{display:flex;align-items:center;gap:10px;padding:4px 14px 8px}
+.sit-x{width:40px;height:40px;border-radius:50%;border:0;background:transparent;color:var(--muted);font-size:20px;flex:none}
+.sit-segs{flex:1;display:flex;gap:4px}.sit-segs i{flex:1;height:8px;border-radius:99px;background:var(--line)}
+.sit-segs i.ok{background:var(--good)}.sit-segs i.h{background:var(--half)}.sit-segs i.ko{background:var(--bad)}.sit-segs i.cur{background:var(--ink)}
+.sit-n{font-family:var(--display);font-weight:700;font-size:17px;min-width:52px;text-align:right}
+.sit-q{padding:0 14px 10px}.sit-q .plaque{margin:0;cursor:default}
+.sit-q.done .plaque{padding-top:10px;padding-bottom:10px}.sit-q.done .kind{display:none}
+.sit-mapw{position:relative;flex:1;min-height:0;margin:0 14px;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+#sitMap{position:absolute;inset:0;cursor:crosshair}
+#sit .leaflet-container{font-family:var(--body);background:transparent}
+.sit-hint{position:absolute;left:10px;bottom:10px;z-index:500;background:color-mix(in srgb,var(--surface) 92%,transparent);border-radius:10px;padding:6px 10px;font-size:12.5px;color:var(--muted);pointer-events:none}
+.sit-pin{filter:drop-shadow(0 3px 4px rgba(0,0,0,.3));animation:sitDrop .22s cubic-bezier(.3,1.5,.5,1)}
+@keyframes sitDrop{from{transform-origin:50% 100%;scale:.4;opacity:0}}
+.sit-street{stroke-dasharray:1600;animation:sitDraw 1s ease-out}
+@keyframes sitDraw{from{stroke-dashoffset:1600}to{stroke-dashoffset:0}}
+.sit-dist span{position:absolute;transform:translate(-50%,-50%);background:#15212C;color:#fff;font-weight:700;font-size:13px;padding:3px 10px;border-radius:99px;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.sit-bot{padding:10px 14px 0;display:flex;flex-direction:column;gap:10px}
+.sit-bot .btn{width:100%;min-height:54px;font-size:19px}
+.sit-res{display:flex;align-items:center;gap:12px;background:var(--surface);border:1.5px solid var(--c);border-radius:14px;padding:10px 12px;animation:fadeIn .2s ease-out}
+.sit-res .qic{width:34px;height:34px;border-radius:50%;background:var(--c);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;flex:none}
+.sit-res b{display:block;font-family:var(--display);font-size:20px;line-height:1.1}.sit-res small{color:var(--muted);font-size:13px}
+.sit-sum{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px}.sit-sum p{margin:0 0 8px;font-size:14px}
+.sit-worst{display:flex;flex-direction:column;gap:4px}.sit-worst span{display:flex;justify-content:space-between;gap:10px;font-size:13.5px}.sit-worst i{font-style:normal;color:var(--muted);white-space:nowrap}
+.sit-end{display:flex;gap:10px}.sit-end .btn{flex:1}
+.sit-q.end .name{font-size:44px}
 #radar{position:fixed;inset:0;z-index:80;background:#0B1015;color:#E8EEF5;font-family:var(--body);animation:radIn .25s ease-out}
 @keyframes radIn{from{opacity:0;transform:scale(1.02)}to{opacity:1;transform:none}}
 #radMap{position:absolute;inset:0;background:#07090D;z-index:0}
@@ -414,6 +519,8 @@ body.radar-on nav.tabs{display:none}
 .rad-seg{display:flex;padding:3px;border-radius:12px;background:rgba(15,19,26,.72);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
 .rad-seg button{border:0;background:none;color:#8FA3B8;font-family:var(--display);font-weight:700;font-size:14px;letter-spacing:.06em;text-transform:uppercase;padding:6px 12px;border-radius:9px}
 .rad-seg button[aria-pressed="true"]{background:#E7ECF1;color:#0F151B}
+.rad-ttl{min-width:0}.rad-ttl b{font-size:clamp(16px,4.6vw,24px)!important;white-space:nowrap;line-height:1.1}@media (max-width:480px){.rad-ttl span{display:none}.rad-seg button{padding:6px 9px;font-size:13px}}
+.rad-king small{display:flex;align-items:center;gap:6px}.rad-king .av{width:18px;height:18px;font-size:10px}.rad-king em{font-size:12px;font-style:normal;opacity:.7}
 .rad-kpi{position:absolute;z-index:700;top:calc(60px + env(safe-area-inset-top,0px));left:12px;right:12px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
 .rad-kpi::-webkit-scrollbar{display:none}
 .rad-kpi>*{flex:none;border:1px solid rgba(255,255,255,.1);background:rgba(15,19,26,.7);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:14px;padding:7px 12px;color:#E8EEF5;text-align:left;display:flex;flex-direction:column}
@@ -649,6 +756,18 @@ body.radar-on nav.tabs{display:none}
 .vs-intro .vs-img{animation:slamI .45s cubic-bezier(.2,1.4,.4,1) .55s both,vsPulseI 2.4s ease-in-out 1s infinite}
 @keyframes slamI{from{transform:translate(-50%,-50%) scale(3.2);opacity:0}to{transform:translate(-50%,-50%) scale(1);opacity:1}}
 .vs3{border-radius:26px;overflow:hidden;background:#101722;border:3px solid #1F2B3B;box-shadow:0 16px 36px rgba(0,0,0,.28);display:flex;flex-direction:column}
+.tri-stage{display:flex;align-items:flex-end;gap:8px;margin-top:12px;padding:14px 12px 0;border-radius:16px;background:linear-gradient(160deg,#1B2733,#0F151B);overflow:hidden}
+.tri-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0;color:#E7ECF1;animation:triUp .5s cubic-bezier(.2,.9,.3,1.2) both}
+.tri-col.p2{animation-delay:.1s}.tri-col.p3{animation-delay:.2s}
+@keyframes triUp{from{transform:translateY(40px);opacity:0}}
+.tri-col b{font-family:var(--display);font-size:17px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tri-col small{font-size:12px;color:#9AA7B3}
+.tri-bar{width:100%;border-radius:12px 12px 0 0;display:flex;flex-direction:column;align-items:center;padding-top:8px;color:#fff;margin-top:4px}
+.tri-bar span{font-family:var(--display);font-weight:700;font-size:28px;line-height:1}.tri-col.p1 .tri-bar span{font-size:34px}.tri-bar em{font-style:normal;font-size:11px;font-weight:600;opacity:.9}
+.tri-fig .ff{pointer-events:none}
+.tri-go{margin:0;min-height:44px;padding:0 18px;font-size:17px;width:auto}
+.tri-open{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line);flex-wrap:wrap}
+.tri-who{display:flex;gap:10px}.tri-who span{display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:600;color:var(--muted)}.tri-who span.ok{color:var(--good)}
+.dqr.tri{grid-template-columns:1fr 46px 46px 46px}
 .vs-stage{position:relative;height:146px;overflow:hidden;isolation:isolate}
 .vs-stage.big{height:min(72vh,520px);border-radius:28px}
 .vs-pan{position:absolute;inset:0}
@@ -825,8 +944,8 @@ const firebaseConfig = {
 "use strict";
 const PARKS = ["NORTE","SUR","OESTE","CAMPANAR","SALER"];
 const PSHORT = ["Norte","Sur","Oeste","Campanar","Saler"];
-const DATA_V = "25";
-const APP_V = "67";
+const DATA_V = "26";
+const APP_V = "68";
 // Si hay una versión nueva subida, las pestañas abiertas se recargan solas (cuando no estás a mitad de preguntas),
 // para que una pestaña vieja no guarde datos con código antiguo.
 // Solo recarga si version.txt es MÁS NUEVO que esta página, y lo hace con ?v= para saltarse la caché del navegador y de GitHub.
@@ -895,6 +1014,9 @@ const kindOf = it => (it[0]==="K"||it[0]==="S") ? (it[0]==="S"?"El Saler · zona
 const DAILY_MIX_V1 = [["C",5],["E",2],["M",1],["H",1],["G",1]];
 const MIX_V2_FROM = "2026-10-15";
 const MIX_V3_FROM = "2026-10-30";
+const SEASON2_FROM = "2027-01-01"; // ranking de la temporada 2 (el histórico se conserva)
+const T2_FROM = "2026-12-21"; // reto nuevo: sin equipamientos y sin pistas, como el examen
+let T2_BASE = 1e9;
 const PCOL = ["#C42A1C","#2B63C6","#1E8A5A","#C77712","#8A44C2","#0F8C9A","#B0336E","#4F5D6B"];
 const $ = (s, el=document) => el.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -923,7 +1045,7 @@ const S = {
   quiz: null, rankRange: "semana", rankSort: "pts", champ: null, duels: [], duelsById: {}, duelForm: null, flags: [], flagsLoaded: false, route: null, rOrig: "p",
   colors: (()=>{ try{ return JSON.parse(localStorage.getItem("cbl.colors")||"[]")||[]; }catch{ return []; } })(),
   lang: (()=>{ try{ return localStorage.getItem("cbl.lang")||"va"; }catch{ return "va"; } })(),
-  free: { blocks: new Set(["C","E","M","H","G","P","K"]), n: 10, parks: new Set([0,1,2,3,4]), addr: true },
+  free: { blocks: new Set(["C","M","H","G","P","K"]), n: 10, parks: new Set([0,1,2,3,4]), addr: true },
 };
 if(S.view==="zonas"){ S.view="rank"; S.rankMode="bar"; }
 if(!["hoy","duelos","libre","rutas","rank","fallos"].includes(S.view)) S.view = "hoy";
@@ -948,6 +1070,12 @@ function dailyPlan(ds){
   let mix;
   if(ds < MIX_V2_FROM) mix = DAILY_MIX_V1;
   else if(ds < MIX_V3_FROM){ const ega = rnd() < 0.22; const hm = rnd() < 0.5 ? "H" : "M"; mix = ega ? [["C",6],[hm,1],["E",2],["G",1]] : [["C",7],[hm,1],["E",2]]; }
+  else if(ds >= T2_FROM){
+    // 12 a 16 calles; el resto, al azar entre CLOCK, museos y monumentos, hospitales, EGAs y puentes.
+    const nC = 12 + Math.floor(rnd()*5), cnt = {K:0,M:0,H:0,G:0,P:0};
+    for(let k=0;k<20-nC;k++){ const r=rnd(); cnt[r<0.40?"K":r<0.65?"M":r<0.78?"H":r<0.90?"G":"P"]++; }
+    mix = [["C",nC]]; for(const b of ["K","M","H","G","P"]) if(cnt[b]) mix.push([b,cnt[b]]);
+  }
   else {
     const nG = rnd() < 0.22 ? 1 : 0;
     const nE = rnd() < 0.7 ? 3 : 4;
@@ -957,13 +1085,13 @@ function dailyPlan(ds){
     if(nM) mix.push(["M", nM]); if(nH) mix.push(["H", nH]); if(nG) mix.push(["G", 1]);
   }
   const ex = ds >= "2026-10-27" ? flaggedSet(dayStart(ds)) : null;
-  const pool = b => (BYBLOCK[b]||[]).filter(i=>(ds>=NEW_ITEMS_FROM || i<DATA_BASE) && !(ex && ex.has(i)));
+  const pool = b => (BYBLOCK[b]||[]).filter(i=>(ds>=NEW_ITEMS_FROM || i<DATA_BASE) && (ds>=T2_FROM || i<T2_BASE) && !(ex && ex.has(i)));
   const out = [];
   for(const [b,n] of mix) out.push(...sample(pool(b), n, rnd));
   return {mix, ids: sample(out, out.length, rnd)};
 }
 const dailyIds = ds => dailyPlan(ds).ids;
-function mixText(mix){ const w={C:["calle","calles"],E:["equipamiento","equipamientos"],M:["museo o monumento","museos o monumentos"],H:["hospital","hospitales"],G:["EGA","EGAs"]}; const parts=mix.map(([b,n])=>`${n} ${w[b][n>1?1:0]}`); return parts.slice(0,-1).join(", ")+" y "+parts[parts.length-1]; }
+function mixText(mix){ const w={C:["calle","calles"],E:["equipamiento","equipamientos"],M:["museo o monumento","museos o monumentos"],H:["hospital","hospitales"],G:["EGA","EGAs"],K:["ubicación CLOCK","ubicaciones CLOCK"],P:["puente","puentes"]}; const parts=mix.map(([b,n])=>`${n} ${w[b][n>1?1:0]}`); return parts.slice(0,-1).join(", ")+" y "+parts[parts.length-1]; }
 function survBest(pid){ let m=0; const d=S.days[pid]||{}; for(const ds in d) m=Math.max(m,d[ds].sv?.best||0); return m; }
 function survTop(){ let t=null; for(const p of playerList()){ const b=survBest(p.id); if(b>0&&(!t||b>t.best)) t={id:p.id,best:b}; } return t; }
 function addSurv(d, run){ d.sv=d.sv||{best:0,runs:0}; d.sv.runs++; if(run>d.sv.best){ d.sv.best=run; d.sv.at=Date.now(); } }
@@ -1247,7 +1375,7 @@ function render0(){
     const v=b.dataset.v; let n=0;
     if(v==="hoy") n = (S.pid && ITEMS.length && !myDays()[today()]?.dy?.done) ? -1 : 0;
     else if(v==="fallos") n = (SRS.loaded && ITEMS.length) ? srsDueCount() : 0;
-    else if(v==="duelos") n = S.pid ? S.duels.filter(D=>(D.a===S.pid||D.b===S.pid) && !duelWinner(D) && !D[duelSide(D)]?.done).length : 0;
+    else if(v==="duelos") n = S.pid ? S.duels.filter(D=>(D.a===S.pid||D.b===S.pid) && !duelWinner(D) && !D[duelSide(D)]?.done).length + (S.trios||[]).filter(D=>duelSide(D) && !D[duelSide(D)]?.done).length : 0;
     const bd=b.querySelector(".bd"); if(bd){ bd.hidden=!n; bd.classList.toggle("dotonly",n<0); bd.textContent = n>0 ? (n>99?"99+":String(n)) : ""; }
   });
   const chip = $("#meChip");
@@ -1323,8 +1451,9 @@ function hoyHTML(){
   h += weekStripHTML();
   h += `<div class="hero${done?" done":""}"><div class="ey">${done?"Reto del día · hecho":"Reto del día"}</div>`;
   if(done) h += `<h2 class="num"><span data-count="${fmt(mine.pts)}">${fmt(mine.pts)}</span> <small>/ ${mine.n||n} · ${fmtT(mine.ms||0)}</small></h2><p>${mix}.</p>`;
-  else h += `<h2>${n} preguntas</h2><p>${mix}. Las mismas para todos.</p><button class="cta" id="startDaily">${started?`Seguir · ${mine.ans.length}/${n}`:"Empezar"} ${ARROW}</button>`;
+  else h += `<h2>${n} preguntas</h2><p>${mix}. Las mismas para todos${ds>=T2_FROM?", sin pistas":""}.</p><button class="cta" id="startDaily">${started?`Seguir · ${mine.ans.length}/${n}`:"Empezar"} ${ARROW}</button>`;
   h += `<div class="ff-wrap">${ffSlot(S.pid,92)}</div></div>`;
+  h += camCardHTML();
   if(S.pid && S.players[S.pid]){ const wp=weekPos(S.pid), ra=rankAcc(S.pid), rk=rankOf(S.pid);
     const w=weekStats(S.pid), dl=w.delta, dTxt = dl==null ? "" : `<em class="dl ${dl>=0.5?"up":dl<=-0.5?"down":"eq"}">${dl>=0.5?"▲":dl<=-0.5?"▼":"="} ${Math.abs(Math.round(dl))}</em>`;
     h += `<div class="stats3" data-goprog role="button" tabindex="0" aria-label="Ver tu progreso"><div class="st3 fill" style="--f:${w.cur.n?Math.round(w.cur.acc):0}%"><span>Acierto</span><b class="num">${w.cur.n?Math.round(w.cur.acc):"–"}<small>${w.cur.n?"%":""}</small>${dTxt}</b>${dl!=null?`<div class="dlrow"><span>vs la pasada</span></div>`:`<div class="dlrow"><span>${w.prev.n?`Pasada: ${Math.round(w.prev.acc)} %`:"esta semana"}</span></div>`}</div><div class="st3"><span>Liga</span><b class="num">${wp?wp+"º":"–"}</b><div class="dlrow"><span>esta semana</span></div></div><div class="st3"><span>Rango</span><b>${rk?esc(rk.name):"–"}</b><div class="dlrow"><span>${ra.n?Math.round(ra.acc)+" % · 15 días":"&nbsp;"}</span></div></div></div>`; }
@@ -1413,6 +1542,8 @@ function libreHTML(){
     </div>`; }
   const myBest = survBest(S.pid), top = survTop();
   h += `<div class="card spread"><div style="min-width:0;flex:1 1 260px"><h3 style="font-size:24px">Supervivencia</h3><p class="muted" style="margin:4px 0 0">Calles sin parar hasta el primer fallo. Medio acierto también elimina. Cada respuesta suma al entreno.</p><p style="margin:6px 0 0;font-size:14px">Tu récord: <b>${myBest}</b>${top?` · Récord de la liga: <b>${top.best}</b> (${esc(aliasOf(top.id))})`:""}</p></div><button class="btn" id="startSurv">Jugar</button></div>`;
+  { let sb=0; try{ sb=+(localStorage.getItem("cbl.sitBest")||0); }catch{} const si=myDays()[ds]?.si;
+    h += `<div class="card spread"><div style="min-width:0;flex:1 1 260px"><h3 style="font-size:24px">Situar la calle <span class="pill going" style="vertical-align:middle">Nuevo</span></h3><p class="muted" style="margin:4px 0 0">Sale una calle y tocas dónde está en el mapa de barrios, sin nombres. A menos de 100 m, acierto; a menos de 300 m, medio. No cuenta para tu % de parques.</p><p style="margin:6px 0 0;font-size:14px">${sb?`Tu mejor tanda: <b>${fmt(sb)}</b> de 10`:"Aún no has jugado"}${si?.n?` · Hoy: <b>${fmt(si.pts)}</b> de ${si.n}`:""}</p></div><button class="btn" id="startSit">Jugar</button></div>`; }
   if(fr?.n) h += `<div class="card grid2"><div class="stat"><span class="eyebrow">Hoy en entreno</span><span class="num">${fmt(fr.pts)} pts</span></div><div class="stat"><span class="eyebrow">Preguntas</span><span class="num">${fr.n}</span></div><div class="stat"><span class="eyebrow">Acierto</span><span class="num">${Math.round(100*fr.pts/fr.n)} %</span></div></div>`;
   h += colorsCardHTML();
   h += flagsListHTML();
@@ -1434,6 +1565,7 @@ function rangeDays(r){
   if(r==="hoy") return [t,t];
   if(r==="semana") return [weekStart(t), t];
   if(r==="mes") return [t.slice(0,8)+"01", t];
+  if(r==="todo" && t>=SEASON2_FROM) return [SEASON2_FROM, t]; // la temporada 2 empieza de cero
   return ["0000-00-00", t];
 }
 function rankHTML(){
@@ -1465,7 +1597,7 @@ function ligaHTML(){
     const w = ps.map(p=>({id:p.id,dy:S.days[p.id]?.[ds]?.dy})).filter(x=>x.dy?.done).sort((a,b)=>(b.dy.pts-a.dy.pts)||(a.dy.ms-b.dy.ms));
     if(w.length>1) for(const x of w) if(x.dy.pts===w[0].dy.pts) winsBy[x.id] = (winsBy[x.id]||0)+1;
   }
-  let h = `<div class="seg full" role="group">${["hoy","semana","mes","todo"].map(r=>`<button data-range="${r}" aria-pressed="${S.rankRange===r}">${r==="todo"?"Total":r}</button>`).join("")}</div>`;
+  let h = `<div class="seg full" role="group">${(today()>=SEASON2_FROM?["hoy","semana","mes","todo","hist"]:["hoy","semana","mes","todo"]).map(r=>`<button data-range="${r}" aria-pressed="${S.rankRange===r}">${r==="todo"?(today()>=SEASON2_FROM?"Temp. 2":"Total"):r==="hist"?"Histórico":r}</button>`).join("")}</div>`;
   if(!rows.length) return h + `<div class="card"><p class="muted" style="margin:0">Aún no hay nadie en la liga. Elige tu nombre para estrenarla.</p></div>` + recordsHTML();
   const byPts=rows.slice().sort((a,b)=>b.pts-a.pts);
   if(rows.length>=2 && byPts[0].pts>0){ const order=[byPts[1],byPts[0],byPts[2]].filter(Boolean);
@@ -1752,11 +1884,12 @@ const DUEL_MIX = {reto:"Como el reto", C:"Solo calles", todo:"De todo"};
 function duelIds(mix, n){
   const rnd=Math.random, B=k=>activePool(BYBLOCK[k]||[]);
   if(mix==="C") return sample(B("C"), n, rnd);
-  if(mix==="todo") return sample([].concat(B("C"),B("E"),B("M"),B("H"),B("G")), n, rnd);
-  const nE=Math.round(n*0.2), nHM=Math.round(n*0.1), nC=n-nE-nHM;
-  return sample([].concat(sample(B("C"),nC,rnd), sample(B("E"),nE,rnd), sample([].concat(B("H"),B("M")),nHM,rnd)), n, rnd);
+  const rest=[].concat(B("K"),B("M"),B("H"),B("G"),B("P")); // sin el saco de equipamientos
+  if(mix==="todo") return sample([].concat(B("C"),rest), n, rnd);
+  const nC=Math.round(n*(0.6+0.2*rnd()));
+  return sample([].concat(sample(B("C"),nC,rnd), sample(rest,n-nC,rnd)), n, rnd);
 }
-function duelSide(D){ return D.a===S.pid?"ra":D.b===S.pid?"rb":null; }
+function duelSide(D){ return D.a===S.pid?"ra":D.b===S.pid?"rb":(D.t&&D.t===S.pid)?"rt":null; }
 function duelWinner(D){ const A=D.ra, B=D.rb; if(!A?.done||!B?.done) return null; if(A.pts!==B.pts) return A.pts>B.pts?D.a:D.b; return "tie"; } // el tiempo se enseña pero no desempata
 function duelsWon(pid){ return S.duels.filter(D=>duelWinner(D)===pid).length; }
 function h2h(rid){ const ds=S.duels.filter(D=>(D.a===S.pid&&D.b===rid)||(D.b===S.pid&&D.a===rid)).map(D=>({D,w:duelWinner(D)})).filter(x=>x.w).sort((a,b)=>(b.D.c||0)-(a.D.c||0));
@@ -1801,10 +1934,41 @@ function duelsHTML(){
   const rest=mine.filter(D=>!todo.includes(D)), since=dayStart(addDays(today(),-1));
   let recent=rest.filter(D=>(D.c||0)>=since).slice(0,10); if(!recent.length && rest[0]) recent=[rest[0]];
   if(todo.length) h+=`<div class="card"><div class="eyebrow" style="margin-bottom:6px">Te toca jugar</div><div class="dlist">${todo.map(duelRow).join("")}</div></div>`;
+  h+=trioHTML();
   if(S.pid && ps.length) h+=`<div class="vslist">${ps.map(arenaHTML).join("")}</div>`;
   if(recent.length) h+=`<div class="card"><div class="eyebrow" style="margin-bottom:6px">${recent.length===1&&(recent[0].c||0)<since?"Tu último duelo":"Ayer y hoy"}</div><div class="dlist">${recent.map(duelRow).join("")}</div></div>`;
   h+=`<p class="muted" style="font-size:12.5px;text-align:center;margin:0">Gana quien más puntos haga. Si empatáis, es empate: el tiempo solo se enseña.</p>`;
   return h;
+}
+// ----- DUELO A TRES: las mismas 20 preguntas para los tres; podio al terminar. El tiempo se enseña pero no cuenta. -----
+const trioSides = D => [{pid:D.a,r:D.ra,k:"ra"},{pid:D.b,r:D.rb,k:"rb"},{pid:D.t,r:D.rt,k:"rt"}];
+function trioRank(D){ const s=trioSides(D); if(!s.every(x=>x.r?.done)) return null; s.sort((x,y)=>y.r.pts-x.r.pts); let pos=0; s.forEach((x,i)=>{ if(i&&x.r.pts<s[i-1].r.pts) pos=i; x.pos=pos+1; }); return s; }
+async function trioCreate(){
+  const others=playerList().filter(p=>p.id!==S.pid).slice(0,2); if(others.length<2) return;
+  const ids=duelIds("reto",20), ref=S.db.collection("duels").doc();
+  try{ await ref.set({a:S.pid,b:others[0].id,t:others[1].id,n:ids.length,mix:"reto",ids,c:Date.now()}); }catch(e){ return duelError(e); }
+  render();
+}
+function trioPodium(D){ const rk=trioRank(D); if(!rk) return "";
+  const col=[rk[1],rk[0],rk[2]], hh={1:118,2:92,3:70};
+  return `<div class="tri-stage">${col.map(x=>`<div class="tri-col p${x.pos}"><div class="tri-fig">${ffSlot(x.pid,x.pos===1?74:62,true)}</div><b>${esc(aliasOf(x.pid))}</b><small>${fmtT(x.r.ms||0)}</small><div class="tri-bar" style="height:${hh[x.pos]}px;background:${colorOf(x.pid)}"><span class="num">${fmt(x.r.pts)}</span><em>${x.pos}.º</em></div></div>`).join("")}</div>`; }
+function trioDetailHTML(D){
+  const ss=trioSides(D), maps=ss.map(x=>{ const m={}; for(const a of (x.r?.ans||[])) m[a.i]=a; return m; });
+  const ic=x=>!x?'<i class="dq n">–</i>':x.s>=1?'<i class="dq ok">✓</i>':x.s>0?'<i class="dq half">½</i>':'<i class="dq ko">✗</i>';
+  const rows=D.ids.map(id=>{ const it=ITEMS[id]; if(!it) return ""; const v=maps.map(m=>m[id]); const diff=new Set(v.map(x=>x?.s||0)).size>1;
+    return `<div class="dqr tri${diff?" diff":""}"><span class="dqn">${esc(it[1])}</span>${v.map(ic).join("")}</div>`; }).join("");
+  return `<div class="dqr tri dqh"><span class="dqn"></span>${ss.map(x=>`<b style="color:${colorOf(x.pid)}">${esc(aliasOf(x.pid))}</b>`).join("")}</div>${rows}`;
+}
+function trioHTML(){
+  const others=playerList().filter(p=>p.id!==S.pid); if(!S.pid || others.length<2) return "";
+  const mine=(S.trios||[]).filter(D=>duelSide(D)), open=mine.filter(D=>!trioRank(D)), done=mine.filter(D=>trioRank(D)).slice(0,2);
+  let h=`<div class="card tri"><div class="spread"><div><div class="eyebrow">Batalla a tres</div><h3 style="font-size:26px">Duelo a tres</h3></div>${open.length?"":`<button class="vs-btn tri-go" id="trioGo">¡A tres!</button>`}</div>
+    <p class="muted" style="margin:4px 0 0;font-size:14px">20 preguntas como las del reto, las mismas para ${esc(aliasOf(S.pid))}, ${others.slice(0,2).map(p=>esc(p.alias)).join(" y ")}. Cada uno juega cuando quiera.</p>`;
+  for(const D of open){ const side=duelSide(D), me=D[side], ss=trioSides(D);
+    h+=`<div class="tri-open"><div class="tri-who">${ss.map(x=>`<span class="${x.r?.done?"ok":""}">${avatar(x.pid)}${x.r?.done?"✓":x.r?.ans?.length?`${x.r.ans.length}/${D.n}`:"…"}</span>`).join("")}</div>
+      ${me?.done?`<span class="muted" style="font-size:13px">Tu nota: ${fmt(me.pts)}. Falta${ss.filter(x=>!x.r?.done).length>1?"n":""} ${ss.filter(x=>!x.r?.done).map(x=>esc(aliasOf(x.pid))).join(" y ")}.</span>`:`<button class="btn small" data-tplay="${esc(D.id)}">${me?.ans?.length?`Seguir ${me.ans.length}/${D.n}`:"Jugar"}</button>`}</div>`; }
+  for(const D of done) h+=`${trioPodium(D)}<details class="ddet" data-tdet="${esc(D.id)}"><summary>Ver pregunta a pregunta · ${ago(D.c||0)}</summary><div class="ddet-b"></div></details>`;
+  return h+`</div>`;
 }
 function duelRow(D){
   const side=duelSide(D), me=side?D[side]:null, oside=side==="ra"?"rb":"ra", rivalId=side?(side==="ra"?D.b:D.a):null, rv=side?D[oside]:null;
@@ -1859,17 +2023,19 @@ function duelAnswer(q, id, sc, ms){
 }
 function duelSummary(q){
   const D=S.duelsById[q.duel]; if(!D) return "";
+  if(D.t){ const rk=trioRank(D); if(rk){ const pos=rk.findIndex(x=>x.pid===S.pid)+1; return `<p style="margin:8px 0 0"><b>${pos===1?"¡Has ganado el duelo a tres!":pos===2?"Has quedado 2.º":"Has quedado 3.º"}</b> · ${rk.map(x=>`${esc(aliasOf(x.pid))} ${fmt(x.r.pts)}`).join(" · ")} (el tiempo no cuenta).</p>`; }
+    const miss=trioSides(D).filter(x=>!x.r?.done).map(x=>esc(aliasOf(x.pid))); return `<p class="muted" style="margin:8px 0 0">Falta que juegue${miss.length>1?"n":""} ${miss.join(" y ")}. Lo verás en Duelos.</p>`; }
   const oside=q.side==="ra"?"rb":"ra", rid=q.side==="ra"?D.b:D.a, rv=D[oside], w=duelWinner(D);
   if(w) return `<p style="margin:8px 0 0">${w==="tie"?"<b>Empate</b>":w===S.pid?"<b>Has ganado</b>":"<b>Has perdido</b>"} · ${esc(aliasOf(rid))} hizo ${fmt(rv.pts)} en ${fmtT(rv.ms||0)} (el tiempo no cuenta).</p>`;
   return `<p class="muted" style="margin:8px 0 0">Falta que juegue ${esc(aliasOf(rid))}. Lo verás en Duelos.</p>`;
 }
 function subscribeDuels(){
   S.db.collection("duels").orderBy("c","desc").limit(400).onSnapshot(snap=>{
-    const old=S.duelsById, byId={}, list=[];
+    const old=S.duelsById, byId={}, list=[], trios=[];
     for(const d of snap.docs){ const v=d.data(); if(!v||!v.ids) continue; const D=JSON.parse(JSON.stringify(v)); D.id=d.id;
-      const o=old[d.id]; if(o) for(const sd of ["ra","rb"]) if((o[sd]?.ans?.length||0)>(D[sd]?.ans?.length||0)) D[sd]=o[sd];
-      byId[d.id]=D; list.push(D); }
-    S.duelsById=byId; S.duels=list; if(!S.duelsLoaded){ S.duelsLoaded=true; hSeed(); }
+      const o=old[d.id]; if(o) for(const sd of ["ra","rb","rt"]) if((o[sd]?.ans?.length||0)>(D[sd]?.ans?.length||0)) D[sd]=o[sd];
+      byId[d.id]=D; if(D.t) trios.push(D); else list.push(D); }
+    S.duelsById=byId; S.duels=list; S.trios=trios; if(!S.duelsLoaded){ S.duelsLoaded=true; hSeed(); }
     if(!S.quiz && !(S.route && S.view==="rutas")) render();
   }, ()=>{});
 }
@@ -2037,8 +2203,8 @@ async function osrmVia(pts, alts){
   const c=pts.map(p=>p[1]+","+p[0]).join(";");
   const r=await fetch(`https://router.project-osrm.org/route/v1/driving/${c}?overview=full&geometries=geojson&steps=true${alts?"&alternatives=2":""}`);
   if(!r.ok) throw new Error("http "+r.status); const j=await r.json(); if(j.code!=="Ok"||!j.routes?.length) throw new Error(j.code||"sin ruta");
-  return j.routes.map(rt=>{ const names=[]; for(const lg of rt.legs) for(const st of lg.steps){ const nm=(st.name||"").trim(); if(!nm) continue; if(names.length && rmatch(names[names.length-1],nm)) continue; names.push(nm); }
-    return {names, line: rt.geometry.coordinates.map(([lo,la])=>[la,lo]), km: rt.distance/1000, min: rt.duration/60}; });
+  return j.routes.map(rt=>{ const names=[], nd=[]; for(const lg of rt.legs) for(const st of lg.steps){ const nm=(st.name||"").trim(); if(!nm) continue; if(names.length && rmatch(names[names.length-1],nm)){ nd[nd.length-1]+=st.distance||0; continue; } names.push(nm); nd.push(st.distance||0); }
+    return {names, nd, line: rt.geometry.coordinates.map(([lo,la])=>[la,lo]), km: rt.distance/1000, min: rt.duration/60}; });
 }
 async function pool(tasks, n){ const out=new Array(tasks.length); let i=0; await Promise.all(Array.from({length:Math.min(n,tasks.length)},async()=>{ while(i<tasks.length){ const k=i++; try{ out[k]=await tasks[k](); }catch{ out[k]=[]; } } })); return out; }
 // Recorridos guiados por las salidas habituales del parque: la más rápida y hasta dos alternativas parecidas.
@@ -2131,6 +2297,9 @@ function rutasHTML(){
   const ds=today(), mine=myDays()[ds]?.rd, done=!!mine?.done;
   h+=`<div class="card" style="border:2px solid var(--brand)"><div class="spread"><div style="flex:1 1 260px;min-width:0"><div class="eyebrow" style="color:var(--brand)">Como en el supuesto</div><h2 style="font-size:30px">Modo aviso</h2><p class="muted" style="margin:4px 0 0">Entran 10 avisos: «Humo en la sala principal · Teatro Carolina». Tú decides qué parque sale y quién apoya y lo sitúas en el mapa; luego, si quieres, ves el recorrido más rápido y sus alternativas. Mezcla equipamientos clave, CLOCK, museos, hospitales y alguna calle. Suma a la liga como el entreno.</p></div><button class="btn" id="startAviso">Empezar guardia</button></div></div>`;
   h+=`<div class="card"><div class="eyebrow">${esc(longDate(ds))}</div><div class="spread" style="margin-top:6px"><div style="flex:1 1 260px;min-width:0"><h2 style="font-size:30px">Recorrido del día</h2><p class="muted" style="margin:4px 0 0">La misma calle para todos: el recorrido desde el parque que actúa y desde el que coopera. Escribe las calles por orden. Cada calle de la ruta que aciertes suma; cada calle que sobre resta medio. Nota sobre 10.</p></div>${done?`<div class="hero-score"><span class="num">${fmt(mine.pts)}</span><span class="muted">/ 10</span></div>`:`<button class="btn" id="rDaily">${mine?.ans?.length?"Seguir":"Empezar"}</button>`}</div></div>`;
+  { const rg=myDays()[ds]?.rg;
+  h+=`<div class="card"><div class="eyebrow">Nuevo · con ayuda</div><h2 style="font-size:30px">Recorridos guiados</h2><p class="muted" style="margin:4px 0 12px">Para aprender recorridos sin escribirlos de memoria. Sales del parque que actúa, desde su puerta. No cuenta para la liga.${rg?.n?` Hoy: <b>${fmt(rg.pts)}</b> de ${rg.n}.`:""}</p>
+    <div class="tiles"><button class="tile" id="rgOrd"><span class="ti">⇅</span><b>Ordenar la salida</b><small>Calles y puentes, por orden</small></button><button class="tile" id="rgPick"><span class="ti">◇</span><b>Elegir la ruta</b><small>Tres rutas, una es la rápida</small></button></div></div>`; }
   h+=`<div class="card"><h3 style="font-size:24px">Practicar recorridos</h3><p class="muted" style="margin:4px 0 12px;font-size:14px">Una calle al azar y el recorrido desde su parque. No cuenta para la liga.</p><div class="seg" role="group">${[["p","Parque que actúa"],["a","Parque que coopera"],["b","Los dos"]].map(([k,l])=>`<button data-rorig="${k}" aria-pressed="${(S.rOrig||"p")===k}">${l}</button>`).join("")}</div><div style="margin-top:12px"><button class="btn" id="rPractice">Nuevo recorrido</button></div></div>`;
   h+=`<div class="card"><div class="eyebrow" style="margin-bottom:4px">Salidas habituales (apuntes de la academia)</div><p class="muted" style="font-size:13px;margin:0 0 8px">Cada recorrido empieza en la calle por la que sale el parque. Toca un parque para ver sus salidas.</p>${STATIONS.map((s,i)=>`<details class="salidas"><summary><span class="ans" style="--pc:var(--p${i})"><i></i>${esc(s.n)}</span><span class="muted">${esc(s.a)}</span></summary><ol>${s.r.map(x=>`<li>${esc(x)}</li>`).join("")}</ol></details>`).join("")}<p class="muted" style="font-size:12px;margin:10px 0 0">La ruta que se corrige se calcula con OpenStreetMap (camino más rápido en coche). Alguna vez puede no coincidir con Google Maps ni con estas salidas.</p></div>`;
   return h;
@@ -2241,7 +2410,7 @@ async function loadAllLo(force){
   if(S.pid && SRS.loaded){ BAR.lo[S.pid]=SRS.lo; BAR.h[S.pid]=SRS.h; }
   if(!S.db || (!force && Date.now()-BAR.loAt<120000)) return; BAR.loAt=Date.now();
   await Promise.all(playerList().filter(p=>p.id!==S.pid).map(async p=>{ try{ const d=await S.db.doc(`players/${p.id}/srs/main`).get(); const v=d.exists?(d.data()||{}):{}; BAR.lo[p.id]=v.lo||{}; BAR.h[p.id]=hFill(v.h||{},v.lo||{}); }catch{ BAR.loAt=0; } }));
-  if(RAD.open && RAD.who==="grp") radarPaint();
+  if(RAD.open && RAD.who!=="me") radarPaint();
   if(!S.quiz && (S.view==="rank"||S.view==="hoy") && !document.querySelector("input:focus")) render();
 }
 function levelOf(items, lo){
@@ -2361,9 +2530,10 @@ function heatHTML(){
     : m==="insignias" ? `${vn} barrios en oro, plata o bronce. Los demás, más o menos sombreados según lo visto.`
     : m==="novistas" ? "Calles que todavía no te han salido nunca, en gris."
     : "Cada barrio, del color de su rey.";
+  const kbtn = m==="reyes" ? `<button class="btn small" id="kingsFull" style="margin:0 0 10px">Abrir mapa de reyes a pantalla completa</button>` : "";
   const B=(k,t)=>`<button data-hmode="${k}" aria-pressed="${m===k}">${t}</button>`;
   return `<div class="card"><h2 style="font-size:28px">Dónde fallas</h2><p class="muted" style="margin:4px 0 10px;font-size:14px">${txt}</p>
-  <div class="seg segwrap" role="group" style="margin-bottom:10px">${B("calles","Mis fallos")}${bar?B("grupo","Fallos del grupo"):""}${B("novistas","Sin ver")}${bar?B("insignias","Insignias")+B("barrios","Acierto")+B("reyes","Reyes"):""}</div>
+  ${kbtn}<div class="seg segwrap" role="group" style="margin-bottom:10px">${B("calles","Mis fallos")}${bar?B("grupo","Fallos del grupo"):""}${B("novistas","Sin ver")}${bar?B("insignias","Insignias")+B("barrios","Acierto")+B("reyes","Reyes"):""}</div>
   ${m==="insignias"?vitPicker():""}
   <div id="hmap" class="bmap" role="img" aria-label="Mapa de aciertos y fallos"></div>
   ${m==="calles"?cnt:""}${m==="barrios"||m==="grupo"?`<div class="legend"><span><i style="background:hsl(0,65%,45%)"></i>50% o menos</span><span><i style="background:hsl(60,65%,45%)"></i>75%</span><span><i style="background:hsl(120,65%,45%)"></i>100%</span></div>`:""}</div>`;
@@ -2511,6 +2681,367 @@ function drawHeat(){
   if(all.length) m.fitBounds(L.latLngBounds(all),{padding:[10,10],animate:false});
 }
 
+// ======================= EL CAMINO (niveles, fuera del ranking) =======================
+// Un capítulo por distrito, del centro a las pedanías; un nivel por barrio y un jefe al final de cada capítulo.
+// Cada nivel mezcla situar en el mapa y parque principal/apoyo. Lo que ya dominas se da por superado.
+const CAM = { open:false, el:null, ch:0, sel:null, chapters:null };
+const CAM_IC = {
+  calle:'<rect x="5" y="8" width="20" height="12" rx="2.5" fill="none" stroke="#FFF" stroke-width="2.6"/><path d="M9.5 14h11M15 20v6" stroke="#FFF" stroke-width="2.6" stroke-linecap="round"/>',
+  camino:'<path d="M9 26c0-7 12-6 12-12S11 9 13 4" fill="none" stroke="#FFF" stroke-width="2.8" stroke-linecap="round" stroke-dasharray="5 4"/>',
+  jefe:'<path d="M5 23h20M7 23L5 10l6 5 4-9 4 9 6-5-2 13" fill="none" stroke="#F5B400" stroke-width="2.6" stroke-linejoin="round"/>',
+  repaso:'<path d="M6 15a9 9 0 1 0 3-6.7M6 5v4.5h4.5" fill="none" stroke="#FFF" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>' };
+const camSaved = () => (SRS.cfg && SRS.cfg.cam) || {};
+function camBuild(){
+  if(CAM.chapters || BAR.state!=="ready") return CAM.chapters;
+  const by={}; for(const b of BAR.list){ if(b.items.length<4) continue; (by[b.d||0]=by[b.d||0]||[]).push(b); }
+  const ch=[]; for(const d of Object.keys(by).map(Number).sort((a,b)=>(a||99)-(b||99))){
+    const lv=by[d].sort((a,b)=>a.name.localeCompare(b.name,"es")).map(b=>{ const rural=b.items.filter(i=>/^(CAMI|CAMINO|ENTD|SENDA|CTRA|PTDA)\b/.test(ITEMS[i][1])).length;
+      return {id:"b"+b.id, t:rural>=b.items.length*0.35?"camino":"calle", name:b.name, items:b.items}; });
+    lv.push({id:"j"+d, t:"jefe", name:"Jefe de "+(DISTRITOS[d]||"zona"), items:[].concat(...lv.map(l=>l.items))});
+    ch.push({d, name:DISTRITOS[d]||"Otras zonas", levels:lv}); }
+  return CAM.chapters=ch;
+}
+function camStars(l){ const s=camSaved()[l.id]||0; if(l.t==="jefe"||l.t==="repaso") return {s,auto:false};
+  const L=levelOf(l.items, SRS.lo||{}); const auto = L.cov>=0.8 && L.acc>=0.9 ? 3 : 0; return {s:Math.max(s,auto), auto:auto>s, acc:L.a?L.acc:null}; }
+function camFlat(){ const out=[]; (camBuild()||[]).forEach((c,ci)=>c.levels.forEach(l=>out.push({l,ci}))); return out; }
+function camNext(){ const f=camFlat(); const i=f.findIndex(x=>!camStars(x.l).s); return i<0?null:f[i]; }
+function camTotals(){ const f=camFlat(); let st=0; for(const x of f) st+=camStars(x.l).s; return {st, max:f.length*3, done:f.filter(x=>camStars(x.l).s).length, n:f.length}; }
+const CAM_BETA = new Set(["F8RVQitHRtagUJjWmJM3"]); // de momento solo lo ve Luis, para probarlo
+function camCardHTML(){
+  if(!S.pid || !SRS.loaded || !CAM_BETA.has(S.pid)) return "";
+  if(BAR.state==="idle") loadBarrios();
+  if(BAR.state!=="ready") return `<button class="camcard" id="camOpen"><span class="cam-ci" style="background:#15212C"><svg viewBox="0 0 30 30" width="26" height="26" aria-hidden="true">${CAM_IC.camino}</svg></span><span class="cam-ct"><small>El camino</small><b>Cargando…</b></span></button>`;
+  const nx=camNext(), T=camTotals();
+  return `<button class="camcard" id="camOpen"><span class="cam-ci" style="background:${nx?"#C42A1C":"#1E8A5A"}"><svg viewBox="0 0 30 30" width="26" height="26" aria-hidden="true">${CAM_IC[nx?nx.l.t:"repaso"]}</svg></span>
+    <span class="cam-ct"><small>El camino · ${T.done} de ${T.n} niveles · <i style="color:#F5B400;font-style:normal">★</i> ${T.st}</small><b>${nx?esc(nx.l.name):"Repaso de caídos"}</b><em>${nx?`Capítulo ${nx.ci+1} · ${esc(CAM.chapters[nx.ci].name)}`:"Camino completo"}</em></span><span class="cam-go">Seguir</span></button>`;
+}
+function camOpen(){
+  if(CAM.open) return; if(BAR.state==="idle") loadBarrios(); loadGeo();
+  CAM.open=true; CAM.sel=null; document.body.classList.add("radar-on");
+  const el=CAM.el=document.createElement("div"); el.id="cam"; el.setAttribute("role","dialog"); el.setAttribute("aria-label","El camino");
+  document.body.appendChild(el); try{ history.pushState({cam:1},""); }catch{}
+  const nx=camNext(); CAM.ch = nx ? nx.ci : Math.max(0,(camBuild()||[]).length-1);
+  camRender();
+}
+function camRender(){
+  const el=CAM.el; if(!el) return;
+  const chs=camBuild(); if(!chs){ el.innerHTML=`<div class="cam-head"><button class="sit-x" id="camX" aria-label="Cerrar" style="color:#fff">✕</button><div class="cam-ht"><small>El camino</small><h2>Cargando…</h2></div></div>`; el.querySelector("#camX").addEventListener("click",()=>camClose()); return void setTimeout(()=>{ if(CAM.open) camRender(); },200); }
+  const c=chs[CAM.ch], f=camFlat(), nx=camNext(), T=camTotals();
+  const lv=c.levels.slice(); const last=CAM.ch===chs.length-1; if(last) lv.push({id:"rep", t:"repaso", name:"Repaso de caídos", items:[]});
+  const chDone=c.levels.filter(l=>camStars(l).s).length, chSt=c.levels.reduce((s,l)=>s+camStars(l).s,0);
+  const step=84, H=lv.length*step+70, pos=lv.map((_,i)=>[50+29*Math.sin(i*1.05+0.5), H-60-i*step]); // x en %, y en px
+  const W=360, P=pos.map(([x,y])=>[x/100*W,y]);
+  let d=`M${P[0][0].toFixed(1)} ${P[0][1]}`; for(let i=0;i<P.length-1;i++){ const p0=P[Math.max(i-1,0)],p1=P[i],p2=P[i+1],p3=P[Math.min(i+2,P.length-1)]; d+=` C${(p1[0]+(p2[0]-p0[0])/6).toFixed(1)} ${(p1[1]+(p2[1]-p0[1])/6).toFixed(1)} ${(p2[0]-(p3[0]-p1[0])/6).toFixed(1)} ${(p2[1]-(p3[1]-p1[1])/6).toFixed(1)} ${p2[0].toFixed(1)} ${p2[1]}`; }
+  const unlocked=l=>{ if(l.t==="repaso") return !nx; const i=f.findIndex(x=>x.l===l); return i<=0 || f.slice(0,i).every(x=>camStars(x.l).s) ; };
+  let curI=-1; const nodes=lv.map((l,i)=>{ const st=camStars(l), open=unlocked(l), cur=open&&!st.s&&l.t!=="repaso"; if(cur) curI=i;
+    const state = st.s?"done":cur?"cur":open?"open":"lock", right=pos[i][0]<50;
+    const stars=st.s?`<span class="cam-st">${[0,1,2].map(k=>`<i class="${k<st.s?"on":""}">★</i>`).join("")}</span>`:"";
+    return `<button class="cam-node ${state} t-${l.t}${CAM.sel===l.id?" sel":""}" data-cam="${esc(l.id)}" style="left:${pos[i][0]}%;top:${pos[i][1]}px" ${open?"":'aria-disabled="true"'} aria-label="${esc(l.name)}">
+        <span class="cam-btn"><svg viewBox="0 0 30 30" aria-hidden="true">${CAM_IC[l.t]}</svg>${st.s?'<em class="ok">✓</em>':!open?'<em class="lk"><svg viewBox="0 0 10 12" width="10" height="12"><rect x="1" y="5" width="8" height="6" rx="1.5" fill="#5A6774"/><path d="M3 5V3.5a2 2 0 0 1 4 0V5" stroke="#5A6774" stroke-width="1.6" fill="none"/></svg></em>':""}</span>
+        <span class="cam-lab ${right?"r":"l"}"><b>${esc(l.name)}</b>${stars}${cur?"<small>Siguiente</small>":st.auto?"<small>Ya lo dominas</small>":""}</span></button>`; }).join("");
+  const sel = lv.find(l=>l.id===CAM.sel) || (curI>=0?lv[curI]:lv.find(l=>unlocked(l))||lv[0]); CAM.sel=sel.id;
+  const sst=camStars(sel), sopen=unlocked(sel);
+  const desc = sel.t==="jefe" ? "20 preguntas de todo el capítulo, sin pistas" : sel.t==="repaso" ? "10 de las que tienes falladas ahora mismo, sin fin" : `Situar en el mapa, qué tiene cerca y parque (mezclado con otras zonas)${sst.acc!=null?` · tu acierto: ${Math.round(sst.acc*100)} %`:""}`;
+  el.innerHTML=`<div class="cam-head"><div class="cam-hrow"><button class="sit-x" id="camX" aria-label="Cerrar" style="color:#fff">✕</button>
+      <div class="cam-ht"><small>Capítulo ${CAM.ch+1} de ${chs.length}</small><h2>${esc(c.name)}</h2></div>
+      <span class="cam-tot num"><i>★</i> ${T.st}<small>/${T.max}</small></span></div>
+      <div class="cam-prog"><i style="width:${Math.round(100*chDone/c.levels.length)}%"></i></div>
+      <div class="cam-nav"><button id="camPrev" ${CAM.ch?"":"disabled"} aria-label="Capítulo anterior">‹ Anterior</button><span>${chDone}/${c.levels.length} niveles · ★ ${chSt}/${c.levels.length*3}</span><button id="camFwd" ${CAM.ch<chs.length-1?"":"disabled"} aria-label="Capítulo siguiente">Siguiente ›</button></div></div>
+    <div class="cam-scroll" id="camScroll"><div class="cam-path" style="height:${H}px"><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><path d="${d}" class="cam-road"/><path d="${d}" class="cam-dash"/></svg>${nodes}
+      ${curI>=0?`<div class="cam-me" style="left:${pos[curI][0]}%;top:${pos[curI][1]}px;--sx:${pos[curI][0]<50?-1:1}">${ffSlot(S.pid,46,true)}</div>`:""}</div></div>
+    <div class="cam-card"><span class="cam-ci" style="background:${sel.t==="jefe"?"#15212C":sst.s?"#1E8A5A":"#C42A1C"}"><svg viewBox="0 0 30 30" width="26" height="26" aria-hidden="true">${CAM_IC[sel.t]}</svg></span>
+      <span class="cam-ct"><small>${sel.t==="jefe"?"Jefe del capítulo":sel.t==="repaso"?"Final del camino":"Nivel "+(lv.indexOf(sel)+1)}${sst.s?` · ${"★".repeat(sst.s)}`:""}</small><b>${esc(sel.name)}</b><em>${desc}</em></span>
+      <button class="btn" id="camPlay" ${sopen?"":"disabled"}>${sopen?(sst.s?"Repetir":"Jugar"):"Bloqueado"}</button></div>`;
+  el.querySelector("#camX").addEventListener("click",()=>camClose());
+  el.querySelector("#camPrev").addEventListener("click",()=>{ CAM.ch--; CAM.sel=null; camRender(); });
+  el.querySelector("#camFwd").addEventListener("click",()=>{ CAM.ch++; CAM.sel=null; camRender(); });
+  el.querySelectorAll("[data-cam]").forEach(b=>b.addEventListener("click",()=>{ CAM.sel=b.dataset.cam; CAM.keep=el.querySelector("#camScroll").scrollTop; camRender(); }));
+  el.querySelector("#camPlay").addEventListener("click",()=>camPlay(sel));
+  const sc=el.querySelector("#camScroll"); if(CAM.keep!=null){ sc.scrollTop=CAM.keep; CAM.keep=null; } else { const y=pos[Math.max(0,lv.indexOf(sel))][1]; sc.scrollTop=Math.max(0,y-sc.clientHeight*0.55); }
+  try{ bindFF && bindFF(); }catch{}
+}
+function camPick(items, n, geoOnly){ // primero lo fallado, luego lo no visto, luego el resto
+  const lo=SRS.lo||{}; let pool=activePool(items); if(geoOnly) pool=pool.filter(i=>ITEMS[i][9]!=null && GEO && GEO[ITEMS[i][9]]);
+  const bad=sample(pool.filter(i=>lo[i]!=null&&lo[i]<1),n,Math.random), neu=sample(pool.filter(i=>lo[i]==null),n,Math.random), ok=sample(pool.filter(i=>lo[i]>=1),n,Math.random);
+  return sample([...bad,...neu,...ok].slice(0,n),n,Math.random); }
+function camPlay(l){
+  if(l.t==="repaso"){ const lo=SRS.lo||{}; const ids=sample(activePool(BYBLOCK.C||[]).filter(i=>lo[i]!=null&&lo[i]<1),10,Math.random); if(!ids.length) return; camClose(true,true); S.view="libre"; startQuiz("barrio", ids); S.quiz.cam={id:"rep",name:l.name,sit:null}; return render(); }
+  if(l.t==="jefe"){ const ids=sample(activePool(l.items),Math.min(20,l.items.length),Math.random); camClose(true,true); S.view="libre"; startQuiz("barrio", ids); S.quiz.cam={id:l.id,name:l.name,sit:null}; return render(); }
+  // Parque: 4 del barrio y 4 «intrusas» de otras zonas (otra pareja de parques), para que no sea siempre la misma respuesta.
+  const own=camPick(l.items,4), pairs=new Set(own.map(i=>ITEMS[i][3]+"-"+ITEMS[i][4])), inSet=new Set(l.items);
+  const others=camPick((BYBLOCK.C||[]).filter(i=>!inSet.has(i) && !pairs.has(ITEMS[i][3]+"-"+ITEMS[i][4])),4);
+  const qids=sample([...own,...others],8,Math.random), sids=camPick(l.items,4,true), cq=cerBuild(l.items,3);
+  const extra={pts:0,n:0};
+  const goQuiz=()=>{ S.view="libre"; startQuiz("barrio", qids); S.quiz.cam={id:l.id,name:l.name,sit:extra.n?extra:null}; render(); };
+  const goCer=()=>{ if(cq.length) cerOpen({qs:cq,label:l.name,onEnd:(pts,n)=>{ extra.pts+=pts; extra.n+=n; goQuiz(); }}); else goQuiz(); };
+  camClose(true,true);
+  if(sids.length>=2 && window.L) sitOpen({ids:sids, label:l.name, next:cq.length?"qué tiene cerca cada calle":"parque principal y apoyo", onEnd:(pts,n)=>{ extra.pts+=pts; extra.n+=n; goCer(); }}); else goCer();
+}
+// ----- «¿Qué tiene más cerca?»: une cada calle con el monumento, museo, hospital o sitio CLOCK que tiene al lado -----
+let CER_PTS=null;
+function cerBuild(items, n){
+  if(!CER_PTS){ CER_PTS=[]; const seen=new Set(); for(const b of ["M","H","K"]) for(const i of BYBLOCK[b]||[]){ const it=ITEMS[i]; if(it[5]==null || it[7]) continue; const k=rnorm(it[1]); if(seen.has(k)) continue; seen.add(k); CER_PTS.push(i); } }
+  const dist=(a,b)=>Math.hypot((a[0]-b[0])*110540,(a[1]-b[1])*85400), out=[], used=new Set();
+  for(const id of camPick(items,items.length)){ if(out.length>=n) break; const ll=itemLL(ITEMS[id]); if(!ll) continue;
+    let best=null, bd=1e9; const far=[];
+    for(const c of CER_PTS){ const d=dist(ll,[ITEMS[c][5],ITEMS[c][6]]); if(d<bd){ bd=d; best=c; } if(d>800 && d<3000) far.push(c); }
+    if(best==null || bd>450 || used.has(best) || far.length<2) continue; used.add(best);
+    out.push({id, ok:best, d:Math.round(bd), opts:sample([best,...sample(far,2,Math.random)],3,Math.random)}); }
+  return out;
+}
+const CER={open:false,el:null,o:null,i:0,pts:0};
+function cerOpen(o){
+  CER.open=true; CER.o=o; CER.i=0; CER.pts=0; document.body.classList.add("radar-on");
+  const el=CER.el=document.createElement("div"); el.id="cer"; el.className="cer"; el.setAttribute("role","dialog"); el.setAttribute("aria-label","Qué tiene más cerca");
+  document.body.appendChild(el); cerRender();
+}
+function cerRender(ans){
+  const el=CER.el, o=CER.o, q=o.qs[CER.i], it=ITEMS[q.id];
+  el.innerHTML=`<div class="sit-top"><button class="sit-x" id="cerX" aria-label="Salir">✕</button><div class="sit-segs">${o.qs.map((_,k)=>`<i class="${k<CER.i?"ok":k===CER.i?"cur":""}"></i>`).join("")}</div><span class="sit-n num">${CER.i+1} / ${o.qs.length}</span></div>
+    <div class="cer-body"><div class="plaque" style="cursor:default"><span class="kind">${esc(o.label)}</span><span class="name">${esc(it[1])}</span></div>
+    <h3 class="cer-h">¿Qué tiene más cerca?</h3>
+    <div class="cer-opts">${q.opts.map((c,k)=>`<button class="cer-opt${ans!=null?(c===q.ok?" ok":k===ans?" ko":" dim"):""}" data-cer="${k}" ${ans!=null?"disabled":""}><b>${"ABC"[k]}</b><span>${esc(ITEMS[c][1])}<small>${esc(kindOf(ITEMS[c]))}</small></span></button>`).join("")}</div>
+    ${ans!=null?`<p class="cer-fb ${q.opts[ans]===q.ok?"ok":"ko"}">${q.opts[ans]===q.ok?"Correcto":"No"} · ${esc(ITEMS[q.ok][1])} está a unos ${q.d} m.</p><button class="btn" id="cerNext">${CER.i+1<o.qs.length?"Siguiente":"Seguir"}</button>`:""}</div>`;
+  el.querySelector("#cerX").addEventListener("click",()=>{ cerClose(); render(); });
+  el.querySelectorAll("[data-cer]").forEach(b=>b.addEventListener("click",()=>{ const k=+b.dataset.cer; if(q.opts[k]===q.ok) CER.pts++; if(navigator.vibrate){ try{ navigator.vibrate(q.opts[k]===q.ok?12:[20,40,20]); }catch{} } cerRender(k); }));
+  const nx=el.querySelector("#cerNext"); if(nx) nx.addEventListener("click",()=>{ CER.i++; if(CER.i<o.qs.length) return cerRender(); const cb=o.onEnd, pts=CER.pts, n=o.qs.length; cerClose(); cb(pts,n); });
+}
+function cerClose(){ CER.open=false; CER.el && CER.el.remove(); CER.el=null; document.body.classList.remove("radar-on"); }
+function camSummaryHTML(q){
+  const c=q.cam; if(!c.done){ c.done=true;
+    const qp=q.results.reduce((s,r)=>s+r.sc,0), tot=qp+(c.sit?c.sit.pts:0), n=q.results.length+(c.sit?c.sit.n:0), r=n?tot/n:0;
+    c.stars = r>=0.9?3:r>=0.75?2:r>=0.6?1:0; c.r=r;
+    if(c.id!=="rep" && SRS.loaded){ const cam={...camSaved()}; if(c.stars>(cam[c.id]||0)){ cam[c.id]=c.stars; SRS.cfg.cam=cam; srsSave(); } }
+    if(c.stars>=3) try{ confetti(); }catch{} }
+  return `<div class="cam-sum"><div class="cam-st big">${[0,1,2].map(k=>`<i class="${k<c.stars?"on":""}">★</i>`).join("")}</div>
+    <p><b>${esc(c.name)}</b> · ${Math.round(c.r*100)} %${c.sit?` (mapa y cercanía ${fmt(c.sit.pts)}/${c.sit.n})`:""}. ${c.id==="rep"?"Repaso hecho.":c.stars?"Nivel superado.":"Hace falta un 60 % para pasar. Repítelo cuando quieras."}</p>
+    <button class="btn" id="camBack">Volver al camino</button></div>`;
+}
+function camClose(fromPop, keepView){
+  if(!CAM.open) return; CAM.open=false; CAM.el && CAM.el.remove(); CAM.el=null;
+  document.body.classList.remove("radar-on");
+  if(fromPop!==true){ try{ if(history.state && history.state.cam) history.back(); }catch{} }
+  if(!keepView) render();
+}
+addEventListener("popstate",()=>{ if(CAM.open) camClose(true); });
+addEventListener("keydown",e=>{ if(e.key==="Escape" && CAM.open) camClose(); });
+// ======================= RECORRIDOS GUIADOS: ordenar la salida y elegir la ruta =======================
+// Dos modos con andamio para aprender recorridos sin tener que escribirlos enteros de memoria.
+const RG = { open:false, el:null, map:null, mode:null, q:null, n:0, pts:0, layers:[], raf:0, sel:[] };
+function rgKey(r, max){ // calles clave de una ruta: primera, última y las más largas, en su orden
+  const n=r.names.length; if(n<=max) return r.names.slice();
+  const idx=r.names.map((_,i)=>i).filter(i=>i>0&&i<n-1).sort((a,b)=>(r.nd?.[b]||0)-(r.nd?.[a]||0)).slice(0,max-2);
+  return [0,...idx.sort((a,b)=>a-b),n-1].map(i=>r.names[i]); }
+function rgOpen(mode){
+  if(!window.L || RG.open) return; if(BAR.state==="idle") loadBarrios();
+  RG.open=true; RG.mode=mode; RG.n=0; RG.pts=0; RG.layers=[]; RG.q=null;
+  document.body.classList.add("radar-on");
+  const el=RG.el=document.createElement("div"); el.id="rg"; el.className="sitlike"; el.setAttribute("role","dialog"); el.setAttribute("aria-label",mode==="ord"?"Ordenar la salida":"Elegir la ruta");
+  el.innerHTML=`<div class="sit-top"><button class="sit-x" id="rgX" aria-label="Salir">✕</button><div class="rg-ttl"><small>Recorridos · ${mode==="ord"?"Ordenar":"Elige la buena"}</small><b>${mode==="ord"?"Traza la salida":"¿Cuál es la más rápida?"}</b></div><span class="sit-n num" id="rgN"></span></div>
+    <div class="rg-body" id="rgBody"><p class="muted" style="text-align:center;margin:40px 0">Calculando el recorrido…</p></div>`;
+  document.body.appendChild(el);
+  el.querySelector("#rgX").addEventListener("click", ()=>rgClose());
+  try{ history.pushState({rg:1},""); }catch{}
+  rgNext();
+}
+function rgTrip(q){ const st=STATIONS[q.k];
+  return `<div class="rg-trip"><div><span class="rg-ic a"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17h13V8H3zM16 11h3l2 3v3h-5"/><circle cx="7" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg></span><p><small>Sales de</small><b>${esc(st.n)} · ${esc(st.a)}</b></p></div>
+    <div><span class="rg-ic b"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg></span><p><small>Aviso en</small><b>${esc(q.it[1])}</b></p></div></div>`; }
+async function rgNext(){
+  const body=$("#rgBody"); if(!body) return; cancelAnimationFrame(RG.raf);
+  if(RG.map){ try{ RG.map.remove(); }catch{} RG.map=null; }
+  body.innerHTML=`<p class="muted" style="text-align:center;margin:40px 0">Calculando el recorrido…</p>`; $("#rgN").textContent=RG.n?`${fmt(RG.pts)} / ${RG.n}`:"";
+  try{
+    await loadGeo(); let q=null;
+    for(let tries=0; tries<4 && !q; tries++){
+      const id=sample(routePool(),1,Math.random)[0], it=ITEMS[id], to=itemLL(it), k=it[3]; if(!to || Array.isArray(k)) continue;
+      const routes=await habitualRoutes(k,to); const main=routes[0]; if(!main || main.names.length<3) continue;
+      if(RG.mode==="ord"){
+        const key=rgKey(main,6), used=new Set(key.map(rnorm)), extra=[];
+        for(const r of routes.slice(1)) for(const nm of r.names) if(!used.has(rnorm(nm))){ used.add(rnorm(nm)); extra.push(nm); }
+        const near=sample((BAR.byId[BAR.of[id]]?.items||BYBLOCK.C).filter(x=>x!==id),6,Math.random).map(x=>ITEMS[x][1]);
+        for(const nm of near) if(extra.length<2 && !used.has(rnorm(nm))){ used.add(rnorm(nm)); extra.push(nm); }
+        q={id,it,k,to,main,routes,key,chips:sample([...key.slice(1),...sample(extra,2,Math.random)],99,Math.random)};
+      } else {
+        const st=STATIONS[k].ll, dx=to[1]-st[1], dy=to[0]-st[0], kx=Math.cos(st[0]*Math.PI/180), len=Math.hypot(dx*kx,dy)||1e-6;
+        const off=Math.max(0.008, len*0.4), nx=-dy/len, ny=dx*kx/len; // perpendicular, en grados
+        const mk=(f,s)=>[st[0]+dy*f+ny*off*s, st[1]+dx*f+nx*off*s/kx];
+        const det=(await pool([()=>osrmVia([st,mk(0.45,1),to]),()=>osrmVia([st,mk(0.55,-1),to])],2)).map(a=>a[0]).filter(r=>r && r.min>=main.min*1.12);
+        const alt=routes.slice(1).filter(r=>r.min>=main.min*1.12);
+        const wrong=[...det,...alt].slice(0,2); if(wrong.length<2) continue;
+        q={id,it,k,to,main,routes,opts:sample([{r:main,ok:true},...wrong.map(r=>({r,ok:false}))],3,Math.random)};
+      }
+    }
+    if(!q) throw new Error("sin ruta"); RG.q=q; RG.sel=[]; RG.done=false; if(RG.open) rgRender();
+  }catch(e){ if($("#rgBody")) $("#rgBody").innerHTML=`<div class="card"><p>No se ha podido calcular el recorrido. Hace falta conexión.</p><button class="btn" id="rgRetry">Reintentar</button></div>`; const b=$("#rgRetry"); if(b) b.addEventListener("click",rgNext); }
+}
+function rgMini(q, r, col){ // minimapa de una opción: las tres rutas en gris y la suya en color
+  const all=q.opts.flatMap(o=>o.r.line), la=all.map(p=>p[0]), lo=all.map(p=>p[1]), a0=Math.min(...la), a1=Math.max(...la), o0=Math.min(...lo), o1=Math.max(...lo);
+  const kx=Math.cos(a0*Math.PI/180), w=(o1-o0)*kx||1e-6, h=(a1-a0)||1e-6, s=Math.min(76/w,60/h), ox=(88-w*s)/2, oy=(72-h*s)/2;
+  const P=l=>l.filter((_,i)=>i%Math.ceil(l.length/60)===0||i===l.length-1).map(p=>`${(ox+(p[1]-o0)*kx*s).toFixed(1)},${(oy+(a1-p[0])*s).toFixed(1)}`).join(" ");
+  const st=STATIONS[q.k].ll, pt=p=>`cx="${(ox+(p[1]-o0)*kx*s).toFixed(1)}" cy="${(oy+(a1-p[0])*s).toFixed(1)}"`;
+  return `<svg viewBox="0 0 88 72" width="88" height="72" aria-hidden="true">${q.opts.filter(o=>o.r!==r).map(o=>`<polyline points="${P(o.r.line)}" fill="none" stroke="var(--line)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>`).join("")}<polyline points="${P(r.line)}" fill="none" stroke="${col}" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><circle ${pt(st)} r="4" fill="#C42A1C"/><circle ${pt(q.to)} r="4" fill="#E2B24E"/></svg>`; }
+function rgRender(){
+  const q=RG.q, body=$("#rgBody"); if(!q||!body) return; $("#rgN").textContent=RG.n?`${fmt(RG.pts)} / ${RG.n}`:"";
+  if(RG.mode==="ord"){
+    const n=q.key.length, sel=RG.sel;
+    body.innerHTML=rgTrip(q)+`<div class="rg-slots">${q.key.map((nm,i)=>{ const v=i===0?nm:sel[i-1];
+        return v?`<button class="rg-slot on${i===0?" fix":""}" ${i===0?"disabled":`data-rgs="${i-1}"`}><b>${i+1}</b><span>${esc(v)}</span>${i===0?"":"<i>✕</i>"}</button>`:`<div class="rg-slot"><b>${i+1}</b><span>${i-1===sel.length?"Toca la siguiente calle":""}</span></div>`; }).join("")}</div>
+      <div class="rg-chips">${q.chips.map((nm,i)=>`<button class="rg-chip" data-rgc="${i}" ${sel.includes(nm)?"disabled":""}>${esc(nm)}</button>`).join("")}</div>
+      <p class="muted" style="font-size:12.5px;margin:0">Calles, avenidas y puentes mezclados. ${q.chips.length-(n-1)} de las fichas no están en la ruta.</p>
+      <button class="btn" id="rgCheck" ${sel.length===n-1?"":"disabled"}>Comprobar</button>`;
+    body.querySelectorAll("[data-rgc]").forEach(b=>b.addEventListener("click",()=>{ if(RG.sel.length<n-1){ RG.sel.push(q.chips[+b.dataset.rgc]); rgRender(); } }));
+    body.querySelectorAll("[data-rgs]").forEach(b=>b.addEventListener("click",()=>{ RG.sel.splice(+b.dataset.rgs,1); rgRender(); }));
+    $("#rgCheck").addEventListener("click",()=>{ const hit=q.key.slice(1).filter((nm,i)=>rnorm(RG.sel[i]||"")===rnorm(nm)).length, tot=n-1; rgResult(hit===tot?1:hit>=tot-1?0.5:0, q.key.slice(1).map((nm,i)=>rnorm(RG.sel[i]||"")===rnorm(nm))); });
+  } else {
+    body.innerHTML=rgTrip(q)+`<div class="rg-opts">${q.opts.map((o,i)=>`<button class="rg-opt" data-rgo="${i}">${rgMini(q,o.r,"var(--ink)")}<span><b>Ruta ${"ABC"[i]}</b><small>${rgKey(o.r,5).map(esc).join(" › ")}</small></span></button>`).join("")}</div>
+      <p class="muted" style="font-size:12.5px;margin:0">Las tres son rutas reales y legales. Solo una es la más rápida desde la salida habitual.</p>`;
+    body.querySelectorAll("[data-rgo]").forEach(b=>b.addEventListener("click",()=>{ const i=+b.dataset.rgo; RG.pick=i; rgResult(q.opts[i].ok?1:0); }));
+  }
+}
+function rgResult(sc, marks){
+  const q=RG.q, body=$("#rgBody"); RG.n++; RG.pts+=sc; $("#rgN").textContent=`${fmt(RG.pts)} / ${RG.n}`;
+  if(S.db && S.pid && S.canWrite) mutateDay(today(), d=>{ const o=d.rg||{n:0,pts:0}; o.n++; o.pts+=sc; d.rg=o; });
+  const col = sc===1?"#1E9E5A":sc===0.5?"#D98A00":"#D23B3B", r=q.main;
+  let detail="";
+  if(RG.mode==="ord") detail=`<ol class="rg-steps">${q.key.map((nm,i)=>`<li class="${i===0||marks[i-1]?"ok":"ko"}"><b>${i+1}</b><span>${esc(nm)}${i>0&&!marks[i-1]&&RG.sel[i-1]?`<small>Pusiste: ${esc(RG.sel[i-1])}</small>`:""}</span></li>`).join("")}</ol>`;
+  else detail=`<div class="rg-opts done">${q.opts.map((o,i)=>`<div class="rg-opt ${o.ok?"ok":i===RG.pick?"ko":""}">${rgMini(q,o.r,o.ok?"#1E9E5A":i===RG.pick?"#D23B3B":"var(--muted)")}<span><b>Ruta ${"ABC"[i]} <em>${o.r.km.toLocaleString("es-ES",{maximumFractionDigits:1})} km · ${Math.round(o.r.min)} min${o.ok?"":` · +${Math.max(1,Math.round(o.r.min-q.main.min))} min`}</em></b><small>${rgKey(o.r,5).map(esc).join(" › ")}</small></span></div>`).join("")}</div>`;
+  body.innerHTML=`<div class="rg-mapw"><div id="rgMap"></div><span class="rg-verd" style="background:${col}">${sc===1?"¡Correcta!":sc===0.5?"Casi":"Fallo"}</span></div>
+    <div class="rg-card"><div class="spread"><b class="rg-h">${esc(PSHORT[q.k])} › ${esc(q.it[1])}</b><span class="muted" style="font-size:13px;white-space:nowrap">${r.km.toLocaleString("es-ES",{maximumFractionDigits:1})} km · ${Math.round(r.min)} min</span></div>${detail}
+      <p class="muted" style="font-size:12px;margin:8px 0 0">Completo: ${r.names.map(esc).join(" › ")}</p></div>
+    <div class="sit-end"><button class="btn ghost" id="rgOut">Salir</button><button class="btn" id="rgMore">Otro</button></div>`;
+  $("#rgOut").addEventListener("click",()=>rgClose()); $("#rgMore").addEventListener("click",rgNext);
+  rgDrawMap(q); if(navigator.vibrate){ try{ navigator.vibrate(sc===1?12:[20,40,20]); }catch{} }
+}
+function rgDrawMap(q){
+  const cs=getComputedStyle(document.body), fill=cs.getPropertyValue("--line").trim()||"#D3DAE1", edge=cs.getPropertyValue("--surface").trim()||"#fff";
+  const el=$("#rgMap"); el.style.background=cs.getPropertyValue("--surface-2").trim()||"#F5F7F9";
+  const m=RG.map=L.map(el,{zoomControl:false, attributionControl:false, zoomSnap:0.25});
+  const bb=L.latLngBounds(q.main.line); m.fitBounds(bb.pad(0.2));
+  if(BAR.state==="ready") for(const b of BAR.list) L.polygon(b.polys.map(p=>p.map(r=>r.map(([x,y])=>[y,x]))),{color:edge,weight:1.5,fillColor:fill,fillOpacity:1,interactive:false}).addTo(m);
+  // calles reales de alrededor, finas, para que se lea como un plano
+  let nst=0; if(GEO){ const B=bb.pad(0.6); for(const k in GEO){ const ln=GEO[k]; const p=ln[0]&&ln[0][0]; if(!p||!B.contains(p)) continue; L.polyline(ln,{color:edge,weight:1.6,opacity:1,interactive:false}).addTo(m); nst++; } } RG.nst=nst;
+  if(RG.mode==="pick") for(const o of q.opts) if(!o.ok) L.polyline(o.r.line,{color:"#8B98A5",weight:4,opacity:.7,dashArray:"2 8",interactive:false}).addTo(m);
+  L.polyline(q.main.line,{color:"#C42A1C",weight:11,opacity:.25,interactive:false}).addTo(m);
+  const main=L.polyline(q.main.line,{color:"#E2402E",weight:5,lineCap:"round",interactive:false}).addTo(m);
+  const dot=(ll,c)=>L.circleMarker(ll,{radius:8,color:"#fff",weight:3,fillColor:c,fillOpacity:1,interactive:false}).addTo(m);
+  dot(STATIONS[q.k].ll,"#C42A1C"); dot(q.to,"#E2B24E");
+  const truck=L.marker(q.main.line[0],{icon:L.divIcon({className:"rg-truck",html:'<svg viewBox="-17 -10 34 20" width="34" height="20"><rect x="-15" y="-8" width="30" height="16" rx="4" fill="#fff"/><rect x="-13" y="-6" width="26" height="12" rx="3" fill="#C42A1C"/><rect x="5" y="-5" width="6" height="10" rx="1.5" fill="#15212C"/><path d="M-11 -2h13M-11 2h13M-8 -2v4M-4 -2v4M0 -2v4" stroke="#E7ECF1" stroke-width="1.2"/></svg>',iconSize:[34,20],iconAnchor:[17,10]}),interactive:false}).addTo(m);
+  let reduce=false; try{ reduce=matchMedia("(prefers-reduced-motion: reduce)").matches; }catch{}
+  const line=q.main.line, cum=[0]; for(let i=1;i<line.length;i++) cum.push(cum[i-1]+Math.hypot((line[i][0]-line[i-1][0]),(line[i][1]-line[i-1][1])*0.77));
+  const tot=cum[cum.length-1]||1, pe=main.getElement&&main.getElement();
+  if(reduce){ truck.setLatLng(line[line.length-1]); return; }
+  let plen=0; if(pe&&pe.getTotalLength){ plen=pe.getTotalLength(); pe.style.strokeDasharray=plen; pe.style.strokeDashoffset=plen; }
+  const t0=performance.now(), dur=2600; let j=1;
+  const step=now=>{ if(!RG.map||RG.map!==m) return; let u=Math.min(1,(now-t0)/dur); u=u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2; const d=u*tot; while(j<cum.length-1&&cum[j]<d) j++;
+    const a=line[j-1], b=line[j], f=(d-cum[j-1])/((cum[j]-cum[j-1])||1), ll=[a[0]+(b[0]-a[0])*f, a[1]+(b[1]-a[1])*f]; truck.setLatLng(ll);
+    const pa=m.latLngToLayerPoint(a), pb=m.latLngToLayerPoint(b), te=truck.getElement(); if(te&&te.firstChild) te.firstChild.style.transform=`rotate(${Math.atan2(pb.y-pa.y,pb.x-pa.x)*180/Math.PI}deg)`;
+    if(pe&&plen) pe.style.strokeDashoffset=plen*(1-u); if(u<1) RG.raf=requestAnimationFrame(step); };
+  RG.raf=requestAnimationFrame(step);
+}
+function rgClose(fromPop){
+  if(!RG.open) return; RG.open=false; cancelAnimationFrame(RG.raf);
+  try{ RG.map && RG.map.remove(); }catch{} RG.map=null; RG.el && RG.el.remove(); RG.el=null;
+  document.body.classList.remove("radar-on");
+  if(fromPop!==true){ try{ if(history.state && history.state.rg) history.back(); }catch{} }
+  render();
+}
+addEventListener("popstate",()=>{ if(RG.open) rgClose(true); });
+addEventListener("keydown",e=>{ if(e.key==="Escape" && RG.open) rgClose(); });
+// ======================= SITUAR LA CALLE (mapa mudo de barrios) =======================
+// Sale el nombre de una calle y hay que tocar dónde está. Se mide la distancia a la calle entera:
+// menos de 100 m es acierto, menos de 300 m medio acierto. No toca el % de parques ni el repaso.
+const SIT = { open:false, el:null, map:null, ids:[], i:0, res:[], pin:null, layers:[], answered:false };
+const SIT_OK = 100, SIT_HALF = 300;
+function sitPool(){ const f=S.free, out=[]; for(const id of activePool(BYBLOCK.C||[])){ const it=ITEMS[id]; if(it[9]==null || !GEO || !GEO[it[9]]) continue; if(f.parks.size && !f.parks.has(it[3])) continue; out.push(id); } return out; }
+function sitDist(lat,lng,lines){ // metros hasta el punto más cercano del trazado
+  const kx=111320*Math.cos(lat*Math.PI/180), ky=110540; let best=1e12, bp=null;
+  for(const ln of lines){ if(ln.length===1){ const dx=(ln[0][1]-lng)*kx, dy=(ln[0][0]-lat)*ky, d=Math.hypot(dx,dy); if(d<best){ best=d; bp=ln[0]; } }
+    for(let k=0;k<ln.length-1;k++){ const ax=(ln[k][1]-lng)*kx, ay=(ln[k][0]-lat)*ky, bx=(ln[k+1][1]-lng)*kx, by=(ln[k+1][0]-lat)*ky;
+      const vx=bx-ax, vy=by-ay, L=vx*vx+vy*vy; let t=L?-(ax*vx+ay*vy)/L:0; t=Math.max(0,Math.min(1,t));
+      const px=ax+t*vx, py=ay+t*vy, d=Math.hypot(px,py); if(d<best){ best=d; bp=[lat+py/ky, lng+px/kx]; } } }
+  return {d:best, p:bp}; }
+function sitOpen(opts){
+  if(!window.L || SIT.open) return; SIT.opts=opts||null;
+  if(BAR.state==="idle") loadBarrios();
+  SIT.open=true; SIT.i=0; SIT.res=[]; SIT.ids=[]; SIT.answered=false; SIT.pin=null; SIT.layers=[];
+  document.body.classList.add("radar-on");
+  const el=SIT.el=document.createElement("div"); el.id="sit"; el.setAttribute("role","dialog"); el.setAttribute("aria-label","Situar la calle");
+  el.innerHTML=`<div class="sit-top"><button class="sit-x" id="sitX" aria-label="Salir">✕</button><div class="sit-segs" id="sitSegs"></div><span class="sit-n num" id="sitN"></span></div>
+    <div class="sit-q" id="sitQ"><div class="plaque"><span class="kind">¿Dónde está?</span><span class="name" id="sitName">Cargando…</span></div></div>
+    <div class="sit-mapw"><div id="sitMap"></div><div class="sit-hint" id="sitHint">Toca el mapa para marcar. Pellizca para acercar.</div></div>
+    <div class="sit-bot" id="sitBot"></div>`;
+  document.body.appendChild(el);
+  el.querySelector("#sitX").addEventListener("click", ()=>sitClose());
+  const cs=getComputedStyle(document.body), bg=cs.getPropertyValue("--surface-2").trim()||"#F5F7F9";
+  el.querySelector("#sitMap").style.background=bg;
+  const m=SIT.map=L.map("sitMap",{zoomControl:false, attributionControl:false, zoomSnap:0.25, minZoom:10.5, maxZoom:17}).setView([39.4699,-0.3763],12);
+  m.on("click",e=>{ if(SIT.answered || !SIT.ids.length) return; sitPin(e.latlng); });
+  try{ history.pushState({sit:1},""); }catch{}
+  sitWait();
+}
+function sitWait(){ if(!SIT.open) return;
+  if(BAR.state!=="ready" || !GEO){ if(BAR.state==="missing"){ $("#sitName").textContent="No se ha podido cargar el mapa"; return; } return void setTimeout(sitWait,150); }
+  const cs=getComputedStyle(document.body), fill=cs.getPropertyValue("--line").trim()||"#D3DAE1", edge=cs.getPropertyValue("--surface").trim()||"#fff";
+  for(const b of BAR.list) L.polygon(b.polys.map(p=>p.map(r=>r.map(([x,y])=>[y,x]))),{color:edge,weight:1.5,fillColor:fill,fillOpacity:1,interactive:false}).addTo(SIT.map);
+  SIT.ids = SIT.opts ? SIT.opts.ids.filter(i=>GEO[ITEMS[i][9]]) : sample(sitPool(),10,Math.random); if(!SIT.ids.length){ $("#sitName").textContent="No hay calles con esos parques"; return; }
+  sitShow();
+}
+function sitSegs(){ $("#sitSegs").innerHTML=SIT.ids.map((_,k)=>{ const r=SIT.res[k]; return `<i class="${r?(r.sc>=1?"ok":r.sc>0?"h":"ko"):k===SIT.i?"cur":""}"></i>`; }).join(""); $("#sitN").textContent=`${Math.min(SIT.i+1,SIT.ids.length)} / ${SIT.ids.length}`; }
+function sitClear(){ for(const l of SIT.layers){ try{ l.remove(); }catch{} } SIT.layers=[]; if(SIT.pin){ try{ SIT.pin.remove(); }catch{} SIT.pin=null; } }
+function sitShow(){
+  sitClear(); SIT.answered=false; const it=ITEMS[SIT.ids[SIT.i]];
+  $("#sitName").textContent=it[1]; $("#sitQ").className="sit-q"; $("#sitHint").hidden=false; sitSegs();
+  $("#sitBot").innerHTML=`<button class="btn" id="sitGo" disabled>Aquí</button>`;
+  $("#sitGo").addEventListener("click", sitCheck);
+  SIT.map.flyTo([39.4699,-0.3763],12,{duration:0.5});
+}
+function sitPin(ll){
+  const ic=L.divIcon({className:"sit-pin",html:'<svg viewBox="0 0 28 36" width="28" height="36"><path d="M14 35C6 24 2 19 2 13a12 12 0 1 1 24 0c0 6-4 11-12 22z" fill="#C42A1C" stroke="#fff" stroke-width="2"/><circle cx="14" cy="13" r="4.5" fill="#fff"/></svg>',iconSize:[28,36],iconAnchor:[14,35]});
+  if(SIT.pin) SIT.pin.setLatLng(ll); else SIT.pin=L.marker(ll,{icon:ic,interactive:false,keyboard:false}).addTo(SIT.map);
+  const b=$("#sitGo"); if(b) b.disabled=false; $("#sitHint").hidden=true;
+  if(navigator.vibrate){ try{ navigator.vibrate(8); }catch{} }
+}
+function sitCheck(){
+  if(SIT.answered || !SIT.pin) return; SIT.answered=true;
+  const id=SIT.ids[SIT.i], it=ITEMS[id], lines=GEO[it[9]], ll=SIT.pin.getLatLng(), r=sitDist(ll.lat,ll.lng,lines), d=Math.round(r.d);
+  const sc = d<SIT_OK ? 1 : d<SIT_HALF ? 0.5 : 0; SIT.res.push({id,sc,d});
+  const col = sc===1?"#1E9E5A":sc===0.5?"#D98A00":"#D23B3B", m=SIT.map;
+  SIT.layers.push(L.polyline(lines,{color:"#1E9E5A",weight:7,opacity:1,lineCap:"round",className:"sit-street",interactive:false}).addTo(m));
+  SIT.layers.push(L.polyline([[ll.lat,ll.lng],r.p],{color:"#15212C",weight:2,dashArray:"5 6",interactive:false}).addTo(m));
+  SIT.layers.push(L.marker([(ll.lat+r.p[0])/2,(ll.lng+r.p[1])/2],{icon:L.divIcon({className:"sit-dist",html:`<span>${d>=1000?(d/1000).toLocaleString("es-ES",{maximumFractionDigits:1})+" km":d+" m"}</span>`,iconSize:[0,0]}),interactive:false}).addTo(m));
+  const bb=L.latLngBounds(lines.flat()).extend(ll); m.flyToBounds(bb.pad(0.45),{maxZoom:16,duration:0.7});
+  const bar=BAR.byId[BAR.of[id]], last=SIT.i+1>=SIT.ids.length;
+  $("#sitQ").className="sit-q done"; sitSegs();
+  $("#sitBot").innerHTML=`<div class="sit-res" style="--c:${col}"><span class="qic">${sc===1?"✓":sc===0.5?"½":"✕"}</span><div><b>${sc===1?"Acierto":sc===0.5?"Medio acierto":"Fallo"} · ${d>=1000?(d/1000).toLocaleString("es-ES",{maximumFractionDigits:1})+" km":d+" m"}</b><small>${bar?esc(bar.name)+" · ":""}${ansHTML(it)}</small></div></div><button class="btn" id="sitNext">${last?"Ver resultado":"Siguiente"}</button>`;
+  $("#sitNext").addEventListener("click", ()=>{ SIT.i++; if(SIT.i>=SIT.ids.length) sitEnd(); else sitShow(); });
+  if(navigator.vibrate){ try{ navigator.vibrate(sc===1?12:[20,40,20]); }catch{} }
+}
+function sitEnd(){
+  sitClear(); SIT.map.flyTo([39.4699,-0.3763],12,{duration:0.5}); const pts=SIT.res.reduce((s,r)=>s+r.sc,0), n=SIT.res.length, med=SIT.res.map(r=>r.d).sort((a,b)=>a-b)[Math.floor(n/2)];
+  if(S.db && S.pid && S.canWrite) mutateDay(today(), d=>{ const o=d.si||{n:0,pts:0}; o.n+=n; o.pts+=pts; d.si=o; });
+  if(SIT.opts){ const cb=SIT.opts.onEnd; $("#sitQ").className="sit-q end"; $("#sitName").textContent=`${fmt(pts)} de ${n}`; $("#sitQ").querySelector(".kind").textContent=SIT.opts.label||"Situar"; $("#sitHint").hidden=true; sitSegs();
+    $("#sitBot").innerHTML=`<div class="sit-sum"><p style="margin:0">Mapa hecho. Ahora, ${esc(SIT.opts.next||"parque principal y apoyo")} en <b>${esc(SIT.opts.label||"este nivel")}</b>.</p></div><button class="btn" id="sitCont">Seguir</button>`;
+    $("#sitCont").addEventListener("click",()=>{ SIT.opts=null; sitClose(false,true); cb(pts,n); }); return; }
+  try{ const best=+(localStorage.getItem("cbl.sitBest")||0); if(pts>best) localStorage.setItem("cbl.sitBest",String(pts)); }catch{}
+  $("#sitQ").className="sit-q end"; $("#sitName").textContent=`${fmt(pts)} de ${n}`; $("#sitQ").querySelector(".kind").textContent="Situar la calle";
+  $("#sitHint").hidden=true; sitSegs();
+  const worst=SIT.res.filter(r=>r.sc<1).sort((a,b)=>b.d-a.d).slice(0,5);
+  $("#sitBot").innerHTML=`<div class="sit-sum"><p>Distancia típica: <b>${med>=1000?(med/1000).toLocaleString("es-ES",{maximumFractionDigits:1})+" km":med+" m"}</b>. Acierto a menos de ${SIT_OK} m, medio a menos de ${SIT_HALF} m.</p>${worst.length?`<div class="sit-worst">${worst.map(r=>`<span><b>${esc(ITEMS[r.id][1])}</b><i>${r.d>=1000?(r.d/1000).toLocaleString("es-ES",{maximumFractionDigits:1})+" km":r.d+" m"}</i></span>`).join("")}</div>`:`<p><b>Todas clavadas.</b></p>`}</div>
+    <div class="sit-end"><button class="btn ghost" id="sitOut">Salir</button><button class="btn" id="sitAgain">Otra tanda</button></div>`;
+  $("#sitOut").addEventListener("click", ()=>sitClose());
+  $("#sitAgain").addEventListener("click", ()=>{ SIT.i=0; SIT.res=[]; SIT.ids=sample(sitPool(),10,Math.random); $("#sitQ").querySelector(".kind").textContent="¿Dónde está?"; sitShow(); });
+  if(pts>=n*0.8) try{ confetti(); }catch{}
+}
+function sitClose(fromPop, quiet){
+  if(!SIT.open) return; SIT.open=false; SIT.opts=null;
+  try{ SIT.map && SIT.map.remove(); }catch{} SIT.map=null; SIT.el && SIT.el.remove(); SIT.el=null;
+  document.body.classList.remove("radar-on");
+  if(fromPop!==true){ try{ if(history.state && history.state.sit) history.back(); }catch{} }
+  if(!quiet) render();
+}
+addEventListener("popstate",()=>{ if(SIT.open) sitClose(true); });
+addEventListener("keydown",e=>{ if(e.key==="Escape" && SIT.open) sitClose(); });
 // ======================= RADAR DE BARRIOS (mapa a pantalla completa) =======================
 const RAD = { map:null, el:null, sel:null, who:"me", tab:"bad", layers:null, streetL:null, polys:{}, focusId:null, open:false };
 const radHeat = acc => { const t=Math.max(0,Math.min(1,(acc-0.5)/0.45)); // 50 % rojo neón → 72 % ámbar → 95 % verde neón
@@ -2522,8 +3053,8 @@ function radStat(b){
   let a=0, sum=0, n=b.items.length; for(const p of playerList()){ const L=levelOf(b.items, BAR.lo[p.id]); a+=L.a; sum+=L.acc*L.a; }
   return {n, a, acc:a?sum/a:0, cov:0, lvl:0, grp:true};
 }
-function radarOpen(){
-  if(!window.L) return;
+function radarOpen(who){
+  if(!window.L) return; RAD.who = who==="kings" ? "kings" : "me";
   if(BAR.state==="idle") loadBarrios();
   if(S.pid && SRS.loaded) BAR.lo[S.pid]=SRS.lo; loadAllLo(false);
   RAD.open=true; RAD.sel=null; RAD.focusId=null;
@@ -2531,13 +3062,14 @@ function radarOpen(){
   const el=RAD.el=document.createElement("div"); el.id="radar"; el.setAttribute("role","dialog"); el.setAttribute("aria-label","Mapa de barrios");
   el.innerHTML=`<div id="radMap"></div><div class="rad-vign"></div>
     <div class="rad-top"><button class="rad-x" id="radX" aria-label="Cerrar">✕</button><div class="rad-ttl"><b>Mapa de barrios</b><span>Toca uno para ver sus calles</span></div>
-      <div class="rad-seg" role="group"><button data-radw="me" aria-pressed="true">Tú</button><button data-radw="grp" aria-pressed="false">Grupo</button></div></div>
+      <div class="rad-seg" role="group"><button data-radw="me" aria-pressed="true">Tú</button><button data-radw="grp" aria-pressed="false">Grupo</button><button data-radw="kings" aria-pressed="false">Reyes</button></div></div>
     <div class="rad-kpi" id="radKpi"></div>
     <div class="rad-leg"><span>50 %</span><i></i><span>95 %</span></div>
     <div class="rad-sheet" id="radSheet" hidden></div>
     <div class="rad-load" id="radLoad">Cargando barrios…</div>`;
   document.body.appendChild(el);
   el.querySelector("#radX").addEventListener("click", radarClose);
+  el.querySelectorAll("[data-radw]").forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.radw===RAD.who)));
   el.querySelectorAll("[data-radw]").forEach(b=>b.addEventListener("click",()=>{ RAD.who=b.dataset.radw; el.querySelectorAll("[data-radw]").forEach(x=>x.setAttribute("aria-pressed",String(x===b))); radarPaint(); if(RAD.sel) radarSheet(); }));
   const m=RAD.map=L.map("radMap",{zoomControl:false, attributionControl:true, preferCanvas:false, zoomSnap:0.25}).setView([39.4699,-0.3763],12.5);
   // Mapa base de OpenStreetMap (sin clave), oscurecido con un filtro para que pegue con el resto.
@@ -2560,18 +3092,20 @@ function radarPaint(){
   const ld=$("#radLoad");
   if(BAR.state!=="ready"){ if(ld) ld.hidden=false; return; } if(ld) ld.hidden=true;
   if(RAD.layers) RAD.layers.remove(); RAD.layers=L.layerGroup().addTo(m); RAD.polys={};
-  let A=0, S1=0, best=null, worst=null; const all=[];
+  let A=0, S1=0, best=null, worst=null; const all=[], kc={};
   for(const b of BAR.list){
-    const st=radStat(b), has=st.a>=5, col=has?radHeat(st.acc):"#5C6B7D", isSel=RAD.sel===b.id;
+    const KG = RAD.who==="kings" ? kingOf(b.items) : null; if(KG) kc[KG.pid]=(kc[KG.pid]||0)+1;
+    const st=radStat(b), has = RAD.who==="kings" ? !!KG : st.a>=5, col = RAD.who==="kings" ? (KG?colorOf(KG.pid):"#5C6B7D") : has?radHeat(st.acc):"#5C6B7D", isSel=RAD.sel===b.id;
     const ll=b.polys.map(p=>p.map(r=>r.map(([x,y])=>[y,x])));
-    const pg=L.polygon(ll,{className:"rad-poly"+(isSel?" sel":"")+(has?"":" empty"),color:isSel?"#FFFFFF":col,weight:isSel?2.4:1,opacity:has?.9:.35,fillColor:col,fillOpacity:has?(RAD.sel&&!isSel?.12:.34):.04,dashArray:has?null:"3 4"}).addTo(RAD.layers);
+    const pg=L.polygon(ll,{className:"rad-poly"+(isSel?" sel":"")+(has?"":" empty"),color:isSel?"#FFFFFF":col,weight:isSel?2.4:1,opacity:has?.9:.35,fillColor:col,fillOpacity:has?(RAD.sel&&!isSel?.12:RAD.who==="kings"?.25+.5*Math.max(0,Math.min(1,(KG.L.acc-.6)/.4)):.34):.04,dashArray:has?null:"3 4"}).addTo(RAD.layers);
     if(isSel) pg.getElement && setTimeout(()=>{ const e=pg.getElement(); if(e) e.style.filter=`drop-shadow(0 0 8px ${col})`; },0);
     pg.on("click",e=>{ e.originalEvent._radHit=1; if(RAD.sel===b.id){ return; } radarSelect(b.id); });
     RAD.polys[b.id]=pg; all.push(...ll[0][0]);
     if(has){ A+=st.a; S1+=st.acc*st.a; if(st.a>=8){ if(!best||st.acc>best[1]) best=[b,st.acc]; if(!worst||st.acc<worst[1]) worst=[b,st.acc]; } }
   }
-  const k=$("#radKpi");
-  if(k) k.innerHTML=`<div><small>${RAD.who==="me"?"Tu acierto":"Acierto del grupo"}</small><b>${A?Math.round(100*S1/A):"–"}<em>%</em></b></div>${worst?`<button data-radgo="${esc(worst[0].id)}"><small>Peor barrio</small><span style="color:${radHeat(worst[1])}">${esc(worst[0].name)} · ${Math.round(worst[1]*100)} %</span></button>`:""}${best?`<button data-radgo="${esc(best[0].id)}"><small>Mejor barrio</small><span style="color:${radHeat(best[1])}">${esc(best[0].name)} · ${Math.round(best[1]*100)} %</span></button>`:""}`;
+  const k=$("#radKpi"); const lg=RAD.el&&RAD.el.querySelector(".rad-leg"); if(lg) lg.hidden = RAD.who==="kings";
+  if(k && RAD.who==="kings") k.innerHTML=playerList().map(p=>`<div class="rad-king"><small>${avatar(p.id)} ${esc(p.alias)}</small><b style="color:${colorOf(p.id)}">${kc[p.id]||0}<em> barrios</em></b></div>`).join("");
+  else if(k) k.innerHTML=`<div><small>${RAD.who==="me"?"Tu acierto":"Acierto del grupo"}</small><b>${A?Math.round(100*S1/A):"–"}<em>%</em></b></div>${worst?`<button data-radgo="${esc(worst[0].id)}"><small>Peor barrio</small><span style="color:${radHeat(worst[1])}">${esc(worst[0].name)} · ${Math.round(worst[1]*100)} %</span></button>`:""}${best?`<button data-radgo="${esc(best[0].id)}"><small>Mejor barrio</small><span style="color:${radHeat(best[1])}">${esc(best[0].name)} · ${Math.round(best[1]*100)} %</span></button>`:""}`;
   k && k.querySelectorAll("[data-radgo]").forEach(b=>b.addEventListener("click",()=>radarSelect(b.dataset.radgo)));
   if(!RAD.fitted && all.length){ m.fitBounds(L.latLngBounds(all),{padding:[20,20]}); RAD.fitted=true; }
   radarStreets();
@@ -2606,7 +3140,7 @@ function radarSheet(){
   for(const id of b.items) groups[radState(id)].push(id);
   if(!RAD.tab) RAD.tab = groups.bad.length?"bad":groups.half.length?"half":groups.ok.length?"ok":"new";
   const acc=st.a?st.acc:0, col=st.a>=5?radHeat(acc):"#6B7A8C", K=kingOf(b.items);
-  const per = RAD.who==="grp" ? playerList().map(p=>({p,L:levelOf(b.items,BAR.lo[p.id])})).filter(x=>x.L.a).sort((a,b)=>b.L.acc-a.L.acc) : [];
+  const per = RAD.who!=="me" ? playerList().map(p=>({p,L:levelOf(b.items,BAR.lo[p.id])})).filter(x=>x.L.a).sort((a,b)=>b.L.acc-a.L.acc) : [];
   const T=[["bad","Fallos"],["half","Medias"],["ok","Aciertos"],["new","Sin ver"]];
   sh.innerHTML=`<div class="rad-bar"><button class="rad-grip" id="radGrip" aria-label="Arrastra para cambiar el tamaño"></button><button class="rad-sz" id="radSz" aria-label="${RAD.size==="mini"?"Mostrar":"Minimizar"}">${RAD.size==="mini"?"▴":"▾"}</button></div>
     <div class="rad-head"><div class="rad-ring" style="--p:${Math.round(acc*100)};--c:${col}"><b>${st.a?Math.round(acc*100):"–"}</b><small>${st.a?"%":""}</small></div>
@@ -2686,7 +3220,7 @@ function quizHTML(){
   if(q.i>=q.ids.length) return summaryHTML();
   const id = q.ids[q.i], it = ITEMS[id];
   const multi = Array.isArray(it[3]), hasA = !multi && it[4]>=0;
-  const title = q.mode==="boss"?"Jefe final":q.mode==="aviso"?"Modo aviso":q.mode==="daily"?"Reto del día":q.mode==="fails"?"Repaso de fallos":q.mode==="fav"?"Favoritas":q.mode==="srs"?"Repaso":q.mode==="duel"?"Duelo 1 vs 1":q.mode==="barrio"?"Práctica de barrio":q.mode==="surv"?"Supervivencia":"Entreno libre";
+  const title = q.mode==="boss"?"Jefe final":q.mode==="aviso"?"Modo aviso":q.mode==="daily"?"Reto del día":q.mode==="fails"?"Repaso de fallos":q.mode==="fav"?"Favoritas":q.mode==="srs"?"Repaso":q.mode==="duel"?(S.duelsById[q.duel]?.t?"Duelo a tres":"Duelo 1 vs 1"):q.mode==="barrio"?(q.cam?"El camino · "+q.cam.name:"Práctica de barrio"):q.mode==="surv"?"Supervivencia":"Entreno libre";
   const got = q.results.reduce((s,r)=>s+r.sc,0);
   const canFav = SRS.loaded && S.pid, fv = canFav && isFav(id);
   const pFav = fv?" fav":"", pAttr = canFav?`data-fav="${id}" role="button" aria-pressed="${fv}" title="Toca el cartel para guardarla en favoritas"`:"", pMark = canFav?`<span class="favmark" aria-hidden="true">${fv?"★":"☆"}</span>`:"";
@@ -2696,7 +3230,7 @@ function quizHTML(){
     ? `<div class="qtop">${xBtn}<div class="qmeta" style="flex:1;margin:0"><span>${title} · récord ${q.prev||0}</span><span class="qpts">Racha ${q.results.filter(r=>r.sc===1).length}</span></div></div>`
     : `<div class="qtop">${xBtn}${segs}</div><div class="qmeta"><span>${title} · ${Math.min(q.i+1,q.ids.length)} de ${q.ids.length}</span><span class="qpts num">${fmt(got+(q.bonus||0))} pts${COMBO_MODES.has(q.mode)&&q.combo>=3?`<span class="combo${q.combo>=10?" hot":""}">🔥 ${q.combo}${comboMult(q.combo)>1?` · ×${String(comboMult(q.combo)).replace(".",",")}`:""}</span>`:""}</span></div>`;
   h += `
-    ${q.mode==="aviso"?`<div class="plaque${pFav}" ${pAttr}>${pMark}<span class="kind aviso-kind">Aviso 112 · ${esc(avisoText(id))}</span><span class="name">${esc(it[1])}</span>${q.answered?`<span class="info">${esc(it[0]==="C"?"Calle":kindOf(it))}</span>`:""}</div>`:`<div class="plaque${pFav}" ${pAttr}>${pMark}<span class="kind">${esc(kindOf(it))}</span><span class="name">${esc(it[1])}</span>${it[2]&&it[2]!=="null"&&!"PKS".includes(it[0])&&(q.mode==="daily"||(S.free.addr&&!(q.mode==="free"&&S.free.blocks.has("R")&&!S.free.blocks.has("E")&&(BYBLOCK.R||[]).includes(id)))||q.answered)?`<span class="info">${esc(it[2])}</span>`:""}</div>`}`;
+    ${q.mode==="aviso"?`<div class="plaque${pFav}" ${pAttr}>${pMark}<span class="kind aviso-kind">Aviso 112 · ${esc(avisoText(id))}</span><span class="name">${esc(it[1])}</span>${q.answered?`<span class="info">${esc(it[0]==="C"?"Calle":kindOf(it))}</span>`:""}</div>`:`<div class="plaque${pFav}" ${pAttr}>${pMark}<span class="kind">${esc(kindOf(it))}</span><span class="name">${esc(it[1])}</span>${it[2]&&it[2]!=="null"&&!"PKS".includes(it[0])&&((q.mode==="daily"&&today()<T2_FROM)||(S.free.addr&&!(q.mode==="free"&&S.free.blocks.has("R")&&!S.free.blocks.has("E")&&(BYBLOCK.R||[]).includes(id)))||q.answered)?`<span class="info">${esc(it[2])}</span>`:""}</div>`}`;
   if(q.mode!=="aviso") h += `<div class="qspacer"></div>`;
   const isS = it[0]==="S";
   const btns = (row) => (isS?SZONES:PARKS).map((_,i)=>{
@@ -2786,7 +3320,7 @@ function summaryHTML(){
   let h = `<div class="card"><div class="eyebrow">${q.mode==="boss"?"Jefe final terminado":q.mode==="aviso"?"Guardia terminada":q.mode==="daily"?"Reto del día terminado":q.mode==="srs"?"Repaso terminado":q.mode==="duel"?"Duelo terminado":"Tanda terminada"}</div>
     <div class="hero-score" style="margin-top:6px"><span class="num">${fmt(tot)}</span><span class="muted">/ ${q.ids.length}${q.mode==="daily"?" · "+fmtT(myDays()[today()]?.dy?.ms||0):q.mode==="boss"?" · "+fmtT(myDays()[today()]?.jf?.ms||0):q.mode==="aviso"?" · "+fmtT(q.tms||0):""}</span></div>${q.mode==="aviso"&&q.locs?.length?(()=>{ const ds=q.locs; const cl=ds.filter(d=>d<=150).length; const med=ds.slice().sort((a,b)=>a-b)[Math.floor(ds.length/2)]; return `<p style="margin:8px 0 0">En el mapa: <b>${cl}</b> clavado${cl===1?"":"s"} de ${ds.length} · error típico <b>${fmtDist(med)}</b>${q.ids.length>ds.length?` · ${q.ids.length-ds.length} sin situar`:""}</p>`; })():""}
     ${q.bonus?`<p style="margin:8px 0 0">🔥 Mejor combo: <b>${q.best}</b> seguidas · <b>+${fmt(q.bonus)}</b> puntos extra para la liga.</p>`:""}
-    ${q.mode==="srs"?`<p class="muted" style="margin:8px 0 0">Mañana te tocan ${srsForecast(1)} tarjetas.</p>`:""}${q.mode==="duel"?duelSummary(q):""}
+    ${q.mode==="srs"?`<p class="muted" style="margin:8px 0 0">Mañana te tocan ${srsForecast(1)} tarjetas.</p>`:""}${q.mode==="duel"?duelSummary(q):""}${q.cam?camSummaryHTML(q):""}
     <div class="sumbar"><button class="btn ghost" id="closeQ">Cerrar</button>${q.mode==="daily"?`<button class="btn" id="seeRank">Ver la clasificación</button>`:q.mode==="srs"?(srsDueCount()?`<button class="btn" id="again">Seguir repasando</button>`:""):q.mode==="duel"||q.mode==="boss"?"":`<button class="btn" id="again">${q.mode==="aviso"?"Otra guardia":"Otra tanda"}</button>`}</div></div>`;
   if(q.learnedN) h += `<div class="card" style="display:flex;align-items:center;gap:12px"><span style="font-size:30px">🎓</span><div><b style="font-size:18px">${q.learnedN} aprendida${q.learnedN===1?"":"s"} en esta tanda</b><div class="muted" style="font-size:13px">Salen de tu repaso. Llevas ${(SRS.cfg.L?.n||0).toLocaleString("es-ES")} en total.</div></div></div>`;
   { const last=new Map(); for(const r of q.results) last.set(r.id, r.sc); const all=[...last].map(([id,sc])=>({id,sc}));
@@ -2964,7 +3498,7 @@ function bindView(){
   on("#frOpen", ()=>{ S.frOpen=!S.frOpen; render(); });
   on("#radOpen", radarOpen);
   document.querySelectorAll("[data-rtile]").forEach(b=>b.addEventListener("click",()=>{ const k=b.dataset.rtile;
-    if(k==="map") return radarOpen(); if(k==="rutas") return setView("rutas");
+    if(k==="map") return radarOpen(); if(k==="kings") return radarOpen("kings"); if(k==="rutas") return setView("rutas");
     if(k==="beasts"){ S.beastOpen=!S.beastOpen; render(); if(S.beastOpen) setTimeout(()=>{ const c=$("#bcar"); if(c) c.closest(".card").scrollIntoView({behavior:"smooth",block:"start"}); },50); return; }
     if(k==="fav"){ const c=$("#favCard"); if(c) c.scrollIntoView({behavior:"smooth",block:"start"}); } }));
   document.querySelectorAll("[data-goprog]").forEach(b=>b.addEventListener("click",()=>{ S.rankMode="prog"; setView("rank"); }));
@@ -3017,10 +3551,18 @@ function bindView(){
   if(S.view==="libre" && !S.quiz) bindClockMap();
   if(S.view==="fallos" && !S.quiz) bindSearch();
   on("#quitQ", ()=>{ const q=S.quiz; if(q.mode==="surv" && q.results.length && S.db && S.pid) mutateDay(today(), d=>addSurv(d, q.results.length)); S.quiz=null; render(); });
+  on("#kingsFull", ()=>radarOpen("kings"));
+  on("#rgOrd", ()=>rgOpen("ord")); on("#rgPick", ()=>rgOpen("pick"));
+  on("#trioGo", ()=>{ const b=$("#trioGo"); if(b) b.disabled=true; trioCreate(); });
+  document.querySelectorAll("[data-tplay]").forEach(b=>b.addEventListener("click",()=>duelPlay(b.dataset.tplay)));
+  document.querySelectorAll("[data-tdet]").forEach(d=>d.addEventListener("toggle",()=>{ const b=d.querySelector(".ddet-b"); if(d.open && !b.dataset.f){ const D=S.duelsById[d.dataset.tdet]; if(D){ b.innerHTML=trioDetailHTML(D); b.dataset.f=1; } } }));
+  on("#startSit", ()=>{ loadGeo(); sitOpen(); });
   on("#startSurv", ()=>{ if(!S.pid && S.db && S.canWrite) return askWho(); startQuiz("surv", sample(activePool(BYBLOCK.C), 400, Math.random)); });
   document.querySelectorAll("[data-sort]").forEach(b=>b.addEventListener("click",()=>{ S.rankSort=b.dataset.sort; render(); }));
   const mf=$("#msgForm"); if(mf) mf.addEventListener("submit", e=>{ e.preventDefault(); const v=$("#msgIn").value.trim().slice(0,80); mutateDay(today(), d=>{ if(d.dy) d.dy.msg=v; }); render(); });
   on("#closeQ", ()=>{ S.quiz=null; render(); });
+  on("#camBack", ()=>{ S.quiz=null; S.view="hoy"; render(); camOpen(); });
+  on("#camOpen", ()=>camOpen());
   on("#startBoss", ()=>{ if(!S.pid && S.db && S.canWrite) return askWho(); const ids=bossIds(today()); if(ids.length) startQuiz("boss", ids); });
   on("#startAviso", ()=>{ if(!S.pid && S.db && S.canWrite) return askWho(); startQuiz("aviso", avisoIds()); });
   on("#again", ()=>{ const m=S.quiz.mode; S.quiz=null; if(m==="fav") return startFav(); if(m==="aviso") return startQuiz("aviso", avisoIds()); if(m==="surv") return startQuiz("surv", sample(activePool(BYBLOCK.C), 400, Math.random)); if(m==="srs") return startSrs(); if(m==="fails"){ const s=[...pendingFails()]; if(s.length) return startQuiz("fails", sample(s,Math.min(20,s.length),Math.random)); render(); } else { const pool=freePool(); startQuiz("free", sample(pool, Math.min(S.free.n,pool.length), Math.random)); } });
@@ -3124,7 +3666,7 @@ addEventListener("unhandledrejection",()=>{});
 setTimeout(()=>{ if(!ITEMS.length) crashUI("La app está tardando en arrancar (la conexión va lenta o el móvil la había dejado dormida)."); }, 9000);
 applyColors();
 fetch("data.json?v="+DATA_V).then(r=>r.json()).then(data=>{
-  ITEMS = data.items; BYBLOCK = {}; DATA_BASE = data.base || ITEMS.length;
+  ITEMS = data.items; BYBLOCK = {}; DATA_BASE = data.base || ITEMS.length; T2_BASE = data.t2base || ITEMS.length;
   ITEMS.forEach((it,i)=>{ (BYBLOCK[it[0]] ||= []).push(i); });
   BYBLOCK.R = (data.key||[]).filter(i=>ITEMS[i]);
   render();
