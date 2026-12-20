@@ -472,7 +472,7 @@ body.radar-on nav.tabs{display:none}
 .rg-mapw.small{height:26vh;min-height:170px}
 .rg-body{max-width:760px!important}
 .rg-mapw{position:relative;height:44vh;min-height:260px;border-radius:16px;overflow:hidden;border:1px solid var(--line);flex:none}
-#rg .rg-tiles.dk{filter:invert(1) hue-rotate(185deg) brightness(.78) contrast(1.1) saturate(.4)}
+#rg .rg-tiles{filter:grayscale(1) brightness(1.07) contrast(.9)}
 #rg .leaflet-control-attribution{font-size:10px;opacity:.75}
 #rgMap{position:absolute;inset:0}#rg .leaflet-container{background:transparent}
 .rg-verd{position:absolute;right:10px;top:10px;z-index:500;color:#fff;font-family:var(--display);font-weight:700;font-size:17px;padding:5px 12px;border-radius:12px}
@@ -2951,10 +2951,10 @@ function rgResult(sc, marks){
   $("#rgOut").addEventListener("click",()=>rgClose()); $("#rgMore").addEventListener("click",rgNext);
   rgDrawMap(q); if(navigator.vibrate){ try{ navigator.vibrate(sc===1?12:[20,40,20]); }catch{} }
 }
-function rgBase(m){ // mapa real con nombres (como el mapa de barrios); en oscuro, las teselas se invierten
+function rgBase(m){ // mapa real con nombres, en gris y blanco (también con el tema oscuro)
   const dark=((getComputedStyle(document.body).getPropertyValue("--bg").trim().toLowerCase())||"#eceff2")<"#8";
-  m.getContainer().style.background=dark?"#18212A":"#E8ECEF";
-  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,className:dark?"rg-tiles dk":"rg-tiles",attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'}).addTo(m);
+  m.getContainer().style.background="#ECEEF0";
+  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,className:"rg-tiles",attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'}).addTo(m);
 }
 function rgSituMap(q){ // mapa mudo con el parque y el destino, sin la ruta, mientras ordenas
   if(RG.map){ try{ RG.map.remove(); }catch{} RG.map=null; } const el=$("#rgMap"); if(!el) return;
