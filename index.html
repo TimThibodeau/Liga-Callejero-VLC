@@ -461,7 +461,7 @@ body.radar-on nav.tabs{display:none}
 .rg-chips{display:flex;flex-wrap:wrap;gap:8px}
 .rg-chip{padding:10px 12px;border-radius:12px;border:0;background:var(--ink);color:var(--bg);font:inherit;font-weight:600;font-size:14px;box-shadow:0 3px 0 rgba(0,0,0,.35);transition:transform .08s}
 .rg-chip:active{transform:translateY(2px)}.rg-chip:disabled{opacity:.25;box-shadow:none}
-.rg-body>.btn{width:100%;min-height:52px;font-size:19px;position:sticky;bottom:0;flex:none}.rg-body>.sit-end{position:sticky;bottom:0;background:var(--bg);padding-top:6px}.rg-body>.sit-end .btn{min-height:52px;font-size:18px}
+.rg-body>.btn{width:100%;min-height:52px;font-size:19px;flex:none;margin-bottom:8px}.rg-body>.sit-end{position:sticky;bottom:0;background:var(--bg);padding-top:6px}.rg-body>.sit-end .btn{min-height:52px;font-size:18px}
 .rg-opts{display:flex;flex-direction:column;gap:8px}
 .rg-opt{display:flex;gap:12px;align-items:center;text-align:left;background:var(--surface);border:2px solid var(--line);border-radius:16px;padding:8px 10px;font:inherit;color:var(--ink);width:100%;box-sizing:border-box}
 .rg-opt svg{border-radius:10px;background:var(--surface-2);flex:none}.rg-opt span{min-width:0;flex:1}
@@ -469,7 +469,9 @@ body.radar-on nav.tabs{display:none}
 .rg-opt small{display:block;font-size:13px;color:var(--muted);line-height:1.25}
 .rg-opt.ok{border-color:#1E9E5A}.rg-opt.ko{border-color:#D23B3B}
 .rg-opts.done .rg-opt{padding:6px 8px}
-.rg-mapw{position:relative;height:38vh;min-height:230px;border-radius:16px;overflow:hidden;border:1px solid var(--line);flex:none}
+.rg-mapw.small{height:26vh;min-height:170px}
+.rg-body{max-width:760px!important}
+.rg-mapw{position:relative;height:44vh;min-height:260px;border-radius:16px;overflow:hidden;border:1px solid var(--line);flex:none}
 #rgMap{position:absolute;inset:0}#rg .leaflet-container{background:transparent}
 .rg-verd{position:absolute;right:10px;top:10px;z-index:500;color:#fff;font-family:var(--display);font-weight:700;font-size:17px;padding:5px 12px;border-radius:12px}
 .rg-truck svg{transform-origin:50% 50%;filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))}
@@ -756,6 +758,18 @@ body.radar-on nav.tabs{display:none}
 .vs-intro .vs-img{animation:slamI .45s cubic-bezier(.2,1.4,.4,1) .55s both,vsPulseI 2.4s ease-in-out 1s infinite}
 @keyframes slamI{from{transform:translate(-50%,-50%) scale(3.2);opacity:0}to{transform:translate(-50%,-50%) scale(1);opacity:1}}
 .vs3{border-radius:26px;overflow:hidden;background:#101722;border:3px solid #1F2B3B;box-shadow:0 16px 36px rgba(0,0,0,.28);display:flex;flex-direction:column}
+.tri-vs{position:relative;height:250px;overflow:hidden;isolation:isolate}
+.tri-bg{position:absolute;inset:-40%;background:conic-gradient(from -60deg at 50% 52%,var(--a) 0 120deg,var(--b) 120deg 240deg,var(--c) 240deg 360deg);filter:saturate(1.05) brightness(.92)}
+.tri-bg::after{content:"";position:absolute;inset:0;background:conic-gradient(from -60deg at 50% 52%,#fff 0 1.2deg,transparent 1.2deg 120deg,#fff 120deg 121.2deg,transparent 121.2deg 240deg,#fff 240deg 241.2deg,transparent 241.2deg),radial-gradient(circle at 50% 52%,rgba(255,255,255,.18),transparent 45%);opacity:.85}
+.tri-f{position:absolute;z-index:2;transition:transform .35s cubic-bezier(.2,.8,.2,1)}.tri-f .ff{filter:drop-shadow(0 12px 10px rgba(0,0,0,.45));pointer-events:none}
+.tri-clip{position:absolute;inset:0;z-index:2;clip-path:polygon(50% 52%,calc(50% - 450px) calc(52% - 260px),calc(50% + 450px) calc(52% - 260px));pointer-events:none}
+.tri-f.top{left:50%;top:-6px;translate:-50% 0}
+.tri-f.bl{left:-44px;bottom:-96px;rotate:30deg;transform-origin:50% 100%}
+.tri-f.br{right:-44px;bottom:-96px;rotate:-30deg;transform-origin:50% 100%}.tri-f.br .fig{transform:scaleX(-1)}
+.tri-emb{position:absolute;left:50%;top:60%;translate:-50% -50%;height:42%;width:auto;z-index:3;filter:drop-shadow(0 6px 10px rgba(0,0,0,.45));font-size:64px}
+.tri-t{position:absolute;z-index:4}.tri-t.top{left:50%;top:8px;translate:-150px 0}.tri-t.bl{left:8px;top:96px}.tri-t.br{right:8px;top:96px}
+.vs3.tri:hover .tri-f.top{transform:translateY(5px)}.vs3.tri:hover .tri-f.bl{transform:translateX(6px)}.vs3.tri:hover .tri-f.br{transform:translateX(-6px)}
+.tri-body{padding:12px 14px 4px;color:#E7ECF1}.tri-body .tri-open{border-top-color:#2C3946}.tri-body .tri-who>span{color:#9AA7B3}.tri-body .ddet summary{color:#9AA7B3}.tri-body .dqn{color:#E7ECF1}.tri-body .dqr.diff{background:rgba(255,255,255,.07)}
 .tri-stage{display:flex;align-items:flex-end;gap:8px;margin-top:12px;padding:14px 12px 0;border-radius:16px;background:linear-gradient(160deg,#1B2733,#0F151B);overflow:hidden}
 .tri-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0;color:#E7ECF1;animation:triUp .5s cubic-bezier(.2,.9,.3,1.2) both}
 .tri-col.p2{animation-delay:.1s}.tri-col.p3{animation-delay:.2s}
@@ -764,9 +778,9 @@ body.radar-on nav.tabs{display:none}
 .tri-bar{width:100%;border-radius:12px 12px 0 0;display:flex;flex-direction:column;align-items:center;padding-top:8px;color:#fff;margin-top:4px}
 .tri-bar span{font-family:var(--display);font-weight:700;font-size:28px;line-height:1}.tri-col.p1 .tri-bar span{font-size:34px}.tri-bar em{font-style:normal;font-size:11px;font-weight:600;opacity:.9}
 .tri-fig .ff{pointer-events:none}
-.tri-go{margin:0;min-height:44px;padding:0 18px;font-size:17px;width:auto}
 .tri-open{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line);flex-wrap:wrap}
-.tri-who{display:flex;gap:10px}.tri-who span{display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:600;color:var(--muted)}.tri-who span.ok{color:var(--good)}
+.tri-who{display:flex;gap:14px;flex-wrap:wrap}.tri-who>span{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--muted)}.tri-who>span.ok{color:var(--good)}
+.tri-who em{font-style:normal}
 .dqr.tri{grid-template-columns:1fr 46px 46px 46px}
 .vs-stage{position:relative;height:146px;overflow:hidden;isolation:isolate}
 .vs-stage.big{height:min(72vh,520px);border-radius:28px}
@@ -1934,8 +1948,8 @@ function duelsHTML(){
   const rest=mine.filter(D=>!todo.includes(D)), since=dayStart(addDays(today(),-1));
   let recent=rest.filter(D=>(D.c||0)>=since).slice(0,10); if(!recent.length && rest[0]) recent=[rest[0]];
   if(todo.length) h+=`<div class="card"><div class="eyebrow" style="margin-bottom:6px">Te toca jugar</div><div class="dlist">${todo.map(duelRow).join("")}</div></div>`;
-  h+=trioHTML();
   if(S.pid && ps.length) h+=`<div class="vslist">${ps.map(arenaHTML).join("")}</div>`;
+  h+=trioHTML();
   if(recent.length) h+=`<div class="card"><div class="eyebrow" style="margin-bottom:6px">${recent.length===1&&(recent[0].c||0)<since?"Tu último duelo":"Ayer y hoy"}</div><div class="dlist">${recent.map(duelRow).join("")}</div></div>`;
   h+=`<p class="muted" style="font-size:12.5px;text-align:center;margin:0">Gana quien más puntos haga. Si empatáis, es empate: el tiempo solo se enseña.</p>`;
   return h;
@@ -1959,16 +1973,22 @@ function trioDetailHTML(D){
     return `<div class="dqr tri${diff?" diff":""}"><span class="dqn">${esc(it[1])}</span>${v.map(ic).join("")}</div>`; }).join("");
   return `<div class="dqr tri dqh"><span class="dqn"></span>${ss.map(x=>`<b style="color:${colorOf(x.pid)}">${esc(aliasOf(x.pid))}</b>`).join("")}</div>${rows}`;
 }
+function trioStage(a,b,c){ // triángulo: tú arriba, los otros dos en las esquinas de abajo
+  return `<div class="tri-vs" style="--a:${colorOf(a)};--b:${colorOf(b)};--c:${colorOf(c)}"><div class="tri-bg"></div>
+    ${Array.from({length:9},(_,k)=>`<i class="vs-sp" style="--x:${8+k*11}%;--d:${(k*0.37)%2.2}s;--s:${1.6+(k%3)*0.5}s"></i>`).join("")}
+    <div class="tri-clip"><div class="tri-f top">${ffSlot(a,176,true)}</div></div><div class="tri-f bl">${ffSlot(c,150,true)}</div><div class="tri-f br">${ffSlot(b,150,true)}</div>
+    ${FF_IMG?`<img class="tri-emb" src="vs.webp?v=${APP_V}" width="360" height="399" alt="" draggable="false">`:`<div class="vs-word tri-emb" aria-hidden="true">VS</div>`}
+    <span class="vs-tag tri-t top">${avatar(a)}Tú</span><span class="vs-tag tri-t bl">${avatar(c)}${esc(aliasOf(c))}</span><span class="vs-tag b tri-t br">${esc(aliasOf(b))}${avatar(b)}</span></div>`; }
 function trioHTML(){
   const others=playerList().filter(p=>p.id!==S.pid); if(!S.pid || others.length<2) return "";
   const mine=(S.trios||[]).filter(D=>duelSide(D)), open=mine.filter(D=>!trioRank(D)), done=mine.filter(D=>trioRank(D)).slice(0,2);
-  let h=`<div class="card tri"><div class="spread"><div><div class="eyebrow">Batalla a tres</div><h3 style="font-size:26px">Duelo a tres</h3></div>${open.length?"":`<button class="vs-btn tri-go" id="trioGo">¡A tres!</button>`}</div>
-    <p class="muted" style="margin:4px 0 0;font-size:14px">20 preguntas como las del reto, las mismas para ${esc(aliasOf(S.pid))}, ${others.slice(0,2).map(p=>esc(p.alias)).join(" y ")}. Cada uno juega cuando quiera.</p>`;
+  let h=`<div class="vs3 tri">${trioStage(S.pid,others[0].id,others[1].id)}<div class="tri-body"><div class="spread"><div><div class="eyebrow" style="color:#9AA7B3">Batalla a tres</div><h3 style="font-size:26px;color:#fff">Duelo a tres</h3></div></div>
+    <p style="margin:4px 0 0;font-size:14px;color:#9AA7B3">20 preguntas como las del reto, las mismas para los tres. Cada uno juega cuando quiera.</p>`;
   for(const D of open){ const side=duelSide(D), me=D[side], ss=trioSides(D);
-    h+=`<div class="tri-open"><div class="tri-who">${ss.map(x=>`<span class="${x.r?.done?"ok":""}">${avatar(x.pid)}${x.r?.done?"✓":x.r?.ans?.length?`${x.r.ans.length}/${D.n}`:"…"}</span>`).join("")}</div>
+    h+=`<div class="tri-open"><div class="tri-who">${ss.map(x=>`<span class="${x.r?.done?"ok":""}">${avatar(x.pid)}<em>${esc(aliasOf(x.pid))} · ${x.r?.done?"hecho ✓":x.r?.ans?.length?`${x.r.ans.length}/${D.n}`:"pendiente"}</em></span>`).join("")}</div>
       ${me?.done?`<span class="muted" style="font-size:13px">Tu nota: ${fmt(me.pts)}. Falta${ss.filter(x=>!x.r?.done).length>1?"n":""} ${ss.filter(x=>!x.r?.done).map(x=>esc(aliasOf(x.pid))).join(" y ")}.</span>`:`<button class="btn small" data-tplay="${esc(D.id)}">${me?.ans?.length?`Seguir ${me.ans.length}/${D.n}`:"Jugar"}</button>`}</div>`; }
   for(const D of done) h+=`${trioPodium(D)}<details class="ddet" data-tdet="${esc(D.id)}"><summary>Ver pregunta a pregunta · ${ago(D.c||0)}</summary><div class="ddet-b"></div></details>`;
-  return h+`</div>`;
+  return h+`</div>${open.length?"":`<button class="vs-btn" id="trioGo">¡Duelo a tres!</button>`}</div>`;
 }
 function duelRow(D){
   const side=duelSide(D), me=side?D[side]:null, oside=side==="ra"?"rb":"ra", rivalId=side?(side==="ra"?D.b:D.a):null, rv=side?D[oside]:null;
@@ -2681,6 +2701,18 @@ function drawHeat(){
   if(all.length) m.fitBounds(L.latLngBounds(all),{padding:[10,10],animate:false});
 }
 
+// ======================= MAPA MUDO: barrios y todas las calles, sin un solo nombre =======================
+let MUTE_MAJ=null;
+function muteBase(m){
+  const cs=getComputedStyle(document.body), dark=(cs.getPropertyValue("--bg").trim().toLowerCase()||"#eceff2")<"#8", fill=dark?"#243240":"#E2E7EC", edge=dark?"#3A4B5C":"#C3CDD6", st=dark?"#5E7286":"#FFFFFF", stM=dark?"#8CA0B3":"#FFFFFF";
+  m.getContainer().style.background=dark?"#18212A":"#F5F7F9";
+  if(BAR.state==="ready") for(const b of BAR.list) L.polygon(b.polys.map(p=>p.map(r=>r.map(([x,y])=>[y,x]))),{color:edge,weight:1,fillColor:fill,fillOpacity:1,interactive:false}).addTo(m);
+  if(!GEO) return;
+  if(!MUTE_MAJ){ MUTE_MAJ=new Set(); for(const it of ITEMS) if(it[9]!=null && /^(AV|GV|PS|PG|CTRA|RDA|PONT|PTE|BV|AUTOVIA|TRAMO)\b/.test(it[1])) MUTE_MAJ.add(String(it[9])); }
+  if(!m.getPane("calles")){ m.createPane("calles").style.zIndex=410; m.getPane("calles").style.pointerEvents="none"; }
+  const cv=L.canvas({pane:"calles",padding:0.5});
+  for(const k in GEO){ const maj=MUTE_MAJ.has(k); L.polyline(GEO[k],{renderer:cv,pane:"calles",color:maj?stM:st,weight:maj?3.2:1.3,opacity:1,interactive:false,lineCap:"round"}).addTo(m); }
+}
 // ======================= EL CAMINO (niveles, fuera del ranking) =======================
 // Un capítulo por distrito, del centro a las pedanías; un nivel por barrio y un jefe al final de cada capítulo.
 // Cada nivel mezcla situar en el mapa y parque principal/apoyo. Lo que ya dominas se da por superado.
@@ -2885,16 +2917,17 @@ function rgRender(){
   const q=RG.q, body=$("#rgBody"); if(!q||!body) return; $("#rgN").textContent=RG.n?`${fmt(RG.pts)} / ${RG.n}`:"";
   if(RG.mode==="ord"){
     const n=q.key.length, sel=RG.sel;
-    body.innerHTML=rgTrip(q)+`<div class="rg-slots">${q.key.map((nm,i)=>{ const v=i===0?nm:sel[i-1];
+    body.innerHTML=rgTrip(q)+`<div class="rg-mapw small"><div id="rgMap"></div></div><div class="rg-slots">${q.key.map((nm,i)=>{ const v=i===0?nm:sel[i-1];
         return v?`<button class="rg-slot on${i===0?" fix":""}" ${i===0?"disabled":`data-rgs="${i-1}"`}><b>${i+1}</b><span>${esc(v)}</span>${i===0?"":"<i>✕</i>"}</button>`:`<div class="rg-slot"><b>${i+1}</b><span>${i-1===sel.length?"Toca la siguiente calle":""}</span></div>`; }).join("")}</div>
       <div class="rg-chips">${q.chips.map((nm,i)=>`<button class="rg-chip" data-rgc="${i}" ${sel.includes(nm)?"disabled":""}>${esc(nm)}</button>`).join("")}</div>
       <p class="muted" style="font-size:12.5px;margin:0">Calles, avenidas y puentes mezclados. ${q.chips.length-(n-1)} de las fichas no están en la ruta.</p>
       <button class="btn" id="rgCheck" ${sel.length===n-1?"":"disabled"}>Comprobar</button>`;
     body.querySelectorAll("[data-rgc]").forEach(b=>b.addEventListener("click",()=>{ if(RG.sel.length<n-1){ RG.sel.push(q.chips[+b.dataset.rgc]); rgRender(); } }));
     body.querySelectorAll("[data-rgs]").forEach(b=>b.addEventListener("click",()=>{ RG.sel.splice(+b.dataset.rgs,1); rgRender(); }));
-    $("#rgCheck").addEventListener("click",()=>{ const hit=q.key.slice(1).filter((nm,i)=>rnorm(RG.sel[i]||"")===rnorm(nm)).length, tot=n-1; rgResult(hit===tot?1:hit>=tot-1?0.5:0, q.key.slice(1).map((nm,i)=>rnorm(RG.sel[i]||"")===rnorm(nm))); });
+    rgSituMap(q);
+    $("#rgCheck").addEventListener("click",()=>{ if(RG.map){ try{ RG.map.remove(); }catch{} RG.map=null; } const hit=q.key.slice(1).filter((nm,i)=>rnorm(RG.sel[i]||"")===rnorm(nm)).length, tot=n-1; rgResult(hit===tot?1:hit>=tot-1?0.5:0, q.key.slice(1).map((nm,i)=>rnorm(RG.sel[i]||"")===rnorm(nm))); });
   } else {
-    body.innerHTML=rgTrip(q)+`<div class="rg-opts">${q.opts.map((o,i)=>`<button class="rg-opt" data-rgo="${i}">${rgMini(q,o.r,"var(--ink)")}<span><b>Ruta ${"ABC"[i]}</b><small>${rgKey(o.r,5).map(esc).join(" › ")}</small></span></button>`).join("")}</div>
+    body.innerHTML=rgTrip(q)+`<div class="rg-opts">${q.opts.map((o,i)=>`<button class="rg-opt" data-rgo="${i}">${rgMini(q,o.r,"var(--ink)")}<span><b>Ruta ${"ABC"[i]}</b><small>${o.r.names.map(esc).join(" › ")}</small></span></button>`).join("")}</div>
       <p class="muted" style="font-size:12.5px;margin:0">Las tres son rutas reales y legales. Solo una es la más rápida desde la salida habitual.</p>`;
     body.querySelectorAll("[data-rgo]").forEach(b=>b.addEventListener("click",()=>{ const i=+b.dataset.rgo; RG.pick=i; rgResult(q.opts[i].ok?1:0); }));
   }
@@ -2905,7 +2938,7 @@ function rgResult(sc, marks){
   const col = sc===1?"#1E9E5A":sc===0.5?"#D98A00":"#D23B3B", r=q.main;
   let detail="";
   if(RG.mode==="ord") detail=`<ol class="rg-steps">${q.key.map((nm,i)=>`<li class="${i===0||marks[i-1]?"ok":"ko"}"><b>${i+1}</b><span>${esc(nm)}${i>0&&!marks[i-1]&&RG.sel[i-1]?`<small>Pusiste: ${esc(RG.sel[i-1])}</small>`:""}</span></li>`).join("")}</ol>`;
-  else detail=`<div class="rg-opts done">${q.opts.map((o,i)=>`<div class="rg-opt ${o.ok?"ok":i===RG.pick?"ko":""}">${rgMini(q,o.r,o.ok?"#1E9E5A":i===RG.pick?"#D23B3B":"var(--muted)")}<span><b>Ruta ${"ABC"[i]} <em>${o.r.km.toLocaleString("es-ES",{maximumFractionDigits:1})} km · ${Math.round(o.r.min)} min${o.ok?"":` · +${Math.max(1,Math.round(o.r.min-q.main.min))} min`}</em></b><small>${rgKey(o.r,5).map(esc).join(" › ")}</small></span></div>`).join("")}</div>`;
+  else detail=`<div class="rg-opts done">${q.opts.map((o,i)=>`<div class="rg-opt ${o.ok?"ok":i===RG.pick?"ko":""}">${rgMini(q,o.r,o.ok?"#1E9E5A":i===RG.pick?"#D23B3B":"var(--muted)")}<span><b>Ruta ${"ABC"[i]} <em>${o.r.km.toLocaleString("es-ES",{maximumFractionDigits:1})} km · ${Math.round(o.r.min)} min${o.ok?"":` · +${Math.max(1,Math.round(o.r.min-q.main.min))} min`}</em></b><small>${o.r.names.map(esc).join(" › ")}</small></span></div>`).join("")}</div>`;
   body.innerHTML=`<div class="rg-mapw"><div id="rgMap"></div><span class="rg-verd" style="background:${col}">${sc===1?"¡Correcta!":sc===0.5?"Casi":"Fallo"}</span></div>
     <div class="rg-card"><div class="spread"><b class="rg-h">${esc(PSHORT[q.k])} › ${esc(q.it[1])}</b><span class="muted" style="font-size:13px;white-space:nowrap">${r.km.toLocaleString("es-ES",{maximumFractionDigits:1})} km · ${Math.round(r.min)} min</span></div>${detail}
       <p class="muted" style="font-size:12px;margin:8px 0 0">Completo: ${r.names.map(esc).join(" › ")}</p></div>
@@ -2913,18 +2946,21 @@ function rgResult(sc, marks){
   $("#rgOut").addEventListener("click",()=>rgClose()); $("#rgMore").addEventListener("click",rgNext);
   rgDrawMap(q); if(navigator.vibrate){ try{ navigator.vibrate(sc===1?12:[20,40,20]); }catch{} }
 }
+function rgSituMap(q){ // mapa mudo con el parque y el destino, sin la ruta, mientras ordenas
+  if(RG.map){ try{ RG.map.remove(); }catch{} RG.map=null; } const el=$("#rgMap"); if(!el) return;
+  const m=RG.map=L.map(el,{zoomControl:false, attributionControl:false, zoomSnap:0.25, maxZoom:18}); m.fitBounds(L.latLngBounds([STATIONS[q.k].ll,q.to]).pad(0.25)); L.control.zoom({position:"bottomright"}).addTo(m);
+  muteBase(m); m.createPane("marca").style.zIndex=450;
+  const dot=(ll,c)=>L.circleMarker(ll,{pane:"marca",radius:8,color:"#fff",weight:3,fillColor:c,fillOpacity:1,interactive:false}).addTo(m); dot(STATIONS[q.k].ll,"#C42A1C"); dot(q.to,"#E2B24E");
+}
 function rgDrawMap(q){
-  const cs=getComputedStyle(document.body), fill=cs.getPropertyValue("--line").trim()||"#D3DAE1", edge=cs.getPropertyValue("--surface").trim()||"#fff";
-  const el=$("#rgMap"); el.style.background=cs.getPropertyValue("--surface-2").trim()||"#F5F7F9";
-  const m=RG.map=L.map(el,{zoomControl:false, attributionControl:false, zoomSnap:0.25});
-  const bb=L.latLngBounds(q.main.line); m.fitBounds(bb.pad(0.2));
-  if(BAR.state==="ready") for(const b of BAR.list) L.polygon(b.polys.map(p=>p.map(r=>r.map(([x,y])=>[y,x]))),{color:edge,weight:1.5,fillColor:fill,fillOpacity:1,interactive:false}).addTo(m);
-  // calles reales de alrededor, finas, para que se lea como un plano
-  let nst=0; if(GEO){ const B=bb.pad(0.6); for(const k in GEO){ const ln=GEO[k]; const p=ln[0]&&ln[0][0]; if(!p||!B.contains(p)) continue; L.polyline(ln,{color:edge,weight:1.6,opacity:1,interactive:false}).addTo(m); nst++; } } RG.nst=nst;
-  if(RG.mode==="pick") for(const o of q.opts) if(!o.ok) L.polyline(o.r.line,{color:"#8B98A5",weight:4,opacity:.7,dashArray:"2 8",interactive:false}).addTo(m);
-  L.polyline(q.main.line,{color:"#C42A1C",weight:11,opacity:.25,interactive:false}).addTo(m);
-  const main=L.polyline(q.main.line,{color:"#E2402E",weight:5,lineCap:"round",interactive:false}).addTo(m);
-  const dot=(ll,c)=>L.circleMarker(ll,{radius:8,color:"#fff",weight:3,fillColor:c,fillOpacity:1,interactive:false}).addTo(m);
+  const el=$("#rgMap");
+  const m=RG.map=L.map(el,{zoomControl:false, attributionControl:false, zoomSnap:0.25, maxZoom:18});
+  const bb=L.latLngBounds(q.main.line); m.fitBounds(bb.pad(0.2)); L.control.zoom({position:"bottomright"}).addTo(m);
+  muteBase(m); m.createPane("marca").style.zIndex=450; m.getPane("marca").style.pointerEvents="none";
+  if(RG.mode==="pick") for(const o of q.opts) if(!o.ok) L.polyline(o.r.line,{pane:"marca",color:"#7C5CC4",weight:4,opacity:.85,dashArray:"2 8",interactive:false}).addTo(m);
+  L.polyline(q.main.line,{pane:"marca",color:"#C42A1C",weight:11,opacity:.25,interactive:false}).addTo(m);
+  const main=L.polyline(q.main.line,{pane:"marca",color:"#E2402E",weight:5,lineCap:"round",interactive:false}).addTo(m);
+  const dot=(ll,c)=>L.circleMarker(ll,{pane:"marca",radius:8,color:"#fff",weight:3,fillColor:c,fillOpacity:1,interactive:false}).addTo(m);
   dot(STATIONS[q.k].ll,"#C42A1C"); dot(q.to,"#E2B24E");
   const truck=L.marker(q.main.line[0],{icon:L.divIcon({className:"rg-truck",html:'<svg viewBox="-17 -10 34 20" width="34" height="20"><rect x="-15" y="-8" width="30" height="16" rx="4" fill="#fff"/><rect x="-13" y="-6" width="26" height="12" rx="3" fill="#C42A1C"/><rect x="5" y="-5" width="6" height="10" rx="1.5" fill="#15212C"/><path d="M-11 -2h13M-11 2h13M-8 -2v4M-4 -2v4M0 -2v4" stroke="#E7ECF1" stroke-width="1.2"/></svg>',iconSize:[34,20],iconAnchor:[17,10]}),interactive:false}).addTo(m);
   let reduce=false; try{ reduce=matchMedia("(prefers-reduced-motion: reduce)").matches; }catch{}
@@ -2969,21 +3005,21 @@ function sitOpen(opts){
   const el=SIT.el=document.createElement("div"); el.id="sit"; el.setAttribute("role","dialog"); el.setAttribute("aria-label","Situar la calle");
   el.innerHTML=`<div class="sit-top"><button class="sit-x" id="sitX" aria-label="Salir">✕</button><div class="sit-segs" id="sitSegs"></div><span class="sit-n num" id="sitN"></span></div>
     <div class="sit-q" id="sitQ"><div class="plaque"><span class="kind">¿Dónde está?</span><span class="name" id="sitName">Cargando…</span></div></div>
-    <div class="sit-mapw"><div id="sitMap"></div><div class="sit-hint" id="sitHint">Toca el mapa para marcar. Pellizca para acercar.</div></div>
+    <div class="sit-mapw"><div id="sitMap"></div><div class="sit-hint" id="sitHint">Mapa mudo: calles sin nombre. Toca para marcar; acerca con dos dedos o la rueda.</div></div>
     <div class="sit-bot" id="sitBot"></div>`;
   document.body.appendChild(el);
   el.querySelector("#sitX").addEventListener("click", ()=>sitClose());
   const cs=getComputedStyle(document.body), bg=cs.getPropertyValue("--surface-2").trim()||"#F5F7F9";
   el.querySelector("#sitMap").style.background=bg;
-  const m=SIT.map=L.map("sitMap",{zoomControl:false, attributionControl:false, zoomSnap:0.25, minZoom:10.5, maxZoom:17}).setView([39.4699,-0.3763],12);
+  const m=SIT.map=L.map("sitMap",{zoomControl:false, attributionControl:false, zoomSnap:0.25, minZoom:10.5, maxZoom:18}).setView([39.4699,-0.3763],13);
+  L.control.zoom({position:"topright"}).addTo(m);
   m.on("click",e=>{ if(SIT.answered || !SIT.ids.length) return; sitPin(e.latlng); });
   try{ history.pushState({sit:1},""); }catch{}
   sitWait();
 }
 function sitWait(){ if(!SIT.open) return;
   if(BAR.state!=="ready" || !GEO){ if(BAR.state==="missing"){ $("#sitName").textContent="No se ha podido cargar el mapa"; return; } return void setTimeout(sitWait,150); }
-  const cs=getComputedStyle(document.body), fill=cs.getPropertyValue("--line").trim()||"#D3DAE1", edge=cs.getPropertyValue("--surface").trim()||"#fff";
-  for(const b of BAR.list) L.polygon(b.polys.map(p=>p.map(r=>r.map(([x,y])=>[y,x]))),{color:edge,weight:1.5,fillColor:fill,fillOpacity:1,interactive:false}).addTo(SIT.map);
+  muteBase(SIT.map);
   SIT.ids = SIT.opts ? SIT.opts.ids.filter(i=>GEO[ITEMS[i][9]]) : sample(sitPool(),10,Math.random); if(!SIT.ids.length){ $("#sitName").textContent="No hay calles con esos parques"; return; }
   sitShow();
 }
@@ -2994,7 +3030,7 @@ function sitShow(){
   $("#sitName").textContent=it[1]; $("#sitQ").className="sit-q"; $("#sitHint").hidden=false; sitSegs();
   $("#sitBot").innerHTML=`<button class="btn" id="sitGo" disabled>Aquí</button>`;
   $("#sitGo").addEventListener("click", sitCheck);
-  SIT.map.flyTo([39.4699,-0.3763],12,{duration:0.5});
+  SIT.map.flyTo([39.4699,-0.3763],13,{duration:0.5});
 }
 function sitPin(ll){
   const ic=L.divIcon({className:"sit-pin",html:'<svg viewBox="0 0 28 36" width="28" height="36"><path d="M14 35C6 24 2 19 2 13a12 12 0 1 1 24 0c0 6-4 11-12 22z" fill="#C42A1C" stroke="#fff" stroke-width="2"/><circle cx="14" cy="13" r="4.5" fill="#fff"/></svg>',iconSize:[28,36],iconAnchor:[14,35]});
@@ -3007,8 +3043,9 @@ function sitCheck(){
   const id=SIT.ids[SIT.i], it=ITEMS[id], lines=GEO[it[9]], ll=SIT.pin.getLatLng(), r=sitDist(ll.lat,ll.lng,lines), d=Math.round(r.d);
   const sc = d<SIT_OK ? 1 : d<SIT_HALF ? 0.5 : 0; SIT.res.push({id,sc,d});
   const col = sc===1?"#1E9E5A":sc===0.5?"#D98A00":"#D23B3B", m=SIT.map;
-  SIT.layers.push(L.polyline(lines,{color:"#1E9E5A",weight:7,opacity:1,lineCap:"round",className:"sit-street",interactive:false}).addTo(m));
-  SIT.layers.push(L.polyline([[ll.lat,ll.lng],r.p],{color:"#15212C",weight:2,dashArray:"5 6",interactive:false}).addTo(m));
+  if(!m.getPane("marca")){ m.createPane("marca").style.zIndex=450; m.getPane("marca").style.pointerEvents="none"; }
+  SIT.layers.push(L.polyline(lines,{pane:"marca",color:"#1E9E5A",weight:7,opacity:1,lineCap:"round",className:"sit-street",interactive:false}).addTo(m));
+  SIT.layers.push(L.polyline([[ll.lat,ll.lng],r.p],{pane:"marca",color:"#C42A1C",weight:2.5,dashArray:"5 6",interactive:false}).addTo(m));
   SIT.layers.push(L.marker([(ll.lat+r.p[0])/2,(ll.lng+r.p[1])/2],{icon:L.divIcon({className:"sit-dist",html:`<span>${d>=1000?(d/1000).toLocaleString("es-ES",{maximumFractionDigits:1})+" km":d+" m"}</span>`,iconSize:[0,0]}),interactive:false}).addTo(m));
   const bb=L.latLngBounds(lines.flat()).extend(ll); m.flyToBounds(bb.pad(0.45),{maxZoom:16,duration:0.7});
   const bar=BAR.byId[BAR.of[id]], last=SIT.i+1>=SIT.ids.length;
