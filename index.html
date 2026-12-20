@@ -472,6 +472,8 @@ body.radar-on nav.tabs{display:none}
 .rg-mapw.small{height:26vh;min-height:170px}
 .rg-body{max-width:760px!important}
 .rg-mapw{position:relative;height:44vh;min-height:260px;border-radius:16px;overflow:hidden;border:1px solid var(--line);flex:none}
+#rg .rg-tiles.dk{filter:invert(1) hue-rotate(185deg) brightness(.78) contrast(1.1) saturate(.4)}
+#rg .leaflet-control-attribution{font-size:10px;opacity:.75}
 #rgMap{position:absolute;inset:0}#rg .leaflet-container{background:transparent}
 .rg-verd{position:absolute;right:10px;top:10px;z-index:500;color:#fff;font-family:var(--display);font-weight:700;font-size:17px;padding:5px 12px;border-radius:12px}
 .rg-truck svg{transform-origin:50% 50%;filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))}
@@ -2892,9 +2894,9 @@ async function rgNext(){
       const id=sample(routePool(),1,Math.random)[0], it=ITEMS[id], to=itemLL(it), k=it[3]; if(!to || Array.isArray(k)) continue;
       const routes=await habitualRoutes(k,to); const main=routes[0]; if(!main || main.names.length<3) continue;
       if(RG.mode==="ord"){
-        const key=rgKey(main,6), used=new Set(key.map(rnorm)), extra=[];
+        const key=main.names.slice(), used=new Set(key.map(rnorm)), extra=[];
         for(const r of routes.slice(1)) for(const nm of r.names) if(!used.has(rnorm(nm))){ used.add(rnorm(nm)); extra.push(nm); }
-        const near=sample((BAR.byId[BAR.of[id]]?.items||BYBLOCK.C).filter(x=>x!==id),6,Math.random).map(x=>ITEMS[x][1]);
+        const near=sample((BAR.byId[BAR.of[id]]?.items||BYBLOCK.C).filter(x=>x!==id),6,Math.random).map(x=>{ const it=ITEMS[x], t=it[1].replace(/^C\/ /,"Carrer de ").replace(/^AV /,"Avinguda de ").replace(/^PL /,"Plaça de ").replace(/^CAMI /,"Camí de "); return t.replace(/(?<=\s)\S+/g,w=>w.charAt(0)+w.slice(1).toLowerCase()); });
         for(const nm of near) if(extra.length<2 && !used.has(rnorm(nm))){ used.add(rnorm(nm)); extra.push(nm); }
         q={id,it,k,to,main,routes,key,chips:sample([...key.slice(1),...sample(extra,2,Math.random)],99,Math.random)};
       } else {
@@ -2944,22 +2946,27 @@ function rgResult(sc, marks){
   else detail=`<div class="rg-opts done">${q.opts.map((o,i)=>`<div class="rg-opt ${o.ok?"ok":i===RG.pick?"ko":""}">${rgMini(q,o.r,o.ok?"#1E9E5A":i===RG.pick?"#D23B3B":"var(--muted)")}<span><b>Ruta ${"ABC"[i]} <em>${o.r.km.toLocaleString("es-ES",{maximumFractionDigits:1})} km · ${Math.round(o.r.min)} min${o.ok?"":` · +${Math.max(1,Math.round(o.r.min-q.main.min))} min`}</em></b><small>${o.r.names.map(esc).join(" › ")}</small></span></div>`).join("")}</div>`;
   body.innerHTML=`<div class="rg-mapw"><div id="rgMap"></div><span class="rg-verd" style="background:${col}">${sc===1?"¡Correcta!":sc===0.5?"Casi":"Fallo"}</span></div>
     <div class="rg-card"><div class="spread"><b class="rg-h">${esc(PSHORT[q.k])} › ${esc(q.it[1])}</b><span class="muted" style="font-size:13px;white-space:nowrap">${r.km.toLocaleString("es-ES",{maximumFractionDigits:1})} km · ${Math.round(r.min)} min</span></div>${detail}
-      <p class="muted" style="font-size:12px;margin:8px 0 0">Completo: ${r.names.map(esc).join(" › ")}</p></div>
+      ${RG.mode==="ord"?"":`<p class="muted" style="font-size:12px;margin:8px 0 0">Completo: ${r.names.map(esc).join(" › ")}</p>`}</div>
     <div class="sit-end"><button class="btn ghost" id="rgOut">Salir</button><button class="btn" id="rgMore">Otro</button></div>`;
   $("#rgOut").addEventListener("click",()=>rgClose()); $("#rgMore").addEventListener("click",rgNext);
   rgDrawMap(q); if(navigator.vibrate){ try{ navigator.vibrate(sc===1?12:[20,40,20]); }catch{} }
 }
+function rgBase(m){ // mapa real con nombres (como el mapa de barrios); en oscuro, las teselas se invierten
+  const dark=((getComputedStyle(document.body).getPropertyValue("--bg").trim().toLowerCase())||"#eceff2")<"#8";
+  m.getContainer().style.background=dark?"#18212A":"#E8ECEF";
+  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,className:dark?"rg-tiles dk":"rg-tiles",attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'}).addTo(m);
+}
 function rgSituMap(q){ // mapa mudo con el parque y el destino, sin la ruta, mientras ordenas
   if(RG.map){ try{ RG.map.remove(); }catch{} RG.map=null; } const el=$("#rgMap"); if(!el) return;
-  const m=RG.map=L.map(el,{zoomControl:false, attributionControl:false, zoomSnap:0.25, maxZoom:18}); m.fitBounds(L.latLngBounds([STATIONS[q.k].ll,q.to]).pad(0.25)); L.control.zoom({position:"bottomright"}).addTo(m);
-  muteBase(m); m.createPane("marca").style.zIndex=450;
+  const m=RG.map=L.map(el,{zoomControl:false, zoomSnap:0.25, maxZoom:19}); m.fitBounds(L.latLngBounds([STATIONS[q.k].ll,q.to]).pad(0.25)); L.control.zoom({position:"bottomright"}).addTo(m);
+  rgBase(m); m.createPane("marca").style.zIndex=450;
   const dot=(ll,c)=>L.circleMarker(ll,{pane:"marca",radius:8,color:"#fff",weight:3,fillColor:c,fillOpacity:1,interactive:false}).addTo(m); dot(STATIONS[q.k].ll,"#C42A1C"); dot(q.to,"#E2B24E");
 }
 function rgDrawMap(q){
   const el=$("#rgMap");
-  const m=RG.map=L.map(el,{zoomControl:false, attributionControl:false, zoomSnap:0.25, maxZoom:18});
+  const m=RG.map=L.map(el,{zoomControl:false, zoomSnap:0.25, maxZoom:19});
   const bb=L.latLngBounds(q.main.line); m.fitBounds(bb.pad(0.2)); L.control.zoom({position:"bottomright"}).addTo(m);
-  muteBase(m); m.createPane("marca").style.zIndex=450; m.getPane("marca").style.pointerEvents="none";
+  rgBase(m); m.createPane("marca").style.zIndex=450; m.getPane("marca").style.pointerEvents="none";
   if(RG.mode==="pick") for(const o of q.opts) if(!o.ok) L.polyline(o.r.line,{pane:"marca",color:"#7C5CC4",weight:4,opacity:.85,dashArray:"2 8",interactive:false}).addTo(m);
   L.polyline(q.main.line,{pane:"marca",color:"#C42A1C",weight:11,opacity:.25,interactive:false}).addTo(m);
   const main=L.polyline(q.main.line,{pane:"marca",color:"#E2402E",weight:5,lineCap:"round",interactive:false}).addTo(m);
