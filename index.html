@@ -484,7 +484,7 @@ body.radar-on nav.tabs{display:none}
 .rg-steps{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
 .rg-steps li{display:flex;gap:10px;align-items:flex-start;font-size:14.5px}.rg-steps b{width:22px;height:22px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-family:var(--display);font-size:13px;color:#fff;flex:none}
 .rg-steps li.ok b{background:#1E9E5A}.rg-steps li.ko b{background:#D23B3B}.rg-steps small{display:block;color:var(--muted);font-size:12.5px}
-#sit{position:fixed;inset:0;z-index:80;background:var(--bg);color:var(--ink);font-family:var(--body);display:flex;flex-direction:column;animation:radIn .25s ease-out;padding:max(10px,env(safe-area-inset-top,0px)) 0 max(12px,env(safe-area-inset-bottom,0px))}
+#sit,#sen{position:fixed;inset:0;z-index:80;background:var(--bg);color:var(--ink);font-family:var(--body);display:flex;flex-direction:column;animation:radIn .25s ease-out;padding:max(10px,env(safe-area-inset-top,0px)) 0 max(12px,env(safe-area-inset-bottom,0px))}
 .sit-top{display:flex;align-items:center;gap:10px;padding:4px 14px 8px}
 .sit-x{width:40px;height:40px;border-radius:50%;border:0;background:transparent;color:var(--muted);font-size:20px;flex:none}
 .sit-segs{flex:1;display:flex;gap:4px}.sit-segs i{flex:1;height:8px;border-radius:99px;background:var(--line)}
@@ -493,8 +493,8 @@ body.radar-on nav.tabs{display:none}
 .sit-q{padding:0 14px 10px}.sit-q .plaque{margin:0;cursor:default}
 .sit-q.done .plaque{padding-top:10px;padding-bottom:10px}.sit-q.done .kind{display:none}
 .sit-mapw{position:relative;flex:1;min-height:0;margin:0 14px;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
-#sitMap{position:absolute;inset:0;cursor:grab}
-#sit .leaflet-container{font-family:var(--body);background:transparent}
+#sitMap,#senMap{position:absolute;inset:0;cursor:grab}
+#sit .leaflet-container,#sen .leaflet-container{font-family:var(--body);background:transparent}
 .sit-hint{position:absolute;left:10px;bottom:10px;z-index:500;background:color-mix(in srgb,var(--surface) 92%,transparent);border-radius:10px;padding:6px 10px;font-size:12.5px;color:var(--muted);pointer-events:none}
 .sit-sel{animation:fadeIn .15s}
 .sit-pin{filter:drop-shadow(0 3px 4px rgba(0,0,0,.3));animation:sitDrop .22s cubic-bezier(.3,1.5,.5,1)}
@@ -511,6 +511,26 @@ body.radar-on nav.tabs{display:none}
 .sit-worst{display:flex;flex-direction:column;gap:4px}.sit-worst span{display:flex;justify-content:space-between;gap:10px;font-size:13.5px}.sit-worst i{font-style:normal;color:var(--muted);white-space:nowrap}
 .sit-end{display:flex;gap:10px}.sit-end .btn{flex:1}
 .sit-q.end .name{font-size:44px}
+.sen-find{flex:1;position:relative;min-width:0}
+.sen-find input{width:100%;height:40px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);padding:0 12px;font-size:16px;font-family:inherit;-webkit-appearance:none;appearance:none}
+.sen-hits{position:absolute;left:0;right:0;top:46px;z-index:900;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 28px rgba(0,0,0,.2);overflow:hidden;display:flex;flex-direction:column;animation:fadeIn .15s}
+.sen-hits[hidden]{display:none}
+.sen-hits button{border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--ink);text-align:left;padding:12px;font-size:15px;font-weight:600}.sen-hits button:last-child{border-bottom:0}
+#sen .sit-top .chip{flex:none;white-space:nowrap}
+.sen-chips{display:flex;gap:8px;padding:0 14px 8px;overflow-x:auto;scrollbar-width:none}.sen-chips::-webkit-scrollbar{display:none}
+.sen-chips .chip{display:flex;align-items:center;gap:5px;white-space:nowrap;flex:none}.sen-chips .chip.off{opacity:.42}
+.sen-chips .chip i{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:-2px}.sen-chips .chip i:last-of-type{margin-right:3px}
+.sen-chips .chip i.dot{width:16px;height:0;border-radius:0;border-top:3px dotted var(--muted)}
+.sen-rose{position:absolute;right:10px;bottom:10px;z-index:500;background:color-mix(in srgb,var(--surface) 92%,transparent);border-radius:16px;padding:4px;pointer-events:none;line-height:0;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+#sen .sit-hint{right:96px}
+.sen-card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px 14px;display:flex;align-items:center;gap:12px;min-height:60px}
+.sen-card .ar{flex:none;width:40px;height:40px}.sen-card>div{min-width:0}
+.sen-card b.nm{display:block;font-family:var(--display);font-size:21px;line-height:1.1;margin-bottom:2px}
+.sen-card span{font-size:14px;color:var(--muted);line-height:1.35}.sen-card span b{color:var(--ink)}
+.sen-ans{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.sen-ans button{min-height:76px;border-radius:16px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font-weight:700;font-size:15px;line-height:1.15;display:flex;align-items:center;justify-content:center;transition:transform .15s}
+#sen .sit-res small b{display:inline;font-family:inherit;font-size:inherit}#sen .sit-res small{display:block;line-height:1.35}
+.sen-ans button:active{transform:scale(.95)}.sen-ans .big{width:50px;height:50px}
 #radar{position:fixed;inset:0;z-index:80;background:#0B1015;color:#E8EEF5;font-family:var(--body);animation:radIn .25s ease-out}
 @keyframes radIn{from{opacity:0;transform:scale(1.02)}to{opacity:1;transform:none}}
 #radMap{position:absolute;inset:0;background:#07090D;z-index:0}
@@ -966,7 +986,7 @@ const firebaseConfig = {
 const PARKS = ["NORTE","SUR","OESTE","CAMPANAR","SALER"];
 const PSHORT = ["Norte","Sur","Oeste","Campanar","Saler"];
 const DATA_V = "26";
-const APP_V = "68";
+const APP_V = "69";
 // Si hay una versión nueva subida, las pestañas abiertas se recargan solas (cuando no estás a mitad de preguntas),
 // para que una pestaña vieja no guarde datos con código antiguo.
 // Solo recarga si version.txt es MÁS NUEVO que esta página, y lo hace con ?v= para saltarse la caché del navegador y de GitHub.
@@ -2325,6 +2345,7 @@ function rutasHTML(){
   const ds=today(), mine=myDays()[ds]?.rd, done=!!mine?.done;
   h+=`<div class="card" style="border:2px solid var(--brand)"><div class="spread"><div style="flex:1 1 260px;min-width:0"><div class="eyebrow" style="color:var(--brand)">Como en el supuesto</div><h2 style="font-size:30px">Modo aviso</h2><p class="muted" style="margin:4px 0 0">Entran 10 avisos: «Humo en la sala principal · Teatro Carolina». Tú decides qué parque sale y quién apoya y lo sitúas en el mapa; luego, si quieres, ves el recorrido más rápido y sus alternativas. Mezcla equipamientos clave, CLOCK, museos, hospitales y alguna calle. Suma a la liga como el entreno.</p></div><button class="btn" id="startAviso">Empezar guardia</button></div></div>`;
   h+=`<div class="card"><div class="eyebrow">${esc(longDate(ds))}</div><div class="spread" style="margin-top:6px"><div style="flex:1 1 260px;min-width:0"><h2 style="font-size:30px">Recorrido del día</h2><p class="muted" style="margin:4px 0 0">La misma calle para todos: el recorrido desde el parque que actúa y desde el que coopera. Escribe las calles por orden. Cada calle de la ruta que aciertes suma; cada calle que sobre resta medio. Nota sobre 10.</p></div>${done?`<div class="hero-score"><span class="num">${fmt(mine.pts)}</span><span class="muted">/ 10</span></div>`:`<button class="btn" id="rDaily">${mine?.ans?.length?"Seguir":"Empezar"}</button>`}</div></div>`;
+  h+=`<div class="card spread"><div style="min-width:0;flex:1 1 260px"><div class="eyebrow">Nuevo · para estudiar</div><h2 style="font-size:30px">Sentidos de las calles</h2><p class="muted" style="margin:4px 0 0">El mapa con el sentido de circulación de cada calle, con los datos del Ayuntamiento. El color y las flechas dicen hacia dónde se va; toca una calle para ver de dónde a dónde. Y cuando quieras, te pones a prueba. No cuenta para la liga.</p></div><button class="btn" id="senGo">Abrir el mapa</button></div>`;
   { const rg=myDays()[ds]?.rg;
   h+=`<div class="card"><div class="eyebrow">Nuevo · con ayuda</div><h2 style="font-size:30px">Recorridos guiados</h2><p class="muted" style="margin:4px 0 12px">Para aprender recorridos sin escribirlos de memoria. Sales del parque que actúa, desde su puerta. No cuenta para la liga.${rg?.n?` Hoy: <b>${fmt(rg.pts)}</b> de ${rg.n}.`:""}</p>
     <div class="tiles"><button class="tile" id="rgOrd"><span class="ti">⇅</span><b>Ordenar la salida</b><small>Calles y puentes, por orden</small></button><button class="tile" id="rgPick"><span class="ti">◇</span><b>Elegir la ruta</b><small>Tres rutas, una es la rápida</small></button></div></div>`; }
@@ -2721,6 +2742,173 @@ function muteBase(m){
   const cv=L.canvas({pane:"calles",padding:0.5});
   for(const k in GEO){ const maj=MUTE_MAJ.has(k); L.polyline(GEO[k],{renderer:cv,pane:"calles",color:maj?stM:st,weight:maj?3.2:1.3,opacity:1,interactive:false,lineCap:"round"}).addTo(m); }
 }
+// ======================= SENTIDOS DE CIRCULACIÓN =======================
+// Datos oficiales del Ayuntamiento (capa «Sentits circulació»), encajados sobre el trazado de cada calle.
+// sentidos.json · p: tramos [clase, codvia, [lat,lng,…]] (1 sentido único, puntos en el orden en que se circula; 2 doble; 0 peatonal; 3 sin salida) · d: {codvia:[desde,hasta]}
+const SEN = { open:false, el:null, map:null, D:null, P:null, by:null, sum:null, nm:null, idx:null, show:{1:true,2:true,0:true}, lay:null, arrows:null, only:null, sel:null, selLine:null, quiz:null, tmp:[] };
+let SENP=null;
+function loadSen(){ if(!SENP) SENP=fetch("sentidos.json?v="+DATA_V).then(r=>r.ok?r.json():null).then(d=>{ if(d && d.p) senPrep(d); else SEN.D=false; return d; }).catch(()=>{ SEN.D=false; SENP=null; return null; }); return SENP; }
+// El color dice hacia dónde se circula: azul al este (mar), verde al norte, ámbar al oeste, rojo al sur
+const senHue = a => { const K=[215,140,40,-20,-145], i=Math.min(3,Math.floor(a/90)), t=(a-i*90)/90; return ((K[i]+t*(K[i+1]-K[i]))%360+360)%360; };
+const senHdg = (a,b) => (Math.atan2(b[0]-a[0], (b[1]-a[1])*0.772)*180/Math.PI+360)%360;   // 0 este, 90 norte
+const senDark = () => (getComputedStyle(document.body).getPropertyValue("--bg").trim().toLowerCase()||"#eceff2")<"#8";
+const senCol = (h,dark) => `hsl(${Math.round(senHue(h)/15)*15%360},${dark?78:86}%,${dark?62:41}%)`;
+const SEN_COMP = ["el este","el noreste","el norte","el noroeste","el oeste","el suroeste","el sur","el sureste"];
+const senArrowSvg = (h,col,cls) => `<svg class="${cls||"ar"}" viewBox="-20 -20 40 40" style="transform:rotate(${-Math.round(h)}deg)" aria-hidden="true"><path d="M-14 0H11M2 -10l11 10-11 10" fill="none" stroke="${col}" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+function senPrep(d){
+  const P=[], by={}, sum={};
+  for(const [c,k,f] of d.p){ const ll=[]; let a=90,b=-90,c1=180,d1=-180, len=0;
+    for(let i=0;i<f.length;i+=2){ const la=f[i], ln=f[i+1]; ll.push([la,ln]); if(la<a)a=la; if(la>b)b=la; if(ln<c1)c1=ln; if(ln>d1)d1=ln; if(i) len+=Math.hypot((la-f[i-2])*110540,(ln-f[i-1])*85900); }
+    if(ll.length<2) continue; const p={c,k,ll,len,bb:[a,b,c1,d1],h:senHdg(ll[0],ll[ll.length-1])}; P.push(p); (by[k]=by[k]||[]).push(p); }
+  for(const k in by){ const s={len:0,l:{0:0,1:0,2:0,3:0},h:0,ax:0,cls:"mix"}; let vx=0,vy=0,big=null;
+    for(const p of by[k]){ s.len+=p.len; s.l[p.c]+=p.len; if(!big||p.len>big.len) big=p; if(p.c===1){ vx+=Math.cos(p.h*Math.PI/180)*p.len; vy+=Math.sin(p.h*Math.PI/180)*p.len; } }
+    s.ax=big.h%180; const coh=s.l[1]?Math.hypot(vx,vy)/s.l[1]:0; s.h=(Math.atan2(vy,vx)*180/Math.PI+360)%360;
+    if(s.l[1]>=0.8*s.len) s.cls = coh>=0.85 ? "uno" : coh<0.35 ? "dos" : "mix";
+    else if(s.l[2]+s.l[3]>=0.8*s.len) s.cls="doble"; else if(s.l[0]>=0.8*s.len) s.cls="peat";
+    sum[k]=s; }
+  const nm={}, idx=[]; for(const it of ITEMS){ const k=it[9]; if(k==null || nm[k] || it[0]!=="C") continue; nm[k]=it[1]; if(GEO && GEO[k]) idx.push({k:String(k),n:it[1],q:normS(it[1])}); }
+  SEN.P=P; SEN.by=by; SEN.sum=sum; SEN.nm=nm; SEN.idx=idx; SEN.D=d;
+}
+function senDesc(k){
+  const s=SEN.sum[k]; if(!s) return {t:"Sin dato oficial de sentido para esta calle."};
+  const m=x=>Math.round(x/10)*10+" m";
+  if(s.cls==="uno"){ const d=SEN.D.d[k]||[], a=d[0]&&SEN.nm[d[0]], b=d[1]&&SEN.nm[d[1]];
+    return {h:s.h, t:`<b>Sentido único</b> hacia ${SEN_COMP[Math.round(s.h/45)%8]}`+(a&&b?`<br>De ${esc(a)} a ${esc(b)}`:b?`<br>Sale a ${esc(b)}`:a?`<br>Entra desde ${esc(a)}`:"")}; }
+  if(s.cls==="dos") return {t:"<b>Dos calzadas</b>, una por sentido. Mira en el mapa cuál es cuál."};
+  if(s.cls==="doble") return {t:"<b>Doble sentido</b>"+(s.l[3]>0.5*s.len?" · sin salida":"")};
+  if(s.cls==="peat") return {t:"<b>Peatonal</b>"};
+  const parts=[]; if(s.l[1]) parts.push("sentido único "+m(s.l[1])); if(s.l[2]+s.l[3]) parts.push("doble "+m(s.l[2]+s.l[3])); if(s.l[0]) parts.push("peatonal "+m(s.l[0]));
+  return {t:`<b>Cambia por tramos</b>: míralo en el mapa.<br>${parts.join(" · ")}`};
+}
+function senOpen(){
+  if(!window.L || SEN.open) return; if(BAR.state==="idle") loadBarrios(); loadGeo().then(loadSen);
+  SEN.open=true; SEN.sel=null; SEN.quiz=null; SEN.only=null; SEN.lay=null; SEN.tmp=[];
+  document.body.classList.add("radar-on");
+  const dark=senDark(), sw=h=>`<i style="background:${senCol(h,dark)}"></i>`;
+  const el=SEN.el=document.createElement("div"); el.id="sen"; el.setAttribute("role","dialog"); el.setAttribute("aria-label","Sentidos de las calles");
+  el.innerHTML=`<div class="sit-top"><button class="sit-x" id="senX" aria-label="Salir">✕</button>
+      <div class="sen-find" id="senFind"><input id="senQ" type="search" placeholder="Buscar calle…" autocomplete="off" autocorrect="off" spellcheck="false" aria-label="Buscar calle"><div class="sen-hits" id="senHits" hidden></div></div>
+      <div class="sit-segs" id="senSegs" style="display:none"></div><button class="chip" id="senTest">Ponme a prueba</button></div>
+    <div class="sen-chips" id="senChips"><button class="chip" data-c="1">${sw(90)}${sw(0)}${sw(270)}${sw(180)} Sentido único</button><button class="chip" data-c="2"><i style="background:${dark?"#A9B8C6":"#5B6B7A"}"></i> Doble</button><button class="chip" data-c="0"><i class="dot"></i> Peatonal</button></div>
+    <div class="sit-mapw"><div id="senMap"></div>
+      <div class="sen-rose" id="senRose"><svg viewBox="-34 -34 68 68" width="68" height="68">${[[90,"N",0,-25],[0,"E",25,0],[270,"S",0,25],[180,"O",-25,0]].map(([h,t,x,y])=>`<g transform="rotate(${-h})"><path d="M5 0H15M11 -4.5l5 4.5-5 4.5" fill="none" stroke="${senCol(h,dark)}" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></g><text x="${x}" y="${y+3.5}" text-anchor="middle" font-size="10" font-weight="700" fill="${senCol(h,dark)}">${t}</text>`).join("")}</svg></div>
+      <div class="sit-hint" id="senHint">Cargando sentidos…</div></div>
+    <div class="sit-bot" id="senBot"></div>`;
+  document.body.appendChild(el);
+  el.querySelector("#senX").addEventListener("click", ()=>senClose());
+  el.querySelector("#senTest").addEventListener("click", ()=>{ if(SEN.quiz) senQuizEnd(); else senQuizStart(); });
+  el.querySelector("#senChips").addEventListener("click", e=>{ const b=e.target.closest("[data-c]"); if(!b || !SEN.lay) return; const c=b.dataset.c; SEN.show[c]=!SEN.show[c]; b.classList.toggle("off",!SEN.show[c]);
+    for(const l of SEN.lay[c]){ if(SEN.show[c]) l.addTo(SEN.map); else l.remove(); } SEN.arrows && SEN.arrows.draw(); });
+  for(const b of el.querySelectorAll("#senChips [data-c]")) b.classList.toggle("off",!SEN.show[b.dataset.c]);
+  const q=el.querySelector("#senQ"), hits=el.querySelector("#senHits");
+  q.addEventListener("input", ()=>{ const s=normS(q.value); if(s.length<3 || !SEN.idx){ hits.hidden=true; return; }
+    const r=SEN.idx.filter(x=>x.q.includes(s)).sort((a,b)=>a.q.indexOf(s)-b.q.indexOf(s)||a.q.length-b.q.length).slice(0,6);
+    hits.innerHTML = r.length ? r.map(x=>`<button data-k="${x.k}">${esc(x.n)}</button>`).join("") : `<button disabled>Ninguna calle con ese nombre</button>`; hits.hidden=false; });
+  hits.addEventListener("click", e=>{ const b=e.target.closest("[data-k]"); if(!b) return; hits.hidden=true; q.value=""; q.blur(); senSelect(b.dataset.k,true); });
+  const m=SEN.map=L.map("senMap",{zoomControl:false, attributionControl:false, zoomSnap:0.25, minZoom:11, maxZoom:18}).setView([39.4699,-0.3763],15);
+  L.control.zoom({position:"topright"}).addTo(m);
+  m.on("click",e=>{ hits.hidden=true; if(SEN.quiz || !SEN.lay) return; const mpp=40075016*Math.cos(e.latlng.lat*Math.PI/180)/Math.pow(2,m.getZoom()+8), near=sitNearest(e.latlng.lat,e.latlng.lng,Math.max(12,22*mpp)); senSelect(near?near.k:null); });
+  m.on("zoomend", senStyle);
+  try{ history.pushState({sen:1},""); }catch{}
+  senBot(); senWait();
+}
+function senWait(){ if(!SEN.open) return;
+  if(BAR.state==="missing" || SEN.D===false){ $("#senHint").textContent="No se han podido cargar los sentidos. Revisa la conexión y vuelve a abrir."; return; }
+  if(BAR.state!=="ready" || !GEO || !SEN.D) return void setTimeout(senWait,150);
+  const m=SEN.map, dark=senDark(); muteBase(m);
+  for(const [n,z] of [["senSel",415],["sen",420],["senA",430]]){ m.createPane(n).style.zIndex=z; m.getPane(n).style.pointerEvents="none"; }
+  const cv=L.canvas({pane:"sen",padding:0.5}), o={renderer:cv,pane:"sen",opacity:1,lineCap:"round",interactive:false}, g1={}, g={2:[],3:[],0:[]};
+  for(const p of SEN.P){ p.col=senCol(p.h,dark); if(p.c===1){ const key=p.col+"|"+(MUTE_MAJ && MUTE_MAJ.has(String(p.k))?1:0); (g1[key]=g1[key]||[]).push(p.ll); } else g[p.c].push(p.ll); }
+  const gray=dark?"#A9B8C6":"#5B6B7A", lay=SEN.lay={1:[],2:[],0:[]};
+  for(const key in g1){ const i=key.lastIndexOf("|"), l=L.polyline(g1[key],{...o,color:key.slice(0,i)}); l._k=key.slice(i+1)==="1"?1.5:1; lay[1].push(l); }
+  { const a=L.polyline(g[2],{...o,color:gray}); a._k=1; const b=L.polyline(g[3],{...o,color:gray,dashArray:"7 7",lineCap:"butt"}); b._k=1; lay[2].push(a,b);
+    const c=L.polyline(g[0],{...o,color:dark?"#7C8B99":"#97A4B0",dashArray:"1 7"}); c._k=0.9; lay[0].push(c); }
+  senStyle(); for(const c in lay) if(SEN.show[c]) for(const l of lay[c]) l.addTo(m);
+  SEN.arrows=senArrowLayer().addTo(m);
+  $("#senHint").textContent="El color y las flechas dicen hacia dónde se circula. Toca una calle.";
+}
+function senStyle(){ const m=SEN.map; if(!m || !SEN.lay) return; const z=m.getZoom(), w = z<12.5?1.3 : z<13.75?2 : z<15?3 : z<16.5?4.4 : 6;
+  for(const c in SEN.lay) for(const l of SEN.lay[c]) l.setStyle({weight:w*l._k}); }
+function senArrowLayer(){ return new (L.Layer.extend({
+  onAdd(m){ const c=this._c=L.DomUtil.create("canvas","leaflet-zoom-hide",m.getPane("senA")); c.style.position="absolute"; m.on("moveend",this.draw,this); this.draw(); },
+  onRemove(m){ m.off("moveend",this.draw,this); this._c.remove(); },
+  draw(){ const m=this._map; if(!m || !SEN.P) return;
+    const c=this._c, sz=m.getSize(), pad=0.35, px=Math.round(sz.x*pad), py=Math.round(sz.y*pad), W=sz.x+2*px, H=sz.y+2*py, r=Math.min(2,window.devicePixelRatio||1), o=m.containerPointToLayerPoint([-px,-py]);
+    c.width=W*r; c.height=H*r; c.style.width=W+"px"; c.style.height=H+"px"; L.DomUtil.setPosition(c,o);
+    const ctx=c.getContext("2d"); ctx.setTransform(r,0,0,r,0,0); ctx.clearRect(0,0,W,H);
+    const z=m.getZoom(), mpp=40075016*Math.cos(39.47*Math.PI/180)/Math.pow(2,z+8), b=m.getBounds().pad(pad), N=b.getNorth(), S0=b.getSouth(), E=b.getEast(), Wt=b.getWest();
+    const only=SEN.only, A=Math.max(6,Math.min(15,6+(z-13)*2.7)), gap=z>=16?88:z>=14.5?68:z>=13.5?60:78, edge=senDark()?"#18212A":"#FFFFFF";
+    ctx.lineJoin="round"; ctx.lineCap="round";
+    for(const p of SEN.P){ if(p.c!==1 && p.c!==3) continue;
+      if(only ? !only.has(String(p.k)) : !SEN.show[p.c===3?2:1]) continue;
+      if(p.bb[0]>N || p.bb[1]<S0 || p.bb[2]>E || p.bb[3]<Wt) continue;
+      const T0=p.len/mpp; if(!only && (p.c===3 ? z<15 : T0<(z<13.5?(MUTE_MAJ&&MUTE_MAJ.has(String(p.k))?44:130):z<14.5?40:A*2.4))) continue;
+      const pts=p.ll.map(q=>{ const t=m.latLngToLayerPoint(q); return [t.x-o.x,t.y-o.y]; });
+      if(p.c===3){ const a=pts[pts.length-2], e=pts[pts.length-1], d=Math.hypot(e[0]-a[0],e[1]-a[1])||1, nx=-(e[1]-a[1])/d*A*0.9, ny=(e[0]-a[0])/d*A*0.9;
+        ctx.beginPath(); ctx.moveTo(e[0]-nx,e[1]-ny); ctx.lineTo(e[0]+nx,e[1]+ny); ctx.lineWidth=Math.max(3,A*0.45); ctx.strokeStyle=senDark()?"#A9B8C6":"#5B6B7A"; ctx.stroke(); continue; }
+      let T=0; const L2=[]; for(let i=1;i<pts.length;i++){ const d=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]); L2.push(d); T+=d; }
+      const n=Math.max(1,Math.round(T/gap)); let si=0, acc=0;
+      for(let j=0;j<n;j++){ const d=(j+0.5)*T/n; while(si<L2.length-1 && acc+L2[si]<d){ acc+=L2[si]; si++; }
+        const a=pts[si], e=pts[si+1], t=L2[si]?(d-acc)/L2[si]:0, x=a[0]+(e[0]-a[0])*t, y=a[1]+(e[1]-a[1])*t;
+        if(x<-20 || y<-20 || x>W+20 || y>H+20) continue;
+        ctx.save(); ctx.translate(x,y); ctx.rotate(Math.atan2(e[1]-a[1],e[0]-a[0]));
+        ctx.beginPath(); ctx.moveTo(A,0); ctx.lineTo(-A*0.72,A*0.82); ctx.lineTo(-A*0.28,0); ctx.lineTo(-A*0.72,-A*0.82); ctx.closePath();
+        ctx.lineWidth=Math.max(1.6,A*0.3); ctx.strokeStyle=edge; ctx.stroke(); ctx.fillStyle=p.col; ctx.fill(); ctx.restore(); } } }
+}))(); }
+function senBot(){ const el=$("#senBot"); if(!el) return; const k=SEN.sel;
+  if(k==null){ el.innerHTML=`<div class="sen-card"><span>Azul hacia el mar, verde hacia el norte, ámbar hacia el interior y rojo hacia el sur. En gris, doble sentido.</span></div>`; return; }
+  const d=senDesc(k), nm=(SEN.nm&&SEN.nm[k]) || (ITEMS.find(it=>String(it[9])===String(k))||[])[1] || "Calle";
+  el.innerHTML=`<div class="sen-card sit-sel">${d.h!=null?senArrowSvg(d.h,senCol(d.h,senDark())):""}<div><b class="nm">${esc(nm)}</b><span>${d.t}</span></div></div>`; }
+function senSelect(k, fly){ const m=SEN.map; if(!m) return;
+  if(SEN.selLine){ try{ SEN.selLine.remove(); }catch{} SEN.selLine=null; }
+  SEN.sel = k!=null && GEO[k] ? String(k) : null;
+  if(SEN.sel){ SEN.selLine=L.polyline(GEO[k],{pane:"senSel",color:senDark()?"#FFFFFF":"#15212C",weight:16,opacity:.24,lineCap:"round",interactive:false}).addTo(m); $("#senHint").hidden=true;
+    if(fly){ try{ m.flyToBounds(L.latLngBounds(GEO[k].flat()),{padding:[50,50],maxZoom:16.5,duration:0.6}); }catch{} } }
+  senBot(); }
+// ----- Ponme a prueba: sale una calle sin flechas y dices hacia dónde se circula -----
+function senQuizStart(){ if(!SEN.lay) return;
+  const pool=Object.keys(SEN.sum).filter(k=>{ const s=SEN.sum[k]; return SEN.nm[k] && GEO[k] && (s.cls==="uno"||s.cls==="doble") && s.len>=350; });
+  if(pool.length<10) return;
+  // Más peso a las calles que más se pisan: 6 principales (avenidas, grandes vías o más de 700 m) y 4 del resto
+  const top=pool.filter(k=>(MUTE_MAJ && MUTE_MAJ.has(k)) || SEN.sum[k].len>=700), rest=pool.filter(k=>!top.includes(k)), a=sample(top,6,Math.random);
+  SEN.quiz={ids:sample(a.concat(sample(rest,10-a.length,Math.random)),10,Math.random),i:0,res:[],ans:false}; senSelect(null);
+  for(const c in SEN.lay) for(const l of SEN.lay[c]) l.remove();
+  $("#senFind").style.display="none"; $("#senChips").style.display="none"; $("#senRose").style.display="none"; $("#senSegs").style.display=""; $("#senHint").hidden=true; $("#senTest").textContent="Salir"; SEN.map.invalidateSize();
+  senQuizShow(); }
+function senQuizClear(){ for(const l of SEN.tmp){ try{ l.remove(); }catch{} } SEN.tmp=[]; }
+function senQuizSegs(){ const Q=SEN.quiz; $("#senSegs").innerHTML=Q.ids.map((_,i)=>`<i class="${Q.res[i]==null?(i===Q.i?"cur":""):Q.res[i]?"ok":"ko"}"></i>`).join(""); }
+function senQuizShow(){ const Q=SEN.quiz, k=Q.ids[Q.i], s=SEN.sum[k], m=SEN.map, dark=senDark(); Q.ans=false; senQuizClear(); SEN.only=new Set(); SEN.arrows.draw(); senQuizSegs();
+  SEN.tmp.push(L.polyline(GEO[k],{pane:"sen",color:"#2B7BE4",weight:7,opacity:1,lineCap:"round",interactive:false}).addTo(m));
+  try{ m.flyToBounds(L.latLngBounds(GEO[k].flat()),{padding:[46,46],maxZoom:16.5,duration:0.5}); }catch{}
+  const a=s.cls==="uno"?s.h%180:s.ax, ink=dark?"#E8EEF3":"#15212C";
+  $("#senBot").innerHTML=`<div class="sen-card"><div><b class="nm">${esc(SEN.nm[k])}</b><span>¿Hacia dónde se circula?</span></div></div>
+    <div class="sen-ans"><button data-a="0" aria-label="Hacia ${SEN_COMP[Math.round(a/45)%8]}">${senArrowSvg(a,ink,"big")}</button><button data-a="d">Doble<br>sentido</button><button data-a="1" aria-label="Hacia ${SEN_COMP[Math.round((a+180)/45)%8]}">${senArrowSvg(a+180,ink,"big")}</button></div>`;
+  $("#senBot .sen-ans").addEventListener("click", e=>{ const b=e.target.closest("[data-a]"); if(b && !Q.ans) senQuizAnswer(b.dataset.a); }); }
+function senQuizAnswer(a){ const Q=SEN.quiz, k=Q.ids[Q.i], s=SEN.sum[k], m=SEN.map; Q.ans=true;
+  const right = s.cls==="doble" ? "d" : (s.h<180 ? "0" : "1"), ok=a===right; Q.res[Q.i]=ok; senQuizSegs(); senQuizClear();
+  const gray=senDark()?"#A9B8C6":"#5B6B7A";
+  for(const p of SEN.by[k]) SEN.tmp.push(L.polyline(p.ll,{pane:"sen",color:p.c===1?p.col:gray,weight:7,opacity:1,lineCap:"round",interactive:false,className:"sit-street"}).addTo(m));
+  SEN.only=new Set([String(k)]); SEN.arrows.draw();
+  const d=senDesc(k), last=Q.i>=Q.ids.length-1;
+  $("#senBot").innerHTML=`<div class="sit-res" style="--c:var(--${ok?"good":"bad"})"><span class="qic">${ok?"✓":"✕"}</span><div style="min-width:0"><b>${esc(SEN.nm[k])}</b><small>${d.t}</small></div></div><button class="btn" id="senNext">${last?"Ver resultado":"Siguiente"}</button>`;
+  $("#senNext").addEventListener("click", ()=>{ if(last) senQuizSum(); else { Q.i++; senQuizShow(); } }); }
+function senQuizSum(){ const Q=SEN.quiz, pts=Q.res.filter(Boolean).length; senQuizClear(); SEN.only=new Set(); SEN.arrows.draw();
+  let best=0; try{ best=+(localStorage.getItem("cbl.senBest")||0); if(pts>best) localStorage.setItem("cbl.senBest",String(pts)); }catch{}
+  const bad=Q.ids.filter((_,i)=>!Q.res[i]);
+  $("#senBot").innerHTML=`<div class="sit-sum"><p><b style="font-family:var(--display);font-size:26px">${pts} de ${Q.ids.length}</b>${best?` · tu mejor tanda: ${Math.max(best,pts)}`:""}</p>${bad.length?`<div class="sit-worst">${bad.map(k=>`<span><b>${esc(SEN.nm[k])}</b><i>${senDesc(k).t.replace(/<br>.*/,"").replace(/<[^>]+>/g,"")}</i></span>`).join("")}</div>`:`<p style="margin:0">Todas bien.</p>`}</div>
+    <div class="sit-end"><button class="btn ghost" id="senBack">Ver el mapa</button><button class="btn" id="senAgain">Otra tanda</button></div>`;
+  $("#senBack").addEventListener("click", senQuizEnd); $("#senAgain").addEventListener("click", ()=>{ SEN.quiz=null; senQuizStart(); }); }
+function senQuizEnd(){ if(!SEN.quiz) return; SEN.quiz=null; senQuizClear(); SEN.only=null;
+  $("#senFind").style.display=""; $("#senChips").style.display=""; $("#senRose").style.display=""; $("#senSegs").style.display="none"; $("#senTest").textContent="Ponme a prueba"; SEN.map.invalidateSize();
+  for(const c in SEN.lay) if(SEN.show[c]) for(const l of SEN.lay[c]) l.addTo(SEN.map);
+  SEN.arrows.draw(); senBot(); }
+function senClose(fromPop){
+  if(!SEN.open) return; SEN.open=false; SEN.quiz=null; SEN.lay=null; SEN.arrows=null; SEN.selLine=null; SEN.tmp=[];
+  try{ SEN.map && SEN.map.remove(); }catch{} SEN.map=null; SEN.el && SEN.el.remove(); SEN.el=null;
+  document.body.classList.remove("radar-on");
+  if(fromPop!==true){ try{ if(history.state && history.state.sen) history.back(); }catch{} }
+}
+addEventListener("popstate",()=>{ if(SEN.open) senClose(true); });
 // ======================= EL CAMINO (niveles, fuera del ranking) =======================
 // Un capítulo por distrito, del centro a las pedanías; un nivel por barrio y un jefe al final de cada capítulo.
 // Cada nivel mezcla situar en el mapa y parque principal/apoyo. Lo que ya dominas se da por superado.
@@ -3628,7 +3816,7 @@ function bindView(){
   if(S.view==="fallos" && !S.quiz) bindSearch();
   on("#quitQ", ()=>{ const q=S.quiz; if(q.mode==="surv" && q.results.length && S.db && S.pid) mutateDay(today(), d=>addSurv(d, q.results.length)); S.quiz=null; render(); });
   on("#kingsFull", ()=>radarOpen("kings"));
-  on("#rgOrd", ()=>rgOpen("ord")); on("#rgPick", ()=>rgOpen("pick"));
+  on("#senGo", senOpen); on("#rgOrd", ()=>rgOpen("ord")); on("#rgPick", ()=>rgOpen("pick"));
   on("#trioGo", ()=>{ const b=$("#trioGo"); if(b) b.disabled=true; trioCreate(); });
   document.querySelectorAll("[data-tplay]").forEach(b=>b.addEventListener("click",()=>duelPlay(b.dataset.tplay)));
   document.querySelectorAll("[data-tdet]").forEach(d=>d.addEventListener("toggle",()=>{ const b=d.querySelector(".ddet-b"); if(d.open && !b.dataset.f){ const D=S.duelsById[d.dataset.tdet]; if(D){ b.innerHTML=trioDetailHTML(D); b.dataset.f=1; } } }));
