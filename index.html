@@ -1062,7 +1062,7 @@ const firebaseConfig = {
 const PARKS = ["NORTE","SUR","OESTE","CAMPANAR","SALER"];
 const PSHORT = ["Norte","Sur","Oeste","Campanar","Saler"];
 const DATA_V = "28";
-const APP_V = "71";
+const APP_V = "72";
 // Si hay una versión nueva subida, las pestañas abiertas se recargan solas (cuando no estás a mitad de preguntas),
 // para que una pestaña vieja no guarde datos con código antiguo.
 // Solo recarga si version.txt es MÁS NUEVO que esta página, y lo hace con ?v= para saltarse la caché del navegador y de GitHub.
@@ -3167,7 +3167,7 @@ function sitCheck(){
 }
 function sitEnd(){
   sitClear(); SIT.map.flyTo([39.4699,-0.3763],12,{duration:0.5}); const pts=SIT.res.reduce((s,r)=>s+r.sc,0), n=SIT.res.length, med=SIT.res.map(r=>r.d).sort((a,b)=>a-b)[Math.floor(n/2)];
-  if(S.db && S.pid && S.canWrite) mutateDay(today(), d=>{ const o=d.si||{n:0,pts:0}; o.n+=n; o.pts+=pts; d.si=o; });
+  if(!SIT.opts && S.db && S.pid && S.canWrite) mutateDay(today(), d=>{ const o=d.si||{n:0,pts:0}; o.n+=n; o.pts+=pts; d.si=o; });
   if(SIT.opts){ const cb=SIT.opts.onEnd; $("#sitQ").className="sit-q end"; $("#sitName").textContent=`${fmt(pts)} de ${n}`; $("#sitQ").querySelector(".kind").textContent=SIT.opts.label||"Situar"; $("#sitHint").hidden=true; sitSegs();
     $("#sitBot").innerHTML=`<div class="sit-sum"><p style="margin:0">Mapa hecho. Ahora, ${esc(SIT.opts.next||"parque principal y apoyo")} en <b>${esc(SIT.opts.label||"este nivel")}</b>.</p></div><button class="btn" id="sitCont">Seguir</button>`;
     $("#sitCont").addEventListener("click",()=>{ SIT.opts=null; sitClose(false,true); cb(pts,n); }); return; }
@@ -3450,6 +3450,8 @@ function answer(){
   q.answered = true; q.results.push({id,sc}); q.vp = Array.isArray(it[3]) ? null : bestPair(it, q.sel);
   // Ubicaciones Saler: solo para estudiar. No suman puntos, ni estadísticas, ni fallos, ni insignias, ni repaso.
   if(it[0]==="S"){ render(); showVerdict(); return; }
+  // El camino: práctica pura. Ni puntos, ni %, ni repaso, ni estadísticas; solo sus estrellas.
+  if(q.cam){ q.tms=(q.tms||0)+ms; q.srsr=null; render(); showVerdict(); return; }
   if(q.mode==="duel") duelAnswer(q, id, sc, ms);
   q.tms=(q.tms||0)+ms;
   let bonus=0;
