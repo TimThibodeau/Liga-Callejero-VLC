@@ -537,7 +537,7 @@ body.radar-on #mapa{bottom:0}
 .mp-hits,.rt-hits{position:absolute;left:0;right:0;top:50px;z-index:5;background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:0 14px 34px rgba(10,20,30,.22);max-height:min(52vh,430px);overflow-y:auto;animation:fadeIn .12s}
 .mp-hits[hidden],.rt-hits[hidden]{display:none}.mp-hits p,.rt-hits p{margin:0;padding:12px 14px;color:var(--muted);font-size:14px}
 .mp-hits button,.rt-hits button{width:100%;display:grid;grid-template-columns:1fr auto;gap:0 10px;align-items:center;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);padding:10px 14px;font:inherit;font-size:15px}
-.mp-hits button:last-child,.rt-hits button:last-child{border-bottom:0}.mp-hits b,.rt-hits b{font-weight:600;min-width:0;overflow:hidden;text-overflow:ellipsis}.mp-hits small,.rt-hits small{grid-column:1;color:var(--muted);font-size:12.5px}.mp-hits .ans{grid-column:2;grid-row:1/3}.rt-hits .pill{font-size:11px}
+.mp-hits button:last-child,.rt-hits button:last-child{border-bottom:0}.mp-hits b,.rt-hits b{font-weight:600;min-width:0;overflow:hidden;text-overflow:ellipsis}.mp-hits small,.rt-hits small{grid-column:1;color:var(--muted);font-size:12.5px}.mp-hits .mp-hp{grid-column:2;grid-row:1/3;display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:2px 6px;font-size:14px;color:var(--muted)}.mp-hits .mp-hp .ans{color:var(--ink);font-size:15px;white-space:nowrap}.rt-hits .pill{font-size:11px}
 .mp-chips,.mp-row{display:flex;gap:7px;overflow-x:auto;padding:0 12px 3px;scrollbar-width:none}.mp-chips::-webkit-scrollbar,.mp-row::-webkit-scrollbar{display:none}
 .mp-chips .chip,.mp-row .chip{flex:none;white-space:nowrap;display:flex;align-items:center;gap:6px;box-shadow:0 1px 5px rgba(10,20,30,.1);min-height:36px}.mp-chips .chip i{width:9px;height:9px;border-radius:50%}
 #mapa .chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
@@ -1061,8 +1061,8 @@ const firebaseConfig = {
 "use strict";
 const PARKS = ["NORTE","SUR","OESTE","CAMPANAR","SALER"];
 const PSHORT = ["Norte","Sur","Oeste","Campanar","Saler"];
-const DATA_V = "28";
-const APP_V = "72";
+const DATA_V = "33";
+const APP_V = "77";
 // Si hay una versión nueva subida, las pestañas abiertas se recargan solas (cuando no estás a mitad de preguntas),
 // para que una pestaña vieja no guarde datos con código antiguo.
 // Solo recarga si version.txt es MÁS NUEVO que esta página, y lo hace con ?v= para saltarse la caché del navegador y de GitHub.
@@ -2219,6 +2219,7 @@ async function doBackup(){
 }
 function zonesHTML(it, vp){
   const z=it[8]; if(!z) return "";
+  if(it[0]!=="C" && z.every(q=>q[2]===100)) return `<div class="zones"><b>Está entre dos zonas</b> · vale ${z.map(([p,a])=>`${PSHORT[p]}${a>=0?"·"+PSHORT[a]:""}`).join(" o ")}</div>`;
   const alt = vp && (vp[0]!==it[3]||vp[1]!==it[4]);
   return `<div class="zones"><b>Calle límite</b> · ${z.map(([p,a,pc])=>`${PSHORT[p]}${a>=0?"·"+PSHORT[a]:""} ${pc} %`).join(" / ")}${alt?` <span class="pill done">Te vale por ser calle límite</span>`:""}</div>`;
 }
@@ -2857,7 +2858,7 @@ function mapaBuild(){
   $("#mpSub").addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b) return; const d=b.dataset; if(d.d) mpData(d.d); else if(d.vp){ S.vitP=d.vp; mpData("ins"); } else if("hg" in d){ S.hgreen=!S.hgreen; mpData(MP.data); } else if(d.x==="rumbo"){ MP.P.o.rumbo=!MP.P.o.rumbo; mpSave(); MP.P.redraw(); } else if(d.x==="chain"){ MP.chain=!MP.chain; MP.path=[]; mpClear(); if(MP.chain) mpChain(); } mpBar(); });
   el.querySelector(".mp-zoom").addEventListener("click",e=>{ const z=e.target.closest("[data-z]"); if(!z) return; +z.dataset.z?m.setZoom(m.getZoom()+ +z.dataset.z):m.flyTo([39.4699,-0.3763],12.75,{duration:.5}); });
   m.on("click",mpTap);
-  const q=$("#mpQ"), H=$("#mpHits"); const run=()=>{ if(normS(q.value).length<2){ H.hidden=true; return; } const ids=searchRun(q.value).filter(i=>itemLL(ITEMS[i])).slice(0,12); H.innerHTML=ids.map(i=>{ const it=ITEMS[i]; return `<button data-i="${i}"><b>${esc(it[1])}</b><small>${esc(it[0]==="C"?(esName(it)||"Calle"):kindOf(it))}</small>${ansHTML(it)}</button>`; }).join("")||`<p>Nada con ese nombre</p>`; H.hidden=false; };
+  const q=$("#mpQ"), H=$("#mpHits"); const run=()=>{ if(normS(q.value).length<2){ H.hidden=true; return; } const ids=searchRun(q.value).filter(i=>itemLL(ITEMS[i])).slice(0,12); H.innerHTML=ids.map(i=>{ const it=ITEMS[i]; return `<button data-i="${i}"><b>${esc(it[1])}</b><small>${esc(it[0]==="C"?(esName(it)||"Calle"):kindOf(it))}</small><span class="mp-hp">${ansHTML(it)}</span></button>`; }).join("")||`<p>Nada con ese nombre</p>`; H.hidden=false; };
   q.addEventListener("input",run); q.addEventListener("focus",run); q.addEventListener("keydown",e=>{ if(e.key==="Enter"){ const b=H.querySelector("[data-i]"); if(b&&!H.hidden) b.click(); } });
   H.addEventListener("click",e=>{ const b=e.target.closest("[data-i]"); if(!b) return; H.hidden=true; q.value=""; q.blur(); mpGo(+b.dataset.i); });
 }
@@ -2889,7 +2890,7 @@ function mpCard(){ const c=$("#mpCard"), s=MP.sel; if(!s){ c.hidden=true; return
   if(s.id==null){ const Z=PL.zon.length?null:null; c.innerHTML=x+`<div class="eyebrow">En este punto</div><div id="mpZ"></div>`; loadZonas().then(Zs=>{ if(MP.sel!==s) return; const z=zoneAt(Zs,s.ll), b=BAR.state==="ready"&&BAR.list.find(b=>b.polys.some(p=>polyContains(p,s.ll[1],s.ll[0]))); s.p=z?z.p:null; s.a=z?z.a:null; $("#mpZ").innerHTML=z?`<div class="mp-pk">${parkTag(z.p,"actúa")}${z.a>=0?parkTag(z.a,"apoya"):""}</div>${b?`<p>${esc(b.name)} · ${esc(DISTRITOS[b.d]||"")}</p>`:""}<div class="mp-acts"><button class="btn" id="mpRt">Ver recorrido hasta aquí</button></div>`:`<p>Fuera de las zonas de parque.</p>`; const r=$("#mpRt"); if(r) r.addEventListener("click",mpRoute); }); $("#mpX").addEventListener("click",mpClear); return; }
   const id=s.id, it=ITEMS[id], str=it[0]==="C", k=str?String(it[9]):null, es=str?esName(it):"", b=BAR.of[id]&&BAR.byId[BAR.of[id]], h=SRS.h&&SRS.h[id], d=str&&SEN.sum&&SEN.sum[k]?senDesc(k):null, kind=str?"Calle":kindOf(it), one=typeof it[3]==="number"&&it[3]>=0;
   c.innerHTML=x+`<div class="eyebrow">${esc(kind)}</div><h3>${starHTML(id)}<span>${esc(it[1])}</span></h3>${es?`<p class="mp-es">${esc(es)}</p>`:!str&&it[2]&&it[2]!=="null"?`<p class="mp-es">${esc(it[2])}</p>`:""}
-    <div class="mp-pk">${one?parkTag(it[3],"actúa")+(it[4]>=0?parkTag(it[4],"apoya"):""):ansHTML(it)}</div>${it[8]&&it[8].length>1?`<p class="mp-lim">Calle límite: según el número, cambia de parque.</p>`:""}
+    <div class="mp-pk">${one?parkTag(it[3],"actúa")+(it[4]>=0?parkTag(it[4],"apoya"):""):ansHTML(it)}</div>${it[8]&&it[8].length>1?`<p class="mp-lim">${str?"Calle límite: según el número, cambia de parque.":`Está entre dos zonas: también vale ${it[8].filter(q=>!(q[0]===it[3]&&q[1]===it[4])).map(([p,a])=>PSHORT[p]+"-"+PSHORT[a]).join(" o ")}.`}</p>`:""}
     <div class="mp-facts">${b?`<p>${esc(b.name)} · ${esc(DISTRITOS[b.d]||"")}</p>`:""}${d?`<p class="mp-dir">${d.h!=null?senArrowSvg(d.h,senCol(d.h,senDark()),"mini"):""}<span>${d.t}</span></p>`:""}${h?`<p>Tus últimas: ${[...h].map(q=>q==="1"?`<b class="ok">✓</b>`:q==="m"?`<b class="me">½</b>`:`<b class="ko">✕</b>`).join(" ")}</p>`:SRS.loaded?`<p>Aún no te ha salido.</p>`:""}</div>
     ${str&&MP.P.near&&MP.P.near.size?`<p class="mp-cross">Cruza con ${[...MP.P.near].map(q=>RT.byK(q)).filter(q=>q!=null).slice(0,14).map(q=>`<button class="linkbtn" data-j="${q}">${esc(senName(ITEMS[q][1]))}</button>`).join(", ")}</p>`:""}
     ${one&&it[3]<=4&&itemLL(it)?`<div class="mp-acts"><button class="btn" id="mpRt">Ver recorrido desde sus parques</button></div>`:""}`;
